@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBL Dec 2026 · Caynham Co Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,800;1,6..12,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --saffron:#EAC435; --dusk:#345995; --razz:#E40066; --mint:#03CEA4; --tomato:#FB4D3D;
+  --bg:#F6F7FB; --surface:#FFFFFF; --ink:#18213A; --muted:#55607A; --line:#DDE2EE;
+  --dusk-soft:#E6ECF7; --saffron-soft:#FCF4D4; --razz-soft:#FDE3EF; --mint-soft:#D6F7EF; --tomato-soft:#FEE4E1;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Nunito Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--dusk)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.2;margin:0}
+h2{font-size:1.8rem}
+h3{font-size:1.25rem;margin:1.6rem 0 .5rem;color:var(--dusk)}
+p{margin:.5rem 0}
+ul{margin:.4rem 0;padding-left:1.3rem}
+li{margin:.2rem 0}
+strong{font-weight:800}
+
+.hero{background:var(--dusk);color:#fff;padding:36px 24px 0}
+.hero-inner{max-width:1240px;margin:0 auto}
+.eyebrow{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:var(--saffron)}
+.hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin:.3rem 0 .5rem}
+.hero p{max-width:75ch;color:#DCE4F5;margin:0 0 1.4rem}
+.stripe{display:grid;grid-template-columns:repeat(5,1fr);height:10px}
+.stripe span:nth-child(1){background:#EAC435}.stripe span:nth-child(2){background:#6F92D0}.stripe span:nth-child(3){background:#E40066}.stripe span:nth-child(4){background:#03CEA4}.stripe span:nth-child(5){background:#FB4D3D}
+
+/* Compact top menu */
+.topnav{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(24,33,58,.06)}
+.topnav ul{list-style:none;margin:0 auto;padding:8px 16px;max-width:1240px;display:flex;flex-wrap:wrap;gap:4px}
+.topnav li{margin:0}
+.topnav a{display:block;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.88rem}
+.topnav a:hover{background:var(--dusk-soft);color:var(--dusk)}
+
+main{max-width:1240px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px clamp(16px,3vw,32px);margin-bottom:24px;scroll-margin-top:60px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:.6rem}
+.num{font-family:var(--display);font-weight:800;background:var(--saffron);color:var(--ink);border-radius:10px;min-width:44px;height:44px;display:grid;place-items:center}
+.ref{font-size:.85rem;color:var(--muted);font-weight:600}
+
+.box{border-radius:12px;padding:12px 16px;margin:.9rem 0;border-left:6px solid}
+.box > .lbl{display:block;font-family:var(--display);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.15rem}
+.simple{background:var(--dusk-soft);border-color:var(--dusk)} .simple > .lbl{color:var(--dusk)}
+.exam{background:var(--saffron-soft);border-color:var(--saffron)} .exam > .lbl{color:#8A6D00}
+.mistake{background:var(--razz-soft);border-color:var(--razz)} .mistake > .lbl{color:var(--razz)}
+.memory{background:var(--tomato-soft);border-color:var(--tomato)} .memory > .lbl{color:#C7291B}
+.example{background:var(--mint-soft);border-color:var(--mint)} .example > .lbl{color:#027A62}
+
+.tbl{overflow-x:auto;margin:.9rem 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.95rem;min-width:600px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--dusk);color:#fff;font-family:var(--display);font-weight:600}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:#F3F6FC}
+td.n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td:first-child{font-weight:700}
+
+.hooks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:1rem 0}
+.hook{background:var(--tomato-soft);border:2px solid var(--tomato);border-radius:14px;padding:14px 16px}
+.hook .say{font-family:var(--display);font-weight:800;font-size:1.2rem;color:#B3231A;line-height:1.25}
+.hook p{margin:.4rem 0 0;font-size:.93rem}
+.hook .use{font-size:.82rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:.5rem}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--bg);border-top:5px solid var(--dusk)}
+.card h4{margin:0 0 .3rem;font-size:1.05rem}
+.card.t-s{border-top-color:var(--saffron)}.card.t-r{border-top-color:var(--razz)}.card.t-m{border-top-color:var(--mint)}.card.t-t{border-top-color:var(--tomato)}
+
+.pill{display:inline-block;padding:0 9px;border-radius:999px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.hi{background:var(--razz);color:#fff}.md{background:var(--saffron);color:var(--ink)}.lo{background:var(--mint);color:#0B2B26}
+.gap{display:inline-block;background:var(--razz);color:#fff;font-size:.72rem;font-weight:800;border-radius:6px;padding:0 6px;vertical-align:2px}
+
+.matrix{display:grid;grid-template-columns:40px 1fr 1fr;grid-template-rows:auto auto 34px;gap:8px;margin:1rem 0;max-width:820px}
+.mcell{border-radius:12px;padding:12px 14px;color:#fff;font-size:.92rem}
+.mcell h4{margin:0 0 .25rem;color:inherit;font-size:1rem}
+.yaxis{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-weight:800;font-size:.8rem;color:var(--muted);grid-row:1/3;display:flex;align-items:center;justify-content:center}
+.xaxis{grid-column:2/4;font-weight:800;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center;padding:0 8px}
+.c-dusk{background:#345995}.c-razz{background:#E40066}.c-mint{background:#03CEA4;color:#0B2B26}.c-sat{background:#EAC435;color:#18213A}
+
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+@media print{.topnav{display:none}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">ACCA Strategic Business Leader · December 2026 pre-seen</div>
+    <h1>Caynham Co (C Co): one-page-per-topic cheat sheet</h1>
+    <p>Every SBL model already applied to C Co, using only facts from the pre-seen. Learn the 7 red hook lines in section 1. Everything else is for reading the night before.</p>
+  </div>
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+</header>
+
+<nav class="topnav" aria-label="Sections">
+  <ul>
+    <li><a href="#hooks">1 Hooks</a></li>
+    <li><a href="#facts">2 Facts &amp; numbers</a></li>
+    <li><a href="#position">3 Position</a></li>
+    <li><a href="#choices">4 Choices</a></li>
+    <li><a href="#leader">5 Culture &amp; ethics</a></li>
+    <li><a href="#gov">6 Governance</a></li>
+    <li><a href="#risk">7 Risk</a></li>
+    <li><a href="#tech">8 Technology</a></li>
+    <li><a href="#control">9 Control &amp; audit</a></li>
+    <li><a href="#finance">10 Finance</a></li>
+    <li><a href="#change">11 Change &amp; projects</a></li>
+    <li><a href="#exam">12 Exam rules</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- 1 HOOKS -->
+<section id="hooks">
+  <div class="sec-head"><div class="num">01</div><div><h2>The 7 lines to memorise</h2><div class="ref">Only these. Each one unlocks a whole topic in the exam.</div></div></div>
+  <div class="hooks">
+    <div class="hook">
+      <div class="say">"Revenue up, share down, margin down, morale down."</div>
+      <p>Revenue grows every year, but growth is slowing (4.1% → 3.1%). The margin fell from 17.2% to 16.4%. NPS fell from 7.9 to 7.6. Staff satisfaction fell from 7.1 to 6.2.</p>
+      <div class="use">Use for: performance, strategic drift, KPIs, scepticism</div>
+    </div>
+    <div class="hook">
+      <div class="say">"Convenient locations, inconvenient ordering."</div>
+      <p>C Co competes on location and service, and its mission says "conveniently". But customers queue to order and wait up to 10 minutes. Rivals offer apps and touchscreens.</p>
+      <div class="use">Use for: competitive position, technology, process redesign</div>
+    </div>
+    <div class="hook">
+      <div class="say">"Community on the website, churn in the shops."</div>
+      <p>The CSR statement promises "fair and equitable" treatment. In reality C Co has the highest staff turnover of the major chains and falling staff satisfaction.</p>
+      <div class="use">Use for: ethics, culture, talent, &lt;IR&gt;, scepticism</div>
+    </div>
+    <div class="hook">
+      <div class="say">"Two countries, few farmers, special beans."</div>
+      <p>Coffee is 60% of revenue. The beans come from a limited number of farmers in only two countries, and some drinks need specific bean types. That means high supplier dependence.</p>
+      <div class="use">Use for: supply risk, five forces, climate risk, value chain</div>
+    </div>
+    <div class="hook">
+      <div class="say">"Cash-rich, change-poor."</div>
+      <p>C Co is financially stable, its cash reserves are growing and it pays a steady dividend. But its furnishings have only been maintained for 10 years and its IT is built "for internal administration". It can afford to change but hasn't.</p>
+      <div class="use">Use for: drift, finance options, feasibility, culture</div>
+    </div>
+    <div class="hook">
+      <div class="say">"Family 30, funds 55, board 6 + 6, no risk committee."</div>
+      <p>Shareholders: family 30%, institutions 55%. Board: 6 executives and 6 NEDs, including the chair. It has audit, remuneration and nomination committees, but no risk committee.</p>
+      <div class="use">Use for: governance, agency, finance (dilution), risk oversight</div>
+    </div>
+    <div class="hook" style="background:var(--saffron-soft);border-color:var(--saffron)">
+      <div class="say" style="color:#8A6D00">"Number → Meaning → So what."</div>
+      <p>The exam habit for every paragraph: give a fact or figure, say what it means for C Co, then say what C Co should do or conclude.</p>
+      <div class="use">Use for: every task</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 FACTS -->
+<section id="facts">
+  <div class="sec-head"><div class="num">02</div><div><h2>Key facts &amp; numbers</h2><div class="ref">Calculated from the pre-seen. Quote them, don't recalculate them in the exam.</div></div></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Measure</th><th>20X1</th><th>20X5</th><th>What it tells you</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td class="n">$1,172m</td><td class="n">$1,344m</td><td>+14.7% over 4 years (3.5% a year). Yearly growth has slowed: 4.1%, 3.6%, 3.2%, 3.1%.</td></tr>
+      <tr><td>Operating margin</td><td class="n">17.2%</td><td class="n">16.4%</td><td>Fell every year. Costs are growing faster than sales.</td></tr>
+      <tr><td>Operating profit</td><td class="n">$201.6m</td><td class="n">$220.4m</td><td>+9.3% over 4 years. <strong>Only +0.6% in 20X5</strong> ($219.1m → $220.4m). Profit growth has almost stopped.</td></tr>
+      <tr><td>Net promoter score</td><td class="n">7.9</td><td class="n">7.6</td><td>Customers are less willing to recommend C Co.</td></tr>
+      <tr><td>Staff satisfaction</td><td class="n">7.1</td><td class="n">6.2</td><td>−13%, the biggest decline of any measure. It drives service quality, then NPS.</td></tr>
+      <tr><td>Coffee share of revenue</td><td class="n">60.5%</td><td class="n">60.2%</td><td>About $809m. The core product line.</td></tr>
+      <tr><td>Other drinks share</td><td class="n">15.1%</td><td class="n">15.9%</td><td>The fastest-growing line (+21% in $). Customers want variety.</td></tr>
+      <tr><td>Food share</td><td class="n">24.4%</td><td class="n">23.9%</td><td>The weakest-growing line (+12% in $). The menu isn't keeping up.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="two">
+    <div class="card"><h4>Scale</h4><ul>
+      <li>700 shops; about 6,000 FTE employees (about 8.6 per shop)</li>
+      <li>Revenue per shop about <strong>$1.92m</strong>; revenue per FTE about <strong>$224k</strong></li>
+      <li>Market share about <strong>11.2%</strong> of the $12bn sector. Warmwell has 15% and Romsley 14%.</li>
+      <li>Average sector shop: $12bn ÷ 25,000 = $0.48m. C Co's shops are much larger and busier.</li>
+    </ul></div>
+    <div class="card t-s"><h4>Facts the examiner will build on</h4><ul>
+      <li>Founded 30 years ago by the family. Listed 5 years ago. 4th largest chain.</li>
+      <li>Mostly organic growth, plus 2 small acquisitions in the last 10 years</li>
+      <li>Price and customer satisfaction both rank <strong>5th of the top 10</strong></li>
+      <li>Shops are leased for a maximum of 10 years. One central warehouse. Fresh food is delivered direct to shops.</li>
+      <li>5 divisions (4 regional + the capital) report to the operations director</li>
+      <li>Loyalty data is collected but management relies more on EPOS sales figures</li>
+      <li>Tips are about 10% of what customers pay</li>
+      <li>The employee handbook has only a <em>brief</em> ethics section</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 3 POSITION -->
+<section id="position">
+  <div class="sec-head"><div class="num">03</div><div><h2>Strategic position</h2><div class="ref">C2–C4: PESTEL, five forces, drift, value chain, capability, SWOT</div></div></div>
+
+  <h3>PESTEL: external factors only</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Factor</th><th>C Co issue (from the pre-seen)</th><th>Threat or opportunity</th></tr></thead>
+    <tbody>
+      <tr><td>Political</td><td>Trade restrictions and political unrest in the two coffee-growing countries disrupt transport. Government wage policy affects staff costs.</td><td>Threat to supply</td></tr>
+      <tr><td>Economic</td><td>Recession cuts discretionary spending on coffee. Speculative trading pushes up bean prices. <strong>Exchange rates</strong>: Mertland grows no coffee, so every bean is imported. A tight labour market makes staff hard to hire at current pay.</td><td>Threat to margin</td></tr>
+      <tr><td>Social</td><td>Fewer office commuters. Fewer trips to town centres, as people shop out of town or online. Customers want higher quality, more variety and convenience. Health concerns about caffeine, dairy, sugar and allergens.</td><td>Threat to commuter shops; opportunity in variety, non-dairy and decaf</td></tr>
+      <tr><td>Technological</td><td>Mobile order-ahead apps, touchscreens, robots, vending machines, data from EPOS and coffee machines.</td><td><strong>Both</strong>: a threat if rivals move first, an opportunity for speed and data</td></tr>
+      <tr><td>Environmental</td><td>Climate change and extreme weather hit bean harvests and can flood shops. Pressure groups watch carbon, waste and water. <strong>C Co uses disposable cups</strong> (single-use plastic).</td><td>Threat; also a brand opportunity through fairtrade and reusable cups</td></tr>
+      <tr><td>Legal</td><td>Food Standards and Health &amp; Safety rules (food storage, hot-drink spills). Data protection for loyalty data. Employment law. Allergen labelling.</td><td>Threat of fines and reputational damage</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box mistake"><span class="lbl">Don't</span>Don't put the governance code or the missing risk committee under PESTEL. They are <em>internal</em> matters. Finish with a ranking: "the most significant factors are Social (commuting) and Technological, because…"</div>
+
+  <h3>Porter's five forces</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Force</th><th>Strength</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Rivalry</td><td><span class="pill hi">High</span></td><td>Towns are at "maximum viable level" and chains are closing shops. 1 international chain, 4 national chains, many local ones. Little real product difference.</td></tr>
+      <tr><td>Substitutes</td><td><span class="pill hi">High</span></td><td>Retailers selling coffee with snacks, tea and hot-chocolate shops, vending machines, coffee made at home or in the office.</td></tr>
+      <tr><td>Buyer power</td><td><span class="pill hi">High</span></td><td>Customers can easily switch to the shop next door. The loyalty scheme only partly locks them in.</td></tr>
+      <tr><td>Supplier power</td><td><span class="pill md">Med–High</span></td><td>Beans: few farmers, specific bean types needed, quality beans are hard to replace. Milk and food: many local suppliers, so low.</td></tr>
+      <tr><td>New entrants</td><td><span class="pill md">Medium</span></td><td>Opening one shop is cheap, but a national brand, scale and prime sites are hard to copy. Franchising lowers the barrier for rivals.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Strategic drift</h3>
+  <div class="box simple"><span class="lbl">In one line</span>The strategy changes in small steps while the environment changes faster. Stages: incremental change → <strong>drift</strong> → <strong>flux</strong> (disagreement, confusion) → transformational change or decline.</div>
+  <p><strong>Evidence for C Co:</strong> furnishings only maintained for 10 years; IT "sufficient" for administration only; loyalty data ignored; slowing growth; small declines every year in margin, NPS and staff satisfaction; a profitable, stable position that makes complacency easy. <strong>Against:</strong> it is still profitable, still growing and has strong cash. Verdict: <em>in drift, not yet in crisis</em>.</p>
+
+  <h3>Value chain (C3c)</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Activity</th><th>C Co today</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Inbound logistics</td><td>Direct contracts with farmers; central warehouse; fresh food delivered direct to shops</td><td><span class="pill lo">Strength</span> but concentrated</td></tr>
+      <tr><td>Operations</td><td>Baristas brew and serve; food storage and heating; shop cleanliness</td><td><span class="pill md">At risk</span> from staff turnover</td></tr>
+      <tr><td>Outbound</td><td>Takeaway and drink-in only. No order-ahead, no vending, no delivery.</td><td><span class="pill hi">Gap</span></td></tr>
+      <tr><td>Marketing &amp; sales</td><td>Loyalty scheme, "community" brand, convenient locations</td><td><span class="pill md">Data under-used</span></td></tr>
+      <tr><td>Service</td><td>Friendly service promised; NPS falling</td><td><span class="pill hi">Weakening</span></td></tr>
+      <tr><td>Firm infrastructure</td><td>Head office in the capital; 5 divisions; listed governance</td><td>Adequate</td></tr>
+      <tr><td>HRM</td><td>Highest turnover of the major chains; many short-term students</td><td><span class="pill hi">Weakest link</span></td></tr>
+      <tr><td>Technology</td><td>EPOS; IT built for administration, not customers</td><td><span class="pill hi">Gap</span></td></tr>
+      <tr><td>Procurement</td><td>Fairtrade-style contracts with social commitments on farmers</td><td><span class="pill lo">Strength</span></td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Value network:</strong> farmers → (shipping) → warehouse → shops, plus milk farmers, food intermediaries, landlords, and in future franchisees, vending clients and app or tech partners.</p>
+
+  <h3>Capability &amp; SWOT</h3>
+  <div class="two">
+    <div class="card t-m"><h4>Strengths</h4><ul><li>Prime locations: revenue per shop $1.92m vs a $0.48m sector average (likely a <strong>core competence</strong>)</li><li>Financially stable, cash-rich</li><li>Direct farmer relationships; loyalty scheme</li><li>30 years of brand and community identity</li></ul></div>
+    <div class="card t-r"><h4>Weaknesses</h4><ul><li>Staff turnover; falling staff satisfaction</li><li>No app or ordering technology; data under-used</li><li>Dated shops; "stuck in the middle" (5th on price and satisfaction)</li><li>Falling margin; weak food sales</li></ul></div>
+    <div class="card t-s"><h4>Opportunities</h4><ul><li>Order-ahead app and touchscreens</li><li>Vending in offices and colleges; franchising</li><li>Non-dairy, decaf, healthier food, more variety</li><li>Out-of-town and shopping-centre sites</li></ul></div>
+    <div class="card t-t"><h4>Threats</h4><ul><li>Fewer commuters and town-centre visits</li><li>Rivals ahead on technology; market saturation</li><li>Bean supply, prices and FX; climate change</li><li>Recession; cyber attacks; food safety incidents</li></ul></div>
+  </div>
+  <div class="box exam"><span class="lbl">Threshold vs core</span><strong>Threshold</strong> (everyone must have it): good coffee, clean and safe shops, a loyalty scheme. <strong>Core competence</strong> (hard to copy): site selection and convenience, and possibly long direct relationships with farmers.</div>
+</section>
+
+<!-- 4 CHOICES -->
+<section id="choices">
+  <div class="sec-head"><div class="num">04</div><div><h2>Strategic choices</h2><div class="ref">C5 + H1b: generic strategy, Ansoff, BCG, growth methods, SAF</div></div></div>
+
+  <h3>Generic strategy &amp; strategy clock</h3>
+  <p>C Co ranks 5th on both price and satisfaction, so it is neither cheapest nor clearly best. That is the <strong>"stuck in the middle"</strong> risk. Choose one: <em>differentiate</em> (convenience plus experience: app, refurbished shops, quality) or, less realistic for a 700-shop chain, <em>cost leadership</em>. A hybrid position (good value, good service) works only if speed and service are fixed.</p>
+
+  <h3>Ansoff</h3>
+  <div class="matrix">
+    <div class="yaxis">MARKETS → new (top)</div>
+    <div class="mcell c-sat"><h4>Market development</h4>Vending machines in offices, colleges and retailers · out-of-town and shopping-centre sites · franchising into towns C Co doesn't reach</div>
+    <div class="mcell c-razz"><h4>Diversification (highest risk)</h4>Selling C Co-branded beans or capsules in supermarkets or online · delivery-only "dark kitchens"</div>
+    <div class="mcell c-mint"><h4>Market penetration (lowest risk)</h4>Order-ahead app · refurbishing shops · loyalty data to target offers · faster service</div>
+    <div class="mcell c-dusk"><h4>Product development</h4>Non-dairy, decaf and premium arabica ranges · healthier and wider food menu (food share is falling) · seasonal drinks</div>
+    <div class="xaxis"><span>existing products</span><span>new products</span></div>
+  </div>
+
+  <h3>BCG: apply it to <em>shop types</em>, not drinks</h3>
+  <ul>
+    <li><strong>Commuter / town-centre shops:</strong> large share of a market in decline. Cash cow moving towards dog. Close underperforming shops when leases expire (at most 10 years).</li>
+    <li><strong>Shopping-centre / out-of-town shops:</strong> growing market. Star or question mark. Invest.</li>
+    <li><strong>Vending (new):</strong> question mark. Pilot it first.</li>
+  </ul>
+
+  <h3>Methods of growth</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Method</th><th>For C Co</th><th>Against</th></tr></thead>
+    <tbody>
+      <tr><td>Organic</td><td>Keeps control and culture; C Co's history; funded from cash</td><td>Slow in a saturated market</td></tr>
+      <tr><td>Acquisition</td><td>Buys sites and share quickly; C Co has done it twice</td><td>Integration and culture clash; overpaying; rivals' shops may be the underperformers</td></tr>
+      <tr><td><strong>Franchising</strong></td><td>Fast, uses franchisees' capital and local reputation; rivals are already doing it</td><td>Less control over quality and service; brand risk; needs a franchise support team (H1 structure)</td></tr>
+      <tr><td>Alliance / JV</td><td>Vending machine maker; app or tech partner; retailer partnerships</td><td>Shared control and profits; partner risk; data sharing</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box memory"><span class="lbl">Evaluate any option with SAF</span><strong>Suitable</strong>: does it fit the drift, commuting and convenience issues? <strong>Acceptable</strong>: will family, institutions, staff and customers accept the risk and return? Does it protect the "community" brand? <strong>Feasible</strong>: is there cash (yes), skills (IT and franchise experience are weak) and time?</div>
+  <p><strong>Sustaining advantage:</strong> lock-in through the loyalty scheme and app (stored preferences, rewards). For the 7Ps, the weak ones are <em>Physical evidence</em> (dated shops), <em>People</em> (turnover) and <em>Process</em> (queues).</p>
+</section>
+
+<!-- 5 LEADERSHIP -->
+<section id="leader">
+  <div class="sec-head"><div class="num">05</div><div><h2>Leadership, culture &amp; ethics</h2><div class="ref">A1–A3: cultural web, leadership style, ethics, fraud</div></div></div>
+  <h3>Cultural web</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Element</th><th>Today (inferred from the pre-seen)</th><th>Needed</th></tr></thead>
+    <tbody>
+      <tr><td>Paradigm</td><td>"We're stable and profitable; good locations sell coffee"</td><td>"Convenience means digital, fast and personal"</td></tr>
+      <tr><td>Stories &amp; myths</td><td>30-year family founder story; "your community coffee company"</td><td>Stories of innovation and staff growth</td></tr>
+      <tr><td>Rituals &amp; routines</td><td>Queue, order, wait; managers focus on cleanliness and rotas</td><td>Order-ahead; data-led decisions</td></tr>
+      <tr><td>Symbols</td><td>Shops maintained, not refreshed, for 10 years</td><td>Modern shops, digital presence</td></tr>
+      <tr><td>Power</td><td>Family 30% and founding influence; operations director over 5 divisions</td><td>Empowered shop managers; stronger NED challenge</td></tr>
+      <tr><td>Structure</td><td>Centralised head office → divisions → shops</td><td>Customer and digital roles; franchise unit</td></tr>
+      <tr><td>Control systems</td><td>EPOS sales figures dominate; loyalty data and staff satisfaction get little attention</td><td>Balanced KPIs: NPS, turnover, fulfilment time</td></tr>
+    </tbody>
+  </table></div>
+  <div class="two">
+    <div class="card"><h4>Leadership</h4><ul><li><strong>Transformational</strong> leadership to break the drift, combined with <strong>participative</strong> leadership with staff and shop managers</li><li>Intrapreneurship: let shop managers and baristas pilot ideas (menu items, local offers)</li><li>Tone from the top: the brief ethics handbook needs strengthening</li></ul></div>
+    <div class="card t-r"><h4>Ethics issues to spot</h4><ul><li><strong>CSR claims vs reality</strong>: turnover, disposable cups, "global citizen" (greenwashing risk)</li><li><strong>Tips</strong> (about 10% of sales): fair sharing, transparency, who keeps card tips</li><li>Do farmers <em>really</em> meet the contract's social commitments? Verify, don't assume</li><li>Bribery risk in overseas supply and transport; data ethics in the app and AI</li><li>IESBA threats for the accountant: <em>intimidation</em> or <em>familiarity</em> from family influence; <em>self-interest</em> in bonus targets</li></ul></div>
+  </div>
+</section>
+
+<!-- 6 GOVERNANCE -->
+<section id="gov">
+  <div class="sec-head"><div class="num">06</div><div><h2>Governance &amp; stakeholders</h2><div class="ref">B1–B5: agency, Mendelow, board, committees, &lt;IR&gt;</div></div></div>
+  <div class="two">
+    <div class="card"><h4>Ownership &amp; agency</h4><ul>
+      <li>Institutions own 55%. Agency issue: managers vs dispersed funds. Institutions should engage and vote, following ICGN stewardship principles.</li>
+      <li>Family owns 30% and is the founder. This is an <strong>insider</strong> influence that may block change, protect the dividend or resist dilution. Risk of conflict with the 15% minority shareholders.</li>
+      <li>The code is <strong>principles-based</strong>: comply or explain, flexible, but it relies on the board's judgement.</li>
+    </ul></div>
+    <div class="card t-s"><h4>Board</h4><ul>
+      <li>6 executives + 6 NEDs, and the chair and CEO roles are split. Good.</li>
+      <li><strong>But</strong>, excluding the chair, there are only 5 NEDs against 6 executives. Best practice (UK-style) asks for at least half the board, excluding the chair, to be independent.</li>
+      <li>NEDs should challenge the strategy on drift. Check they have skills in technology, consumer markets and sustainability.</li>
+      <li>The nomination committee should consider diversity and succession, including any family appointments.</li>
+    </ul></div>
+    <div class="card t-r"><h4>Committees</h4><ul>
+      <li><strong>No risk committee.</strong> Supply, climate, cyber, food safety and labour risks have no dedicated oversight. Either create a risk committee or formally widen the audit committee's remit.</li>
+      <li>Remuneration committee: link executive bonuses to NPS, staff turnover, sustainability and TSR, not just profit.</li>
+      <li>Audit committee: oversee internal audit (does C Co even have one? the pre-seen doesn't say).</li>
+    </ul></div>
+    <div class="card t-m"><h4>&lt;IR&gt;: the six capitals for C Co</h4><ul>
+      <li><strong>Financial</strong>: cash reserves, dividend</li>
+      <li><strong>Manufactured</strong>: 700 shops, warehouse, machines</li>
+      <li><strong>Intellectual</strong>: brand, recipes, customer data</li>
+      <li><strong>Human</strong>: 6,000 FTE, turnover, skills</li>
+      <li><strong>Social &amp; relationship</strong>: community, farmers, loyalty members</li>
+      <li><strong>Natural</strong>: beans, water, carbon, cups</li>
+    </ul></div>
+  </div>
+  <h3>Mendelow</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Stakeholder</th><th>Position</th><th>Approach</th></tr></thead>
+    <tbody>
+      <tr><td>Institutional investors, family</td><td>High power, high interest</td><td>Key players: consult on strategy, finance and dividend</td></tr>
+      <tr><td>Food Standards / H&amp;S authorities</td><td>High power, low interest (until an incident)</td><td>Keep satisfied: compliance</td></tr>
+      <tr><td>Customers</td><td>High power together, medium interest</td><td>Keep satisfied: service, app, NPS</td></tr>
+      <tr><td>Employees</td><td>Low individual power, high interest</td><td>Keep informed and involved. Turnover shows they are leaving.</td></tr>
+      <tr><td>Coffee farmers</td><td>High interest; power rises because special beans are scarce</td><td>Keep informed, partner with them (fairtrade premium)</td></tr>
+      <tr><td>Pressure groups</td><td>Low power, high interest, can move up quickly</td><td>Keep informed: publish sustainability data</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 7 RISK -->
+<section id="risk">
+  <div class="sec-head"><div class="num">07</div><div><h2>Risk</h2><div class="ref">D1–D2: register, heat map, TARA, ALARP, four lines of defence</div></div></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Why (case evidence)</th><th>TARA response</th></tr></thead>
+    <tbody>
+      <tr><td>Labour / turnover</td><td><span class="pill hi">High</span></td><td><span class="pill hi">High</span></td><td>Already happening; service is a competitive basis</td><td><strong>Reduce</strong>: retention pay, career path, fair tips, exit interviews</td></tr>
+      <tr><td>Bean supply</td><td><span class="pill md">Med ↑</span></td><td><span class="pill hi">High</span></td><td>2 countries, few farmers, special beans, climate change; 60% of revenue</td><td><strong>Reduce</strong>: backup farmers, buffer stock. <strong>Transfer</strong>: forward contracts for price and FX</td></tr>
+      <tr><td>Bean cost / FX</td><td><span class="pill md">Med</span></td><td><span class="pill md">Med</span></td><td>Speculation; all beans imported</td><td><strong>Transfer</strong>: hedging. <strong>Reduce</strong>: price review</td></tr>
+      <tr><td>Food safety / hot drinks</td><td><span class="pill md">Med</span></td><td><span class="pill hi">High</span></td><td>Perishable food, fridge storage, hot spills across 700 shops</td><td><strong>Reduce</strong>: temperature logs, training, audits. <strong>Transfer</strong>: liability insurance. Apply ALARP</td></tr>
+      <tr><td>Cyber</td><td><span class="pill md">Med ↑</span></td><td><span class="pill hi">High</span></td><td>Loyalty data, EPOS; an app would increase exposure</td><td><strong>Reduce</strong>: MFA, encryption, training, response plan. <strong>Transfer</strong>: cyber insurance</td></tr>
+      <tr><td>Changing demand</td><td><span class="pill hi">High</span></td><td><span class="pill md">Med–High</span></td><td>Commuting decline, health concerns</td><td><strong>Reduce</strong>: data-led site and menu decisions</td></tr>
+      <tr><td>Recession</td><td><span class="pill md">Med</span></td><td><span class="pill md">Med</span></td><td>Coffee is discretionary spending</td><td><strong>Accept</strong>: cash reserves give a buffer; value offers</td></tr>
+      <tr><td>Brand reputation</td><td><span class="pill md">Med</span></td><td><span class="pill hi">High</span></td><td>The result of all the risks above, plus the CSR gap</td><td><strong>Reduce</strong>: close the gap between claims and reality</td></tr>
+    </tbody>
+  </table></div>
+  <div class="two">
+    <div class="card"><h4>Correlated risks (chains)</h4><ul><li>Climate → harvest → bean price → margin</li><li>Low pay → turnover → slow, unfriendly service → NPS → revenue</li><li>App launch → more data → bigger cyber exposure</li></ul></div>
+    <div class="card t-s"><h4>Four lines of defence</h4><ul><li>1: shop managers and senior staff (hygiene, cash, stock)</li><li>2: head office compliance, HR, food safety, risk function</li><li>3: internal audit</li><li>4: external audit and regulators (Food Standards Authority)</li></ul></div>
+  </div>
+  <div class="box exam"><span class="lbl">Risk appetite</span>Family influence, steady dividends and a cash pile point to a <strong>low risk appetite</strong>. That is safe, but it feeds the drift. The board should <em>state</em> its appetite and accept some risk to compete. Use <strong>ALARP</strong> for safety risks, which cannot be eliminated completely.</div>
+</section>
+
+<!-- 8 TECH -->
+<section id="tech">
+  <div class="sec-head"><div class="num">08</div><div><h2>Technology &amp; data</h2><div class="ref">E1–E5 + H2: cloud, big data, AI and robots, e-business, cyber, disruptive tech</div></div></div>
+  <div class="two">
+    <div class="card"><h4>Big data (4 Vs) &amp; analytics</h4><ul>
+      <li>Sources: EPOS, loyalty profiles, app orders, data from coffee machines</li>
+      <li>Uses: which products to offer (food is weak), where to locate (commuter decline), staffing at peaks, personalised offers, pricing</li>
+      <li>Current gap: loyalty data is collected but <strong>ignored</strong></li>
+    </ul></div>
+    <div class="card t-m"><h4>App / order-ahead (e-business)</h4><ul>
+      <li>Cuts queues, so it fixes "inconvenient ordering" and supports the mission</li>
+      <li>Lock-in, data capture, lower staff workload at peaks</li>
+      <li>Risks: cost, cyber, excludes non-digital customers, may reduce the "community" feel</li>
+      <li>Online branding must match the physical brand</li>
+    </ul></div>
+    <div class="card t-r"><h4>Robots &amp; AI</h4><ul>
+      <li>For: consistent drinks, speed, less dependence on high-turnover labour</li>
+      <li>Against: capital cost; job losses clash with "community"; breakdowns; customers value friendly baristas</li>
+      <li>Ethics and control: AI personalisation must respect data privacy; review for bias</li>
+    </ul></div>
+    <div class="card t-s"><h4>Cloud</h4><ul>
+      <li>IT is built for administration only. The cloud scales for the app and data analytics with pay-as-you-go cost.</li>
+      <li>Risks: data security, vendor lock-in, dependence on internet connections</li>
+    </ul></div>
+    <div class="card t-t"><h4>Cyber &amp; IT controls</h4><ul>
+      <li><strong>General controls</strong>: access rights, MFA, backups, patching, staff training, business continuity</li>
+      <li><strong>Application controls</strong>: input validation on orders, payment authorisation, EPOS reconciliation</li>
+      <li>Data protection compliance for loyalty data</li>
+    </ul></div>
+    <div class="card"><h4>Disruptive tech / fintech (H2) <span class="gap">gap in notes</span></h4><ul>
+      <li>Disruptive: app ordering, vending, robots change <em>how</em> coffee is bought</li>
+      <li>Fintech: contactless and mobile-wallet payments, in-app payment, digital tipping (which needs controls)</li>
+      <li>Crypto payments: low relevance. Volatile, regulatory risk, little customer demand. Say "not a priority".</li>
+    </ul></div>
+  </div>
+  <div class="box memory"><span class="lbl">6 I's of e-marketing, in one line each</span><strong>Interactivity</strong>: app feedback. <strong>Intelligence</strong>: loyalty data. <strong>Individualisation</strong>: "your usual?" offers. <strong>Integration</strong>: app linked to EPOS and stock. <strong>Industry restructuring</strong>: delivery and ordering platforms. <strong>Independence of location</strong>: order from anywhere.</div>
+</section>
+
+<!-- 9 CONTROL -->
+<section id="control">
+  <div class="sec-head"><div class="num">09</div><div><h2>Control &amp; audit</h2><div class="ref">F1–F3: COSO, internal audit, reporting on controls</div></div></div>
+  <div class="tbl"><table>
+    <thead><tr><th>COSO component</th><th>C Co weakness / point</th></tr></thead>
+    <tbody>
+      <tr><td>Control environment</td><td>Brief ethics section in the handbook; high turnover weakens control culture</td></tr>
+      <tr><td>Risk assessment</td><td>No risk committee; no stated risk appetite</td></tr>
+      <tr><td>Control activities</td><td>Food temperature logs, stock counts at shops and the warehouse, cash and tips handling, supplier CSR checks</td></tr>
+      <tr><td>Information &amp; communication</td><td>EPOS sales dominate; loyalty, NPS and staff data under-used by the board</td></tr>
+      <tr><td>Monitoring</td><td>700 shops with responsibilities delegated to senior staff. Who checks them?</td></tr>
+    </tbody>
+  </table></div>
+  <div class="two">
+    <div class="card t-s"><h4>Does C Co need internal audit?</h4><p>Yes: a listed company, 700 dispersed shops, cash and tips, perishable stock and waste, food safety, overseas suppliers, customer data. Internal audit should report to the <strong>audit committee</strong> for independence.</p></div>
+    <div class="card t-m"><h4>Sustainability &amp; supplier audit</h4><p>Verify the farmers' social commitments (working conditions, wages, environmental practices) and the % of coffee from fairtrade sources. This supports the CSR statement and &lt;IR&gt; with evidence, and helps avoid any accusation of greenwashing.</p></div>
+  </div>
+</section>
+
+<!-- 10 FINANCE -->
+<section id="finance">
+  <div class="sec-head"><div class="num">10</div><div><h2>Finance</h2><div class="ref">G1–G3: KPIs, sources, appraisal, transformation, budgeting</div></div></div>
+  <div class="two">
+    <div class="card"><h4>Sources of finance</h4><ul>
+      <li><strong>Cash reserves</strong> first: the cheapest source and immediately available</li>
+      <li>Debt or bank loans: stable profits support borrowing (gearing isn't given, so don't assume it)</li>
+      <li>Rights issue: <strong>the family's 30% would be diluted</strong> if they don't take up their shares. Expect resistance.</li>
+      <li>Leasing for robots, machines and shop fit-outs; franchising uses franchisees' capital</li>
+    </ul></div>
+    <div class="card t-s"><h4>Investment appraisal</h4><ul>
+      <li>NPV for the app, robots, refurbishment or vending; use sensitivity analysis for uncertain uptake</li>
+      <li><strong>The project life is capped by the 10-year leases</strong>, which shortens payback</li>
+      <li>Include non-financial benefits: NPS, retention, data</li>
+    </ul></div>
+    <div class="card t-m"><h4>Finance transformation</h4><ul>
+      <li>Business partners for each of the 5 divisions (site and menu decisions)</li>
+      <li>Shared services or automation for payroll (a big part-time workforce) and accounts payable</li>
+      <li>Dashboards combining EPOS, loyalty and staff data</li>
+    </ul></div>
+    <div class="card t-r"><h4>Reporting &amp; tax implications</h4><ul>
+      <li>Leases on the balance sheet as right-of-use assets (IFRS 16)</li>
+      <li>App development costs capitalised once the criteria are met (IAS 38)</li>
+      <li>Impairment of underperforming commuter shops</li>
+      <li>Franchise fees recognised as revenue (IFRS 15); tax relief on capital spending</li>
+    </ul></div>
+  </div>
+  <div class="box simple"><span class="lbl">KPIs the pre-seen lists (use them)</span>Revenue per available seat hour · revenue per FTE · average transaction value · order fulfilment time · NPS · customer retention (loyalty) · employee turnover · % fairtrade coffee · waste levels · market share. <strong>Budgeting:</strong> rolling forecasts for volatile bean prices; standard cost per drink; variances for beans (price and FX) and labour (overtime and agency staff caused by turnover).</div>
+</section>
+
+<!-- 11 CHANGE -->
+<section id="change">
+  <div class="sec-head"><div class="num">11</div><div><h2>Change, projects, talent &amp; structure</h2><div class="ref">H1, H3–H6</div></div></div>
+  <div class="two">
+    <div class="card"><h4>Type of change (Balogun &amp; Hope Hailey)</h4><p>Not a crisis, but drift. So: <strong>evolution</strong> (transformational change done gradually), not revolution. Contextual features: <em>Time</em>, medium; <em>Preservation</em>, keep the locations, community brand and farmer relationships; <em>Diversity</em>, 5 divisions and mixed staff; <em>Capability</em>, little change experience; <em>Capacity</em>, cash yes, IT skills no; <em>Readiness</em>, low (staff morale); <em>Power</em>, family and the operations director.</p></div>
+    <div class="card t-s"><h4>Lewin for an app or robot rollout</h4><ul><li><strong>Unfreeze</strong>: share the data (falling NPS, rivals' apps); involve staff</li><li><strong>Change</strong>: pilot in some capital-city shops, train, adjust</li><li><strong>Refreeze</strong>: new KPIs (fulfilment time), rewards, new routines</li></ul><p>Force field: drivers are rivals, customers and data. Resisters are staff fearing robots, cost, and comfort with the status quo.</p></div>
+    <div class="card t-m"><h4>Process redesign</h4><ul>
+      <li><strong>Harmon:</strong> ordering = high strategic importance, low complexity → <em>automate</em> (app, touchscreen). Brewing = high importance, high complexity → <em>keep skilled baristas</em> or use advanced machines. Warehouse = low importance, low complexity → <em>outsource</em> or automate.</li>
+      <li><strong>POPIT</strong> for the app: People (training, new roles), Organisation (digital team), Processes (order-ahead pickup point), IT (app, cloud, EPOS link)</li>
+    </ul></div>
+    <div class="card t-r"><h4>Projects (app example)</h4><ul>
+      <li>Triple constraint: launch before rivals pull further ahead (time) vs cost vs features (scope)</li>
+      <li>Sponsor: marketing or IT director. Project manager: day-to-day delivery</li>
+      <li>Business case → PID → plan (WBS, Gantt, critical path) → control slippage → <strong>post-implementation review</strong> (were benefits achieved?) and <strong>post-project review</strong> (how was the project run?)</li>
+    </ul></div>
+    <div class="card t-t"><h4>Talent, Baldrige, CSFs</h4><ul>
+      <li>Talent: barista development path, retain good part-timers, internal promotion to shop manager, fair tips</li>
+      <li><strong>CSFs</strong>: fast service, coffee quality, convenient location, friendly staff. KPIs: fulfilment time, NPS, turnover, revenue per seat hour</li>
+      <li>Baldrige: weakest on <em>customers</em>, <em>workforce</em> and <em>measurement and knowledge</em> (data ignored)</li>
+    </ul></div>
+    <div class="card"><h4>Structure &amp; organising (H1) <span class="gap">gap in notes</span></h4><ul>
+      <li>Today: a <strong>geographic divisional</strong> structure: 5 divisions → operations director, with central head office functions</li>
+      <li>Mintzberg: close to a <strong>machine bureaucracy</strong> (standardised shops, technostructure at head office). Efficient but slow to innovate.</li>
+      <li>New strategies need structural change: a digital or customer team; a separate <strong>vending</strong> unit; a <strong>franchise</strong> support team (standards, training, audits); more empowered shop managers</li>
+      <li>Collaborative working: franchising, outsourcing (warehouse or IT), shared services (payroll)</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 12 EXAM -->
+<section id="exam">
+  <div class="sec-head"><div class="num">12</div><div><h2>Exam rules: fixes from your practice answers</h2><div class="ref">Read these on the morning of 8 December</div></div></div>
+  <div class="box mistake"><span class="lbl">Lost marks before</span>
+    <ul>
+      <li>Not drawing what the requirement asked for (for example "plot on a risk map"). <strong>Every verb in the requirement gets its own heading.</strong></li>
+      <li>Ignoring data that goes against your argument. Check every row and every competitor.</li>
+      <li>Stating "facts" that aren't in the case. If you infer something, write "this may suggest…".</li>
+      <li>Putting internal issues in PESTEL. Rating impact or likelihood without evidence.</li>
+      <li>Ending with a vague "take drastic action". Give 2–3 specific, owned actions instead.</li>
+    </ul>
+  </div>
+  <div class="two">
+    <div class="card t-s"><h4>Professional skills, in one line each</h4><ul>
+      <li><strong>Communication</strong>: the right format (report, briefing note, email, slides), headings, a respectful tone to directors</li>
+      <li><strong>Commercial acumen</strong>: link to money, customers, rivals and the market</li>
+      <li><strong>Analysis</strong>: calculate, compare, find causes</li>
+      <li><strong>Scepticism</strong>: challenge an assertion politely, using evidence</li>
+      <li><strong>Evaluation</strong>: both sides, then a clear verdict</li>
+    </ul></div>
+    <div class="card t-m"><h4>Timing</h4><ul>
+      <li>About 1.95 minutes per mark: 20 marks ≈ 39 minutes, 10 marks ≈ 20 minutes</li>
+      <li>Read the requirement first, then the exhibits</li>
+      <li>About 1 developed point per 1–1.5 marks</li>
+      <li>Answer every task. Never leave one blank.</li>
+    </ul></div>
+  </div>
+</section>
+
+</main>
+<footer>ACCA SBL · December 2026 pre-seen cheat sheet · Built from pre-seen facts only. Exam-day exhibits will add new information.</footer>
+</body>
+</html>
