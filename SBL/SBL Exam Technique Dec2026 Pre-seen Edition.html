@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBL Exam Technique – Pre-seen Edition (Caynham Co) | Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fs:18px;
+  --bg:#fbf8f4; --paper:#ffffff; --ink:#22201d; --muted:#625a52; --line:#e8e0d6;
+  --brown:#6b3f22; --brown-soft:#f6ede5;
+  --teal:#1f6f6b; --teal-soft:#e7f3f2;
+  --sky:#2d6fa8; --sky-soft:#eaf2fa;
+  --sage:#3b7a55; --sage-soft:#e9f5ee;
+  --rose:#b03a46; --rose-soft:#fbecee;
+  --gold:#94700f; --gold-soft:#fbf5e0;
+  --plum:#6a4b97; --plum-soft:#f2edf9;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs);scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3","Segoe UI",Arial,sans-serif;font-size:1rem;line-height:1.7}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;color:var(--brown);line-height:1.25}
+h1{font-size:2.3rem;margin:.4rem 0 .5rem}
+h2{font-size:1.55rem;margin:0 0 .3rem}
+h3{font-size:1.2rem;margin:1.4rem 0 .4rem;color:var(--teal)}
+h4{font-size:1.05rem;margin:1rem 0 .3rem}
+p{margin:0 0 .8rem}
+ul,ol{margin:0 0 .8rem;padding-left:1.4rem}
+li{margin-bottom:.3rem}
+strong{color:#17150f}
+a{color:var(--sky)}
+
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.bar .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:8px 18px;flex-wrap:wrap}
+.bar .brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--brown);margin-right:8px;font-size:.95rem}
+.bar a{text-decoration:none;color:var(--muted);font-size:.83rem;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.bar a:hover{background:var(--brown-soft);color:var(--brown)}
+.bar .sz{margin-left:auto;display:flex;gap:4px}
+.bar button{font:inherit;font-size:.8rem;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--brown);border-radius:8px;padding:3px 10px;cursor:pointer}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 70px}
+header.hero{padding:34px 0 18px}
+.kicker{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.04em;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:3px 12px}
+.lead{font-size:1.12rem;color:var(--muted);max-width:880px}
+
+.part{margin:34px 0 8px;padding:14px 20px;border-radius:14px;background:var(--brown);color:#fff;scroll-margin-top:64px}
+.part h2{color:#fff;margin:0}
+.part p{margin:.2rem 0 0;color:#ecdccd;font-size:.95rem}
+.part strong{color:#fff}
+
+section.topic{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px 26px 14px;margin:18px 0;scroll-margin-top:70px}
+.thead{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
+.num{flex:0 0 auto;min-width:40px;height:40px;padding:0 8px;border-radius:12px;background:var(--teal);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ref{font-size:.85rem;color:var(--muted);font-style:italic}
+
+.box{border-radius:12px;padding:13px 17px;margin:12px 0;border:1px solid}
+.box .lbl{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:.9rem;margin-bottom:4px}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+.simple{background:var(--brown-soft);border-color:#ead8c8}.simple .lbl{color:var(--brown)}
+.ex{background:var(--sky-soft);border-color:#cfe0f0}.ex .lbl{color:var(--sky)}
+.scen{background:var(--gold-soft);border-color:#eedfae}.scen .lbl{color:var(--gold)}
+.exam{background:var(--plum-soft);border-color:#ddd2ef}.exam .lbl{color:var(--plum)}
+.tips{background:var(--sage-soft);border-color:#cbe5d5}.tips .lbl{color:var(--sage)}
+.trap{background:var(--rose-soft);border-color:#f1cdd2}.trap .lbl{color:var(--rose)}
+.calm{background:var(--teal-soft);border-color:#c7e3e0}.calm .lbl{color:var(--teal)}
+
+/* exhibit look-alikes */
+.exh{background:#fff;border:1px solid #cfc6bb;border-radius:10px;margin:12px 0;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.exh .eh{background:#efe8e0;padding:7px 14px;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:.85rem;color:var(--brown);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.exh .eh span{font-weight:500;color:var(--muted)}
+.exh .eb{padding:12px 16px;font-size:.95rem}
+.exh .eb p:last-child,.exh .eb ul:last-child{margin-bottom:0}
+.mailhead{font-size:.88rem;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:8px}
+.hl{background:#fff3b0;padding:0 2px;border-radius:3px}
+
+.answer{background:#fff;border:1.5px dashed #c9b9a8;border-radius:12px;padding:14px 18px;margin:10px 0}
+.answer .lbl{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:.9rem;color:var(--brown);margin-bottom:4px}
+.mk{display:inline-block;font-size:.75rem;font-weight:700;color:var(--sage);background:var(--sage-soft);border-radius:6px;padding:0 7px;margin-left:4px;white-space:nowrap}
+.sk{display:inline-block;font-size:.75rem;font-weight:700;color:var(--plum);background:var(--plum-soft);border-radius:6px;padding:0 7px;margin-left:4px;white-space:nowrap}
+
+.slide{border:2px solid #d8cdc1;border-radius:10px;background:#fff;margin:10px 0;overflow:hidden}
+.slide .st{background:var(--teal);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;padding:8px 14px}
+.slide .sb{padding:10px 16px}
+.slide .sn{background:#f7f4f0;border-top:1px dashed #d8cdc1;padding:10px 16px;font-size:.93rem}
+.slide .sn b{color:var(--teal)}
+
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:#f4efe9;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;color:var(--brown)}
+tr:nth-child(even) td{background:#fdfbf9}
+td.n{text-align:right;white-space:nowrap}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+.card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:10px 13px;font-size:.95rem}
+.card b{font-family:"Bricolage Grotesque",sans-serif;color:var(--brown)}
+.card.c2{border-top-color:var(--sky)}.card.c3{border-top-color:var(--sage)}.card.c4{border-top-color:var(--plum)}.card.c5{border-top-color:var(--rose)}.card.c6{border-top-color:var(--gold)}
+
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;font-family:"Bricolage Grotesque",sans-serif;color:var(--brown)}
+details[open] summary{margin-bottom:8px}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.note{font-size:.9rem;color:var(--muted)}
+.chk li{list-style:none;margin-left:-1.4rem}
+.chk li::before{content:"☐ ";color:var(--teal);font-weight:700}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:.85rem;color:var(--muted)}
+
+@media (max-width:700px){
+  :root{--fs:17px}
+  h1{font-size:1.8rem}
+  section.topic{padding:18px 14px 8px}
+  .bar .brand{display:none}
+  .bar .in{flex-wrap:nowrap;overflow-x:auto;padding:6px 10px}
+}
+@media print{.bar{display:none}section.topic{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<nav class="bar"><div class="in">
+  <span class="brand">SBL · Dec 26</span>
+  <a href="#p1">1 Exam day</a>
+  <a href="#p2">2 Caynham Co</a>
+  <a href="#p3">3 Likely themes</a>
+  <a href="#p4">4 Exhibits</a>
+  <a href="#p5">5 Task types</a>
+  <a href="#p6">6 Answer formats</a>
+  <a href="#p7">7 Worked tasks</a>
+  <a href="#p8">8 Final 3 days</a>
+  <span class="sz"><button type="button" id="dn" aria-label="Smaller text">A−</button><button type="button" id="up" aria-label="Larger text">A+</button></span>
+</div></nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="kicker">ACCA SBL · Exam Technique &amp; Professional Skills · December 2026 pre-seen edition</span>
+  <h1>Walking into the exam ready for Caynham Co</h1>
+  <p class="lead">This page builds on your first chapter and applies it to the real December 2026 pre-seen. It covers what the exam will look like on screen, every type of exhibit you could meet and how to read it, the kinds of tasks that fit this case, how to set out each answer format, and three fully worked practice tasks. The aim is that nothing on exam day feels new.</p>
+</header>
+
+<section class="topic">
+  <div class="box trap"><span class="lbl">⚠️ Please read first: what this page is, and is not</span>
+    <p>Nobody outside ACCA knows the actual exam questions. Every exhibit and task on this page marked <strong>"Practice"</strong> is <strong>invented by me</strong> to show you the format and approach, based on issues the pre-seen hints at. Don't memorise these answers. In the exam, <strong>new facts will change the situation</strong>, and your answer must be built on those new facts.</p>
+    <p>Everything labelled <strong>"From the pre-seen"</strong> is taken directly from ACCA's pre-seen document.</p>
+  </div>
+</section>
+
+<!-- ===================== PART 1 ===================== -->
+<div class="part" id="p1"><h2>1 · What exam day looks like</h2><p>No surprises: the screen, the clock, the marks</p></div>
+
+<section class="topic">
+  <div class="thead"><div class="num">1.1</div><div><h2>The exam at a glance</h2></div></div>
+  <div class="tw"><table>
+    <tr><th>Feature</th><th>What it means for you</th></tr>
+    <tr><td><strong>Time</strong></td><td>3 hours 15 minutes in total. Reading, planning and writing all come out of this time, and you decide how to split it.</td></tr>
+    <tr><td><strong>Marks</strong></td><td>100 marks: <strong>80 technical + 20 professional skills</strong>. Pass mark: <strong>50</strong>.</td></tr>
+    <tr><td><strong>Tasks</strong></td><td>All compulsory. Several tasks, usually split into parts. Each task tells you your <strong>role</strong>, the <strong>audience</strong>, the <strong>format</strong> and the <strong>professional skill</strong> being tested.</td></tr>
+    <tr><td><strong>The pre-seen</strong></td><td>The Caynham Co pre-seen is <strong>available on screen during the exam</strong>. You don't need to memorise it, only know it well enough to find things fast.</td></tr>
+    <tr><td><strong>Unseen exhibits</strong></td><td>New documents about C Co, released only in the exam: emails, minutes, news, data tables and so on. Usually each task tells you which exhibits to use.</td></tr>
+    <tr><td><strong>Answer area</strong></td><td>A word-processor answer space for each task, with a spreadsheet and sometimes a presentation tool. You type everything.</td></tr>
+    <tr><td><strong>Time per mark</strong></td><td>195 ÷ 100 ≈ <strong>1.95 minutes per mark</strong>. A 10-mark part gets about 20 minutes, a 20-mark task about 39.</td></tr>
+  </table></div>
+
+  <div class="box calm"><span class="lbl">🧘 Anxiety-reducer: the scenario will change, but the method never does</span>
+    <p>On the day, the unseen exhibits will add something new, such as a proposal, a problem, a crisis or a decision. That's normal and expected. You don't need to have predicted it. You only need the same routine every time:</p>
+    <p><strong>Read the requirement → find the facts in the named exhibits → plan headings → write PAIR paragraphs → recommend.</strong></p>
+  </div>
+
+  <h3>1.2 The 6 things to underline in every requirement</h3>
+  <div class="grid">
+    <div class="card"><b>V · Verb</b><br>Evaluate, assess, discuss, recommend, justify, explain. This decides how deep you go.</div>
+    <div class="card c2"><b>M · Marks</b><br>× 1.95 = your minutes. About one well-developed point per mark.</div>
+    <div class="card c3"><b>R · Role</b><br>"You are a consultant", "the internal auditor", "the HR director's assistant". Write in that role.</div>
+    <div class="card c4"><b>A · Audience</b><br>Board, CEO, NEDs, staff, shareholders, the public. This decides the tone.</div>
+    <div class="card c5"><b>F · Format</b><br>Report, briefing paper, email, slides with notes, press release, letter.</div>
+    <div class="card c6"><b>S · Skill</b><br>Communication, commercial acumen, analysis, scepticism or evaluation. <strong>Make it visible.</strong></div>
+  </div>
+
+  <h3>1.3 Suggested time plan for the whole exam</h3>
+  <div class="tw"><table>
+    <tr><th>Time</th><th>What to do</th></tr>
+    <tr><td>0:00 – 0:10</td><td>Scroll through all tasks and marks. Write the <strong>finish clock-time</strong> for each task on your scratchpad. Glance at the exhibit list.</td></tr>
+    <tr><td>0:10 – 3:05</td><td>Work task by task. For each one, about ⅓ of its time reading and planning and ⅔ writing. <strong>Stop at its finish time, even if unfinished.</strong></td></tr>
+    <tr><td>3:05 – 3:15</td><td>Check every task has headings, a conclusion or recommendation, and the right format. Add one sentence where a recommendation is missing.</td></tr>
+  </table></div>
+  <div class="box tips"><span class="lbl">The one rule that saves the most marks</span><p><strong>Never overrun a task.</strong> The first 50% of marks on a new task are the easiest you'll earn all day. The last 20% of a task you've already done well are the hardest.</p></div>
+</section>
+
+<!-- ===================== PART 2 ===================== -->
+<div class="part" id="p2"><h2>2 · Caynham Co on one page</h2><p>What you must be able to find in seconds (all from the pre-seen)</p></div>
+
+<section class="topic">
+  <div class="thead"><div class="num">2.1</div><div><h2>Key facts</h2><div class="ref">From the pre-seen</div></div></div>
+  <div class="grid">
+    <div class="card"><b>Who</b><br>Caynham Co (C Co), a national coffee-shop chain in Mertland. Founded 30 years ago by the Caynham family; listed 5 years ago. <strong>4th largest</strong> chain by shops and revenue.</div>
+    <div class="card c2"><b>Size</b><br><strong>700 shops</strong>, mostly leased (max 10 years). About <strong>6,000 FTE</strong> staff. Revenue <strong>$1,344m</strong> (20X5). One warehouse; head office in the capital.</div>
+    <div class="card c3"><b>Mission</b><br>"Cater for your coffee choice <strong>conveniently and comfortably</strong> in your <strong>community</strong>." Values: top-quality experience, passion and creativity, inclusivity, responsible citizenship.</div>
+    <div class="card c4"><b>Ownership</b><br>Institutional investors <strong>55%</strong>, Caynham family <strong>30%</strong>, others 15%.</div>
+    <div class="card c5"><b>Board</b><br>Split chair and CEO. 6 executive directors (CEO, Operations, Marketing, Finance, HR, IT) and 6 independent NEDs, including the chair. Audit, remuneration and nomination committees. <strong>No risk committee.</strong></div>
+    <div class="card c6"><b>Structure</b><br>5 divisions (4 regional and the capital), each led by a divisional manager reporting to the operations director. Shop managers report to divisional managers.</div>
+  </div>
+
+  <div class="grid">
+    <div class="card c2"><b>Competitive position</b><br>Competes on <strong>convenience of location and customer service</strong>. Furnishings <strong>maintained, not enhanced, for 10 years</strong>. <strong>5th</strong> of the top 10 chains on price and customer satisfaction. Has a loyalty scheme.</div>
+    <div class="card c3"><b>Suppliers</b><br>Coffee beans come <strong>directly from a limited number of farmers in two countries</strong>, with contracts covering service and social responsibility. Milk is local. Other food comes via intermediaries; short-life food is delivered straight to shops.</div>
+    <div class="card c5"><b>People</b><br>Mix of full- and part-time staff, many short-term students. <strong>Staff turnover higher than other major chains</strong> in all categories. Tips are about 10% of what customers pay.</div>
+    <div class="card c4"><b>IT and data</b><br>The IT director says systems are "sufficient for internal administration". Loyalty-scheme data (customer preferences) is collected, but management <strong>pays more attention to EPOS sales figures</strong>.</div>
+    <div class="card"><b>Ethics and CSR</b><br>The staff handbook has only a <strong>brief</strong> ethics section (integrity, sustainability). The website CSR statement promises "community", fair treatment of staff and farmers, and environmental care.</div>
+    <div class="card c6"><b>Finance</b><br>"Financially stable"; <strong>cash reserves have increased</strong> since listing; steady dividend. Margins are average for the large chains. Mostly organic growth, plus 2 small acquisitions in 10 years.</div>
+  </div>
+
+  <h3>2.2 The numbers, and what they tell you</h3>
+  <div class="tw"><table>
+    <tr><th></th><th class="n">20X5</th><th class="n">20X4</th><th class="n">20X3</th><th class="n">20X2</th><th class="n">20X1</th></tr>
+    <tr><td>Revenue ($m) <em>(pre-seen)</em></td><td class="n">1,344</td><td class="n">1,304</td><td class="n">1,264</td><td class="n">1,220</td><td class="n">1,172</td></tr>
+    <tr><td><strong>Revenue growth</strong> <em>(calculated)</em></td><td class="n">3.1%</td><td class="n">3.2%</td><td class="n">3.6%</td><td class="n">4.1%</td><td class="n">–</td></tr>
+    <tr><td>Operating profit margin <em>(pre-seen)</em></td><td class="n">16.4%</td><td class="n">16.8%</td><td class="n">17.0%</td><td class="n">17.1%</td><td class="n">17.2%</td></tr>
+    <tr><td><strong>Operating profit ($m)</strong> <em>(calculated)</em></td><td class="n">220.4</td><td class="n">219.1</td><td class="n">214.9</td><td class="n">208.6</td><td class="n">201.6</td></tr>
+    <tr><td>Coffee / other drinks / food (% of revenue)</td><td class="n">60.2 / 15.9 / 23.9</td><td class="n">60.2 / 15.7 / 24.1</td><td class="n">60.4 / 15.5 / 24.1</td><td class="n">60.4 / 15.3 / 24.3</td><td class="n">60.5 / 15.1 / 24.4</td></tr>
+    <tr><td>Net promoter score (max 10)</td><td class="n">7.6</td><td class="n">7.7</td><td class="n">7.8</td><td class="n">7.8</td><td class="n">7.9</td></tr>
+    <tr><td>Staff satisfaction (max 10)</td><td class="n">6.2</td><td class="n">6.5</td><td class="n">6.8</td><td class="n">7.0</td><td class="n">7.1</td></tr>
+  </table></div>
+
+  <div class="tw"><table>
+    <tr><th>Ratio I calculated from the pre-seen</th><th>Figure</th><th>So what?</th></tr>
+    <tr><td>Market share (1,344 ÷ sector $12bn)</td><td>about <strong>11.2%</strong></td><td>Behind Warmwell (about 15%, $1.8bn) and Romsley (about 14%, $1.68bn)</td></tr>
+    <tr><td>Revenue per shop (1,344 ÷ 700)</td><td>about <strong>$1.92m</strong></td><td>Useful when assessing new shops, closures or franchises</td></tr>
+    <tr><td>Revenue per FTE (1,344 ÷ 6,000)</td><td>about <strong>$224,000</strong></td><td>A productivity benchmark if automation or robots come up</td></tr>
+    <tr><td>Growth over 4 years (compound)</td><td>about <strong>3.5% a year</strong>, slowing every year</td><td>Growth is fading from 4.1% to 3.1%</td></tr>
+    <tr><td>Profit lost to margin erosion</td><td>at the 20X1 margin, 20X5 profit would be $231.2m, not $220.4m</td><td>About <strong>$10.8m</strong> a year lost to rising costs or pricing pressure</td></tr>
+  </table></div>
+
+  <div class="box ex"><span class="lbl">The story the numbers tell, in one paragraph you could adapt in the exam</span>
+    <p>"C Co's revenue has grown every year, but growth has slowed from 4.1% to 3.1%, and operating margin has fallen steadily from 17.2% to 16.4%. Customer advocacy (NPS 7.9 → 7.6) and especially staff satisfaction (7.1 → 6.2) are both declining. Taken with furnishings that have not been enhanced in ten years and above-average staff turnover, this suggests C Co is gradually losing ground, which is consistent with <strong>strategic drift</strong>, even though it remains profitable and cash-rich."</p>
+  </div>
+  <div class="box tips"><span class="lbl">How to use these numbers in the exam</span><p>Don't paste this table into an answer. Pull out <strong>one or two figures</strong> that prove the point you're making, e.g. "staff satisfaction has fallen from 7.1 to 6.2 in four years, the steepest decline of any measure".</p></div>
+</section>
+
+<!-- ===================== PART 3 ===================== -->
+<div class="part" id="p3"><h2>3 · Themes the pre-seen sets up</h2><p>Issues that are "planted" in the pre-seen, the syllabus area each links to, and the model you'd reach for</p></div>
+
+<section class="topic">
+  <p>Examiners use the pre-seen to give you background on issues the unseen exhibits may develop. These are <strong>possibilities, not predictions</strong>. Prepare the thinking, not the answers.</p>
+  <div class="tw"><table>
+    <tr><th>What the pre-seen says</th><th>Possible exam angle</th><th>Syllabus / models to reach for</th></tr>
+    <tr><td>Slowing growth, falling margin and NPS, furnishings not enhanced for 10 years, fewer commuters and city-centre shoppers</td><td>Is C Co drifting? What strategy should it follow?</td><td>C: strategic drift, PESTEL, Five Forces, generic strategies, Ansoff, SAF</td></tr>
+    <tr><td>Competitors franchising and selling branded vending machines</td><td>Evaluate a franchising or vending proposal</td><td>C5 growth methods (organic, franchise, alliances), SAF; G investment appraisal</td></tr>
+    <tr><td>Rising cash reserves, 2 past acquisitions</td><td>Acquisition of a regional chain; use of surplus cash (dividend vs investment)</td><td>C5 M&amp;A; G sources of finance, NPV; B agency (institutional investors)</td></tr>
+    <tr><td>Robots, touchscreens, mobile apps, advanced machines that generate data</td><td>Automation or an app: costs, benefits, staff impact, change management</td><td>E technology and data; H change (Lewin, Balogun &amp; Hope Hailey), project business case, POPIT</td></tr>
+    <tr><td>Loyalty data under-used; IT director complacent</td><td>Big data and analytics opportunity; IT governance</td><td>E big data (Vs), analytics for pricing and products; A leadership</td></tr>
+    <tr><td>Cybersecurity listed as a risk; loyalty data includes personal details</td><td>A data breach: response, press release, controls</td><td>E cyber security; F controls; communication to the public</td></tr>
+    <tr><td>Staff turnover above peers; satisfaction falling; tips</td><td>People strategy, culture, ethics of pay and tips</td><td>H talent management; A culture (cultural web), ethics</td></tr>
+    <tr><td>Brief ethics section; CSR promises; farmers' working conditions</td><td>An ethical dilemma (e.g. a supplier breach) or greenwashing challenge</td><td>A ethics, CSR; B stakeholders (Mendelow), integrated reporting</td></tr>
+    <tr><td>Disposable cups; carbon, waste, water; pressure groups</td><td>Environmental strategy, reporting or an environmental audit</td><td>B sustainability, &lt;IR&gt;; F environmental audit</td></tr>
+    <tr><td>No risk committee; principles-based code; 50/50 board; family holds 30%</td><td>Board effectiveness, a risk committee, family vs institutional investors</td><td>B governance, committees, NED independence; D risk management</td></tr>
+    <tr><td>Beans from few farmers in two countries; climate risk; price volatility</td><td>Supply-chain risk</td><td>D risk assessment, TARA, risk register; C value chain</td></tr>
+    <tr><td>Food safety regulations; short-life food delivered direct to shops; delegated cleanliness duties</td><td>A food contamination incident; control weaknesses</td><td>F internal control (COSO), compliance; D risk; crisis communication</td></tr>
+    <tr><td>KPI list in the pre-seen (seat-hour revenue, order fulfilment time, etc.)</td><td>Design or evaluate a performance-measurement system</td><td>G KPIs; H Baldrige, CSFs</td></tr>
+  </table></div>
+  <div class="box calm"><span class="lbl">🧘 You don't need all of these perfect</span><p>Each task usually draws on <strong>2–3 syllabus areas at once</strong>. If you can talk sensibly about strategy, risk, governance, technology and change, using case facts, you already cover most of the table.</p></div>
+</section>
+
+<!-- ===================== PART 4 ===================== -->
+<div class="part" id="p4"><h2>4 · Every type of exhibit, and how to read it</h2><p>What each looks like, what to hunt for, and the traps. All sample exhibits are <strong>practice versions</strong> I wrote for C Co.</p></div>
+
+<section class="topic">
+  <div class="thead"><div class="num">4.0</div><div><h2>The universal exhibit-reading routine</h2></div></div>
+  <ol class="steps">
+    <li><strong>Read the requirement first</strong>, so you read the exhibit with a purpose.</li>
+    <li><strong>Check who wrote it and why.</strong> A director selling a proposal, a supplier, a journalist and an angry customer all have different motives. That's where your scepticism marks come from.</li>
+    <li><strong>Hunt for the "planted" facts:</strong> numbers, deadlines, names, quotes, contradictions, things missing. Each one is usually worth a mark when used.</li>
+    <li><strong>Link it to the pre-seen.</strong> Does it contradict the mission, the CSR statement or the KPIs?</li>
+    <li><strong>Jot 1–3 words per fact</strong> straight into your answer plan under a heading.</li>
+  </ol>
+</section>
+
+<!-- 4.1 email -->
+<section class="topic">
+  <div class="thead"><div class="num">4.1</div><div><h2>Email or memo from a director or manager</h2><div class="ref">The most common exhibit. Often contains a proposal or a problem.</div></div></div>
+  <div class="exh"><div class="eh">Practice Exhibit · Email<span>Invented for practice</span></div><div class="eb">
+    <div class="mailhead"><strong>From:</strong> Operations Director &nbsp;·&nbsp; <strong>To:</strong> Chief Executive &nbsp;·&nbsp; <strong>Subject:</strong> Robot baristas: let's move fast</div>
+    <p>I've seen the robot coffee machines at the trade fair. The supplier says they can make <span class="hl">120 coffees an hour</span> and will <span class="hl">pay for themselves in 18 months</span>. I propose installing them in <span class="hl">all 700 shops by next summer</span>, which would let us cut barista hours by 40%. Staff turnover is a headache anyway, so this solves two problems at once. I'd like <span class="hl">board approval at Thursday's meeting</span>.</p>
+  </div></div>
+  <div class="tw"><table>
+    <tr><th>What to hunt for</th><th>In this example</th><th>Skill it earns</th></tr>
+    <tr><td>Whose claim is it?</td><td>Payback figure comes from the <strong>supplier</strong></td><td>Scepticism</td></tr>
+    <tr><td>Rushed timescale</td><td>All 700 shops by next summer; approval Thursday</td><td>Scepticism, commercial acumen</td></tr>
+    <tr><td>Conflict with the pre-seen</td><td>Mission says "<strong>comfortably</strong>, in your <strong>community</strong>"; competes on <strong>customer service</strong>. CSR promises a fair environment for staff</td><td>Analysis, evaluation</td></tr>
+    <tr><td>Missing information</td><td>No pilot, no customer research, no maintenance cost, no staff consultation</td><td>Scepticism</td></tr>
+    <tr><td>Hidden stakeholder impact</td><td>Baristas lose hours and tips (about 10% of sales)</td><td>Commercial acumen, ethics</td></tr>
+  </table></div>
+  <div class="box trap"><span class="lbl">Trap</span><p>Taking the director's enthusiasm as fact. In SBL, a director's email is <strong>evidence of an opinion</strong>, not proof.</p></div>
+</section>
+
+<!-- 4.2 minutes -->
+<section class="topic">
+  <div class="thead"><div class="num">4.2</div><div><h2>Board minutes or meeting notes</h2><div class="ref">Shows disagreements, governance behaviour and who holds power</div></div></div>
+  <div class="exh"><div class="eh">Practice Exhibit · Extract from board minutes<span>Invented for practice</span></div><div class="eb">
+    <p><strong>Item 4: Risk management.</strong> A NED asked whether a risk committee should be formed, given recent supplier problems. The Finance Director said the audit committee "already looks at risk when time allows". <span class="hl">The chair closed the discussion as the meeting was running late.</span> No action was recorded.</p>
+    <p><strong>Item 5: Dividend.</strong> Mr J Caynham (family representative) asked for a <span class="hl">special dividend</span> from cash reserves. Two institutional investors have written asking instead for <span class="hl">investment in shop refurbishment</span>.</p>
+  </div></div>
+  <ul>
+    <li><strong>Hunt for:</strong> who disagrees with whom, issues dismissed without action, "when time allows", conflicts between shareholder groups.</li>
+    <li><strong>Links:</strong> governance (committees, chair's role), agency (family 30% vs institutions 55%), risk.</li>
+    <li><strong>Skills:</strong> evaluation (weigh the two shareholder views), scepticism (the finance director's reassurance).</li>
+  </ul>
+</section>
+
+<!-- 4.3 news -->
+<section class="topic">
+  <div class="thead"><div class="num">4.3</div><div><h2>News article or press extract</h2><div class="ref">Brings in external change: competitors, regulation, economy, reputation</div></div></div>
+  <div class="exh"><div class="eh">Practice Exhibit · Mertland Business News<span>Invented for practice</span></div><div class="eb">
+    <p><strong>Warmwell launches 300 franchised kiosks at railway stations.</strong> The market leader says franchising lets it "grow fast without the capital cost". Analysts expect <span class="hl">takeaway sales in stations to grow 12% a year</span>, as hybrid workers who do travel choose quick-service outlets. Meanwhile, the government has announced <span class="hl">a levy on single-use cups from next year</span>.</p>
+  </div></div>
+  <ul>
+    <li><strong>Hunt for:</strong> PESTEL factors (the cup levy is legal and environmental), competitor moves (Five Forces), and growth rates you can use.</li>
+    <li><strong>Remember:</strong> C Co sells <strong>every coffee in disposable cups</strong> (pre-seen), so a cup levy hits it directly. Linking the news to a pre-seen fact earns marks.</li>
+    <li><strong>Trap:</strong> journalists exaggerate. "Analysts expect" is a forecast, not a fact.</li>
+  </ul>
+</section>
+
+<!-- 4.4 financial data -->
+<section class="topic">
+  <div class="thead"><div class="num">4.4</div><div><h2>Financial data, a forecast or a spreadsheet</h2><div class="ref">Where the analysis and scepticism marks sit</div></div></div>
+  <div class="exh"><div class="eh">Practice Exhibit · Franchise proposal: 5-year forecast (prepared by the Marketing Director)<span>Invented for practice</span></div><div class="eb">
+    <div class="tw"><table>
+      <tr><th></th><th class="n">Year 1</th><th class="n">Year 2</th><th class="n">Year 3</th><th class="n">Year 4</th><th class="n">Year 5</th></tr>
+      <tr><td>Franchised outlets opened (cumulative)</td><td class="n">40</td><td class="n">90</td><td class="n">150</td><td class="n">220</td><td class="n">300</td></tr>
+      <tr><td>Franchise fee income ($m)</td><td class="n">4.0</td><td class="n">9.0</td><td class="n">15.0</td><td class="n">22.0</td><td class="n">30.0</td></tr>
+      <tr><td>Support costs ($m)</td><td class="n">(6.0)</td><td class="n">(5.0)</td><td class="n">(5.0)</td><td class="n">(5.0)</td><td class="n">(5.0)</td></tr>
+      <tr><td>Net contribution ($m)</td><td class="n">(2.0)</td><td class="n">4.0</td><td class="n">10.0</td><td class="n">17.0</td><td class="n">25.0</td></tr>
+    </table></div>
+    <p class="note">Assumes no cannibalisation of existing C Co shop sales.</p>
+  </div></div>
+  <h4>What to do with a table like this (5-minute routine)</h4>
+  <ol>
+    <li><strong>Find the driving assumption:</strong> fee income is $100,000 per outlet every year (e.g. 30.0 ÷ 300), and outlets grow from 40 to 300.</li>
+    <li><strong>Test it:</strong> support costs stay flat at $5m while outlets grow 7.5 times. Is that realistic?</li>
+    <li><strong>Find what's missing:</strong> "no cannibalisation" is unlikely if franchises open near C Co shops. Brand-quality controls aren't costed.</li>
+    <li><strong>Do one quick calculation</strong> that changes the picture: e.g. if support costs rose to $10m from year 3, cumulative contribution over 5 years falls from $54m to $39m.</li>
+    <li><strong>Say who prepared it:</strong> the marketing director is sponsoring the proposal.</li>
+  </ol>
+  <div class="box tips"><span class="lbl">You are not being tested on arithmetic</span><p>One or two quick, relevant calculations, explained in words, earn more than a full spreadsheet. Show the working in one line so the marker can follow it.</p></div>
+</section>
+
+<!-- 4.5 customer feedback -->
+<section class="topic">
+  <div class="thead"><div class="num">4.5</div><div><h2>Customer survey, social-media comments or complaints</h2><div class="ref">Evidence about customers, reputation and service quality</div></div></div>
+  <div class="exh"><div class="eh">Practice Exhibit · Selection of online reviews<span>Invented for practice</span></div><div class="eb">
+    <ul>
+      <li>"Queue was 15 minutes at 8am again. Went next door." ★★</li>
+      <li>"Lovely friendly staff, but the sofas are falling apart." ★★★</li>
+      <li>"Ordered on the app, still waited 10 minutes." ★★</li>
+      <li>"Best local café in town, always remember my order." ★★★★★</li>
+    </ul>
+  </div></div>
+  <ul>
+    <li><strong>Hunt for patterns, not individual comments:</strong> speed at peak times, tired furnishings and app problems all link to pre-seen facts (fulfilment time KPI, furnishings not enhanced, falling NPS).</li>
+    <li><strong>Scepticism:</strong> a few reviews are not a representative sample. Say so, and suggest using loyalty and EPOS data to confirm.</li>
+  </ul>
+</section>
+
+<!-- 4.6 consultant / IA report -->
+<section class="topic">
+  <div class="thead"><div class="num">4.6</div><div><h2>Consultant's report, internal audit report or survey findings</h2><div class="ref">Looks authoritative, but read it critically</div></div></div>
+  <div class="exh"><div class="eh">Practice Exhibit · Internal audit findings: food storage (sample of 30 shops)<span>Invented for practice</span></div><div class="eb">
+    <ul>
+      <li><span class="hl">9 of 30 shops</span> had fridge temperature logs missing for more than 3 days.</li>
+      <li>In 6 shops, salads were on sale <span class="hl">after their use-by date</span>.</li>
+      <li>Cleaning of storage areas is delegated to senior staff, but <span class="hl">no manager signs off</span> the checks.</li>
+      <li>Management response: "Will address after the busy Christmas period."</li>
+    </ul>
+  </div></div>
+  <ul>
+    <li><strong>Hunt for:</strong> percentages (9/30 = 30% of shops), the gap between policy and practice, and how management responded.</li>
+    <li><strong>Links:</strong> F internal control and compliance (Food Standards regulations from the pre-seen), D health risk, brand reputation.</li>
+    <li><strong>Scepticism:</strong> delaying a food-safety fix until after the busiest period is when the risk is highest.</li>
+  </ul>
+</section>
+
+<!-- 4.7 project proposal -->
+<section class="topic">
+  <div class="thead"><div class="num">4.7</div><div><h2>Project proposal, business case or project status report</h2><div class="ref">Tests H6 projects and G investment appraisal</div></div></div>
+  <div class="exh"><div class="eh">Practice Exhibit · Mobile app upgrade: project status (month 6 of 9)<span>Invented for practice</span></div><div class="eb">
+    <div class="tw"><table>
+      <tr><th>Measure</th><th>Plan</th><th>Actual</th></tr>
+      <tr><td>Budget spent</td><td class="n">$3.0m</td><td class="n">$4.2m</td></tr>
+      <tr><td>Features completed</td><td class="n">60%</td><td class="n">35%</td></tr>
+      <tr><td>Go-live date</td><td>March</td><td>"To be confirmed"</td></tr>
+    </table></div>
+    <p>Project manager's comment: "Small delays only. The IT director has asked for <span class="hl">three extra features</span> to be added."</p>
+  </div></div>
+  <ul>
+    <li><strong>Analysis:</strong> 40% over budget at this point ($4.2m vs $3.0m), with only 35% of features done against 60% planned. That's a serious slippage, not a "small delay".</li>
+    <li><strong>Hunt for:</strong> scope creep (extra features), unclear go-live, optimism from the project manager.</li>
+    <li><strong>Models:</strong> triple constraint, project sponsor's role, change control, post-implementation review.</li>
+  </ul>
+</section>
+
+<!-- 4.8 interview / staff -->
+<section class="topic">
+  <div class="thead"><div class="num">4.8</div><div><h2>Interview notes, staff survey or a whistleblower message</h2><div class="ref">Reveals culture, ethics and hidden problems</div></div></div>
+  <div class="exh"><div class="eh">Practice Exhibit · Anonymous message to the HR director<span>Invented for practice</span></div><div class="eb">
+    <p>"Our shop manager keeps <span class="hl">part of the card tips</span> for 'shop expenses'. Nobody complains because we're mostly students on short contracts and we're worried about losing shifts. <span class="hl">I don't know who else to tell.</span>"</p>
+  </div></div>
+  <ul>
+    <li><strong>Hunt for:</strong> ethical issues (misappropriating staff tips), power imbalance (short-term students), no safe reporting route.</li>
+    <li><strong>Links to the pre-seen:</strong> CSR promise of a "fair and equitable environment"; high staff turnover; falling staff satisfaction; a brief ethics section in the handbook.</li>
+    <li><strong>Likely answer areas:</strong> ethics and culture (A), whistleblowing and controls (F), HR policy (H), and professional tone if writing to staff.</li>
+  </ul>
+</section>
+
+<!-- 4.9 KPI dashboard -->
+<section class="topic">
+  <div class="thead"><div class="num">4.9</div><div><h2>KPI dashboard or divisional comparison</h2><div class="ref">Asks you to analyse performance or design measures</div></div></div>
+  <div class="exh"><div class="eh">Practice Exhibit · Divisional KPIs, 20X5<span>Invented for practice</span></div><div class="eb">
+    <div class="tw"><table>
+      <tr><th>Division</th><th class="n">Shops</th><th class="n">Revenue ($m)</th><th class="n">Order fulfilment (mins)</th><th class="n">Staff turnover</th></tr>
+      <tr><td>Capital city</td><td class="n">180</td><td class="n">410</td><td class="n">8.5</td><td class="n">62%</td></tr>
+      <tr><td>North</td><td class="n">140</td><td class="n">250</td><td class="n">5.0</td><td class="n">38%</td></tr>
+    </table></div>
+  </div></div>
+  <ul>
+    <li><strong>Always compute a "per" figure:</strong> revenue per shop is $2.28m in the capital vs $1.79m in the North. The capital earns more per shop but has slower service and much higher turnover.</li>
+    <li><strong>Then interpret:</strong> high-volume city shops (commuter takeaways) are under pressure at peak times. That links turnover to service speed and to the pre-seen challenge of "serving customers quickly at busy times".</li>
+  </ul>
+</section>
+
+<!-- 4.10 other -->
+<section class="topic">
+  <div class="thead"><div class="num">4.10</div><div><h2>Other exhibit types you may see</h2></div></div>
+  <div class="tw"><table>
+    <tr><th>Exhibit</th><th>What it usually tests</th><th>Quick tip</th></tr>
+    <tr><td>Letter or email from an institutional investor</td><td>Governance, agency, investor relations</td><td>Investors hold 55%. Their concerns carry real power (Mendelow: key player)</td></tr>
+    <tr><td>Regulator or inspector notice</td><td>Compliance, controls, risk, crisis response</td><td>Consequences of non-compliance: fines, closure, reputation</td></tr>
+    <tr><td>Supplier or pressure-group letter</td><td>Ethics, CSR, supply-chain risk</td><td>Compare with the CSR statement on the website (pre-seen section 4)</td></tr>
+    <tr><td>Job description or HR policy extract</td><td>Talent, leadership, roles</td><td>Look for gaps between the policy and what's happening</td></tr>
+    <tr><td>Organisation chart or new structure proposal</td><td>Organisational structure, shared services, centralisation</td><td>Who reports to whom? Span of control? Duplication?</td></tr>
+    <tr><td>IT systems description or cyber-incident report</td><td>Technology, data, cyber security, controls</td><td>The IT director's "sufficient" view is a complacency signal</td></tr>
+    <tr><td>Sustainability data (carbon, waste, water)</td><td>&lt;IR&gt;, environmental audit, reliable reporting</td><td>Check coverage and who verified the data</td></tr>
+  </table></div>
+</section>
+
+<!-- ===================== PART 5 ===================== -->
+<div class="part" id="p5"><h2>5 · The task types, and how to approach each</h2><p>Typical requirement wording, a planning skeleton, and one strong sample paragraph using C Co facts</p></div>
+
+<section class="topic">
+  <p>Below are the most common requirement patterns. For each you get: <strong>what's being asked</strong>, a <strong>plan skeleton</strong> to type as headings, and a <strong>sample paragraph</strong>. Facts in the sample paragraphs come from the pre-seen or from the practice exhibits in Part 4.</p>
+
+  <details open><summary>5.1 "Evaluate the proposal to…" (strategy / investment)</summary>
+    <p><strong>Plan:</strong> Suitability → Acceptability (returns, risk, stakeholder reaction) → Feasibility → Concerns about the evidence → Recommendation (approve / reject / approve subject to…)</p>
+    <div class="answer"><span class="lbl">Sample paragraph · robot baristas (Exhibit 4.1)</span>
+    <p><strong>Suitability.</strong> Faster coffee making directly addresses the sector's main operational challenge of serving customers quickly at busy times, especially in high-volume commuter locations. However, C Co competes mainly on <strong>customer service</strong>, and its mission is to serve customers "comfortably in your community". Replacing baristas in every shop risks weakening the friendly service that differentiates it. Robots may suit high-volume takeaway shops better than community shops where customers stay. <span class="mk">2</span></p></div>
+  </details>
+
+  <details><summary>5.2 "Assess the risks…" / "Recommend how risks should be managed"</summary>
+    <p><strong>Plan:</strong> For each risk: describe it with case facts → likelihood and impact → TARA response with a specific action → overall priority.</p>
+    <div class="answer"><span class="lbl">Sample paragraph · supply of coffee beans (pre-seen)</span>
+    <p><strong>Concentration of bean supply (high impact, rising likelihood).</strong> C Co buys its beans directly from a limited number of farmers in only two countries, and some of its coffees can only be made with specific beans. A harvest failure, crop disease or extreme weather in either country could remove core products from 700 shops, and higher-quality beans are hard to replace on the open market. Coffee is 60.2% of revenue, about $809m, so the exposure is significant. C Co should <strong>reduce</strong> the risk by qualifying additional farmers in a third country for its main blends, and holding buffer inventory at its warehouse. <span class="mk">2</span></p></div>
+  </details>
+
+  <details><summary>5.3 "Analyse the stakeholders…" / "Advise how to manage stakeholders"</summary>
+    <p><strong>Plan:</strong> For each stakeholder: power (with evidence) → interest (with evidence) → Mendelow position → likely reaction → how to manage them.</p>
+    <div class="answer"><span class="lbl">Sample paragraph · Caynham family</span>
+    <p><strong>Caynham family: key player.</strong> With 30% of the shares and a founder's legacy, the family has high power: it can block special resolutions and influence board appointments. Its interest in any change to C Co's identity, such as replacing baristas with robots, is likely to be high, given the company's emphasis on community. The board should consult the family's representative early and show how the proposal protects the brand. <span class="mk">2</span></p></div>
+  </details>
+
+  <details><summary>5.4 "Evaluate the governance / board / committees…"</summary>
+    <p><strong>Plan:</strong> Compare what exists with good practice → the weakness and its consequence for C Co → specific fix.</p>
+    <div class="answer"><span class="lbl">Sample paragraph · no risk committee (pre-seen and Exhibit 4.2)</span>
+    <p><strong>Absence of a risk committee.</strong> C Co faces significant and growing risks: supply concentration, cyber security, food safety and climate. The audit committee looking at risk "when time allows" shows risk oversight is not given priority. A principles-based code does not require a risk committee, but given the scale of these risks, the board should establish one, chaired by an independent NED, to oversee a group risk register. <span class="mk">2</span> <span class="sk">Scepticism</span></p></div>
+  </details>
+
+  <details><summary>5.5 "Explain how data analytics / technology could…"</summary>
+    <p><strong>Plan:</strong> Opportunity → how exactly it would work for C Co → benefit (with a KPI) → risks and controls → recommendation or pilot.</p>
+    <div class="answer"><span class="lbl">Sample paragraph · loyalty data</span>
+    <p><strong>Using loyalty data to personalise offers.</strong> C Co already collects members' food and drink preferences but relies mainly on EPOS sales totals, which show <em>what</em> sells but not <em>who</em> buys it. Analysing loyalty data could identify customers who are visiting less often and send them targeted offers, supporting the customer-retention KPI and helping reverse the decline in NPS from 7.9 to 7.6. Because this is personal data, C Co must strengthen data security and obtain clear customer consent. <span class="mk">2</span></p></div>
+  </details>
+
+  <details><summary>5.6 "Discuss the ethical issues… and recommend…"</summary>
+    <p><strong>Plan:</strong> Identify the ethical issue → who is harmed → conflict with C Co's values or CSR statement → consequences → actions (immediate, then preventive).</p>
+    <div class="answer"><span class="lbl">Sample paragraph · tips (Exhibit 4.8)</span>
+    <p><strong>Withholding staff tips.</strong> A shop manager keeping part of the staff's tips would be taking money that customers intended for the staff, a breach of integrity, and it contradicts C Co's public promise of a "fair and equitable environment". The staff affected are students on short contracts with little power to complain, which makes the abuse worse. The HR director should investigate confidentially, set a group-wide tips policy so tips are paid transparently through payroll, and introduce an independent whistleblowing line. <span class="mk">2</span></p></div>
+  </details>
+
+  <details><summary>5.7 "Explain how the change should be managed / advise on implementation"</summary>
+    <p><strong>Plan:</strong> Type of change (Balogun &amp; Hope Hailey) → contextual features (time, scope, readiness, power…) → causes of resistance → Lewin stages with specific actions → communication plan.</p>
+    <div class="answer"><span class="lbl">Sample paragraph · readiness for change</span>
+    <p><strong>Readiness and capability.</strong> Staff satisfaction has fallen from 7.1 to 6.2 and turnover is above that of other chains, so staff are unlikely to welcome change that threatens their hours. Many staff are short-term part-timers, so traditional consultation will reach them poorly. C Co should explain the reasons for the change through shop managers, involve experienced baristas in piloting it, and guarantee that no permanent staff lose hours during the pilot. <span class="mk">2</span></p></div>
+  </details>
+
+  <details><summary>5.8 "Evaluate the internal controls… / recommend improvements"</summary>
+    <p><strong>Plan:</strong> Weakness (fact) → consequence → specific control: what, who, how often.</p>
+    <div class="answer"><span class="lbl">Sample paragraph · food storage (Exhibit 4.6)</span>
+    <p><strong>Missing temperature logs.</strong> Nine of the thirty shops sampled (30%) had no fridge temperature records for over three days. If this is representative, around 210 of C Co's 700 shops may be unable to show that perishable food was stored safely, risking customer illness and breaches of Food Standards regulations. Digital temperature sensors with automatic alerts to the shop manager and divisional manager would remove reliance on manual logs. <span class="mk">2</span></p></div>
+  </details>
+
+  <details><summary>5.9 "Assess performance using appropriate KPIs / recommend KPIs"</summary>
+    <p><strong>Plan:</strong> Calculate a few ratios → interpret trends and causes → recommend KPIs linked to critical success factors, financial and non-financial.</p>
+    <div class="answer"><span class="lbl">Sample paragraph · profitability</span>
+    <p><strong>Profitability.</strong> Revenue rose 14.7% between 20X1 and 20X5 ($1,172m to $1,344m), but operating margin fell from 17.2% to 16.4%. Had the 20X1 margin been maintained, operating profit would be about $10.8m higher. This suggests costs, possibly staffing and supplies, are rising faster than C Co can raise prices, which matches its middle position (5th of 10) on price. <span class="mk">2</span></p></div>
+  </details>
+
+  <details><summary>5.10 "Prepare a press release / statement to the public"</summary>
+    <p><strong>Plan:</strong> Headline → what happened → what it means for customers → what C Co is doing → contact. Plain, calm, accountable. No blame, no confidential details.</p>
+    <p>See the full worked example in Part 7, Task B.</p>
+  </details>
+
+  <details><summary>5.11 "Advise on sustainability / integrated reporting…"</summary>
+    <p><strong>Plan:</strong> Why it matters to C Co (brand, pressure groups, investors) → what to report or change (capitals, metrics) → how to make it credible (controls, assurance) → recommendation.</p>
+    <div class="answer"><span class="lbl">Sample paragraph · disposable cups</span>
+    <p><strong>Single-use cups.</strong> Every C Co coffee is sold in a disposable cup, while the sector is under scrutiny from environmental groups and the website claims "particular attention to our impact upon the environment". This gap creates a reputational risk of greenwashing accusations, and any cup levy would add cost directly. C Co could offer a discount for reusable cups and switch to recyclable cups, reporting progress against a published waste target. <span class="mk">2</span></p></div>
+  </details>
+</section>
+
+<!-- ===================== PART 6 ===================== -->
+<div class="part" id="p6"><h2>6 · Answer formats: what each must look like</h2><p>Communication marks are the easiest marks in the exam. Copy these layouts.</p></div>
+
+<section class="topic">
+  <div class="tw"><table>
+    <tr><th>Format</th><th>Must include</th><th>Tone</th><th>Common mistake</th></tr>
+    <tr><td><strong>Report</strong></td><td>To / From / Date / Subject; introduction; numbered headings taken from the requirement; conclusion and recommendations</td><td>Formal, objective</td><td>No headings, so it reads as one long essay</td></tr>
+    <tr><td><strong>Briefing paper / note</strong></td><td>Same header; shorter; purpose line; direct points under headings</td><td>Concise, decision-focused</td><td>Long theory introduction</td></tr>
+    <tr><td><strong>Memo</strong></td><td>Header block; short body; action points</td><td>Internal, professional</td><td>Writing it like a letter</td></tr>
+    <tr><td><strong>Email</strong></td><td>To; Subject; greeting; purpose sentence; bold mini-headings; next steps; sign-off with your role</td><td>Professional, matched to the reader</td><td>Too casual, or no next steps</td></tr>
+    <tr><td><strong>Slides + notes</strong></td><td>Slide title; 3–5 short bullets; full explanation in <strong>speaker notes</strong></td><td>Clear, presentable</td><td>Bullets only, with no notes, which earns very few marks</td></tr>
+    <tr><td><strong>Press release</strong></td><td>Headline; date and place; facts; impact on the public; actions; contact</td><td>Plain, calm, accountable</td><td>Jargon, blaming staff, revealing internal detail</td></tr>
+    <tr><td><strong>Letter</strong></td><td>Addresses (simplified); date; "Dear…"; subject; paragraphs; "Yours sincerely/faithfully"</td><td>Courteous, formal</td><td>Forgetting who it's addressed to</td></tr>
+    <tr><td><strong>Meeting notes / talking points</strong></td><td>Headings and numbered points, each a full sentence</td><td>Practical</td><td>Single words with no explanation</td></tr>
+  </table></div>
+
+  <h3>Header blocks to type on autopilot</h3>
+  <div class="answer"><span class="lbl">Report / briefing paper</span>
+    <p><strong>To:</strong> Board of Directors, Caynham Co<br><strong>From:</strong> [your role as stated in the task, e.g. Strategy Consultant]<br><strong>Date:</strong> [today]<br><strong>Subject:</strong> [repeat the requirement's topic]</p>
+    <p><strong>1. Introduction</strong>: "This report evaluates… and recommends…"</p>
+  </div>
+  <div class="answer"><span class="lbl">Email</span>
+    <p><strong>To:</strong> Chief Executive<br><strong>Subject:</strong> [topic]: [what you need from them]</p>
+    <p>Dear Chief Executive,<br>I am writing to… <em>(one-sentence purpose)</em></p>
+    <p><strong>[Heading]</strong>…<br><strong>Next steps</strong>…</p>
+    <p>Kind regards,<br>[Your role]</p>
+  </div>
+  <div class="box tips"><span class="lbl">Use the names and titles from the pre-seen</span><p>Address people by the titles in C Co's board chart: Chief Executive, Operations Director, Marketing Director, Finance Director, HR Director, IT Director, Chair. Writing to "the manager" when the task says "the HR director" costs communication marks.</p></div>
+</section>
+
+<!-- ===================== PART 7 ===================== -->
+<div class="part" id="p7"><h2>7 · Three fully worked practice tasks</h2><p>Try each one timed before opening the answer. All exhibits are invented for practice.</p></div>
+
+<!-- TASK A -->
+<section class="topic" id="ta">
+  <div class="thead"><div class="num">A</div><div><h2>Task A · Report evaluating a franchising proposal (14 marks + 2 scepticism, about 31 minutes)</h2></div></div>
+  <div class="exh"><div class="eh">Practice Exhibit A1 · Email from the Marketing Director to the Board<span>Invented</span></div><div class="eb">
+    <p>"Warmwell is opening franchised kiosks at railway stations, and we must respond. I propose we franchise <strong>300 C Co outlets over 5 years</strong>, mainly in station and motorway service locations. Franchisees pay a fee of <strong>$100,000 per outlet per year</strong>. My forecast shows <strong>$54m of cumulative net contribution over 5 years</strong>, and no capital outlay for us. We should announce this at the results presentation next month."</p>
+  </div></div>
+  <div class="exh"><div class="eh">Practice Exhibit A2 · Comments from the Operations Director<span>Invented</span></div><div class="eb">
+    <p>"Support costs are shown flat at $5m a year from year 2, but I would need area managers to check standards at 300 extra sites. We already struggle to keep quality consistent across our own 700 shops, and our NPS has fallen four years in a row. I'd estimate support costs nearer $10m a year once there are more than 100 franchises."</p>
+  </div></div>
+  <div class="box exam"><span class="lbl">Requirement</span>
+    <p>As a strategy consultant, write a <strong>report</strong> to the board of C Co which <strong>evaluates</strong> the franchising proposal and recommends whether it should be announced next month. <strong>(14 marks)</strong> Professional skills marks are available for demonstrating <strong>scepticism</strong>. <strong>(2 marks)</strong></p>
+    <p class="note">Use Exhibit 4.4 (the forecast table in Part 4) as well.</p>
+  </div>
+  <details><summary>✅ Open the model answer</summary>
+  <div class="answer">
+    <p><strong>REPORT</strong><br><strong>To:</strong> Board of Directors, Caynham Co<br><strong>From:</strong> Strategy Consultant<br><strong>Subject:</strong> Evaluation of the proposed franchising programme</p>
+    <p><strong>1. Introduction</strong><br>This report evaluates the Marketing Director's proposal to franchise 300 outlets over five years and recommends whether it should be announced next month.</p>
+
+    <p><strong>2. Suitability</strong></p>
+    <p><strong>Response to changing customer habits.</strong> Fewer workers commute to city centres and shoppers visit town centres less often, so C Co's traditional locations are losing footfall. Station and motorway outlets follow customers to where they now are, which addresses the slowing revenue growth (down from 4.1% to 3.1%). <span class="mk">2</span></p>
+    <p><strong>Fit with mission and positioning.</strong> C Co's mission stresses serving customers "comfortably in your community", and it competes on customer service. Small takeaway kiosks offer convenience but not comfort or community, so the brand could become less distinctive. <span class="mk">1</span></p>
+    <p><strong>Low-capital growth.</strong> Franchisees fund the outlets, so C Co can expand quickly without using its cash reserves, and local franchisees bring knowledge and reputation, as the pre-seen notes. <span class="mk">1</span></p>
+
+    <p><strong>3. Acceptability</strong></p>
+    <p><strong>Returns.</strong> The forecast shows $54m of cumulative net contribution over five years, an average of about $10.8m a year, which is under 5% of C Co's current annual operating profit of $220.4m. The return is modest relative to the brand risk involved. <span class="mk">1</span></p>
+    <p><strong>Shareholders.</strong> Institutional investors (55%) may welcome capital-light growth. The Caynham family (30%) may be concerned about loss of control over a brand built over 30 years, and should be consulted before any announcement. <span class="mk">1</span></p>
+    <p><strong>Brand risk.</strong> Franchisees control day-to-day service. A food-safety failure or poor service at one franchise would damage the reputation of all 700 C Co shops, and brand reputation is already identified as a key sector risk. <span class="mk">2</span></p>
+
+    <p><strong>4. Feasibility</strong></p>
+    <p><strong>Capability to control quality.</strong> C Co has no franchising experience. The Operations Director reports existing difficulty keeping quality consistent across its own shops, supported by four consecutive years of falling NPS (7.9 to 7.6). Supervising 300 independent operators would stretch this further. C Co would need a franchise manual, training and an audit programme before launch. <span class="mk">2</span></p>
+
+    <p><strong>5. Reliability of the forecast</strong> <span class="sk">Scepticism</span></p>
+    <p><strong>Support costs are understated.</strong> Costs are held at $5m while outlets grow from 90 to 300. Using the Operations Director's estimate of $10m from year 3, cumulative contribution falls from $54m to about $39m, a reduction of over a quarter. <span class="mk">1</span></p>
+    <p><strong>Cannibalisation ignored.</strong> The forecast assumes no lost sales at existing shops. Franchises near C Co shops will inevitably take some customers. The forecast was also prepared by the proposal's sponsor and has not been independently reviewed. <span class="mk">1</span></p>
+    <p><strong>Fee assumption untested.</strong> The $100,000 annual fee per outlet has no market evidence attached. Franchisees will only pay it if their outlets are profitable, which has not been shown. <span class="mk">1</span></p>
+
+    <p><strong>6. Conclusion and recommendation</strong><br>Franchising is a suitable response to changing customer habits, but the forecast is optimistic and C Co does not yet have the capability to protect its brand across 300 franchises. I recommend the board <strong>does not announce the full programme next month</strong>. Instead it should: (i) commission an independent review of the forecast, including cannibalisation and realistic support costs; (ii) develop franchise standards and an audit regime; and (iii) run a pilot of around 10 station outlets for 12 months, measured on NPS, order fulfilment time and franchisee profitability, before deciding on a wider roll-out. <span class="mk">2</span></p>
+  </div>
+  <p class="note">The model answer contains more creditable points than the 14 available, as real marking guides do. Around 7/14 plus 1/2 for scepticism would be a pass-level answer.</p>
+  </details>
+</section>
+
+<!-- TASK B -->
+<section class="topic" id="tb">
+  <div class="thead"><div class="num">B</div><div><h2>Task B · Press release after a food-safety incident (8 marks + 2 communication, about 20 minutes)</h2></div></div>
+  <div class="exh"><div class="eh">Practice Exhibit B1 · Incident summary from the Operations Director (internal, confidential)<span>Invented</span></div><div class="eb">
+    <p>"Yesterday <strong>23 customers</strong> at <strong>4 shops in the North division</strong> reported stomach illness after eating chicken salads. All four shops received salads from the same supplier, <strong>FreshFold Ltd</strong>, delivered direct to shops. Two customers were treated in hospital and have since gone home. We have removed all FreshFold products from all 700 shops. The Food Standards Authority is investigating. Internally, we have found that <strong>two of the four shops had no fridge temperature records for the past week</strong>. Social media is calling us 'Caynham Poison Co'."</p>
+  </div></div>
+  <div class="box exam"><span class="lbl">Requirement</span>
+    <p>As assistant to the Marketing Director, prepare a <strong>press release</strong> for the public and media about the incident. <strong>(8 marks)</strong> Professional skills marks are available for demonstrating <strong>communication</strong>. <strong>(2 marks)</strong></p>
+  </div>
+  <div class="box tips"><span class="lbl">Plan before writing (4 minutes)</span>
+    <ul>
+      <li><strong>Include:</strong> what happened, care for those affected, products withdrawn everywhere, cooperation with the regulator, what customers should do, a contact point.</li>
+      <li><strong>Leave out:</strong> the missing temperature records (internal, unconfirmed and legally sensitive), blame on the supplier before the investigation ends, and the "Poison Co" nickname.</li>
+      <li><strong>Tone:</strong> sincere, calm, accountable, plain English. Link to the "community" values.</li>
+    </ul>
+  </div>
+  <details><summary>✅ Open the model answer</summary>
+  <div class="answer">
+    <p><strong>PRESS RELEASE · FOR IMMEDIATE RELEASE</strong><br><strong>[Date] · Mertland</strong></p>
+    <p><strong>Caynham Co withdraws all chicken salads as a precaution while illness reports are investigated</strong></p>
+    <p>Caynham Co is aware that a number of customers who bought chicken salads at four of our shops in the North of Mertland have reported feeling unwell. We are truly sorry to everyone affected. We have been in contact with them, and we understand that those who needed hospital treatment have now returned home. <span class="mk">2</span></p>
+    <p><strong>What we have done.</strong> As a precaution, we have removed all products from the supplier concerned from all 700 of our shops nationwide. These products will not return to sale until we are completely satisfied they are safe. <span class="mk">1</span></p>
+    <p><strong>Working with the authorities.</strong> We are cooperating fully with the Food Standards Authority's investigation, and we are also carrying out our own thorough review of food handling and storage in our shops. <span class="mk">2</span></p>
+    <p><strong>Advice to customers.</strong> Any customer who bought a chicken salad from a Caynham shop in the last week and still has it should not eat it, but return it to any of our shops for a full refund. Anyone feeling unwell should seek medical advice. <span class="mk">1</span></p>
+    <p><strong>Our commitment.</strong> As your community coffee company, the safety of our customers comes before everything else. We will share the findings of the investigation and the actions we take as soon as they are available. <span class="mk">1</span></p>
+    <p><strong>Contact:</strong> Customer care line [number] · Media enquiries: Caynham Co press office [email] <span class="mk">1</span></p>
+    <p class="note">Communication 2/2: correct press-release format, plain language, apologetic but not admitting legal liability, no internal or unconfirmed details, and clear actions for the public.</p>
+  </div>
+  </details>
+  <div class="box trap"><span class="lbl">What would lose marks</span><ul><li>"FreshFold Ltd caused this", which blames a supplier before the investigation and creates legal risk.</li><li>"Two shops failed to keep temperature records", which publishes unconfirmed internal findings.</li><li>Corporate jargon: "We are leveraging our robust governance framework…"</li></ul></div>
+</section>
+
+<!-- TASK C -->
+<section class="topic" id="tc">
+  <div class="thead"><div class="num">C</div><div><h2>Task C · Presentation slides with notes on the robot barista proposal (10 marks + 2 commercial acumen, about 23 minutes)</h2></div></div>
+  <div class="box exam"><span class="lbl">Requirement</span>
+    <p>Using Exhibit 4.1 (Part 4), prepare <strong>3 presentation slides with accompanying notes</strong> for the board, which assess the <strong>benefits and risks</strong> of the Operations Director's robot proposal and recommend a way forward. <strong>(10 marks)</strong> Professional skills marks are available for demonstrating <strong>commercial acumen</strong>. <strong>(2 marks)</strong></p>
+  </div>
+  <details><summary>✅ Open the model answer</summary>
+    <div class="slide"><div class="st">Slide 1 · Potential benefits</div>
+      <div class="sb"><ul><li>Faster service at peak times</li><li>Consistent coffee quality</li><li>Less dependence on hard-to-retain staff</li><li>Customer and product data</li></ul></div>
+      <div class="sn"><b>Notes:</b> Serving customers quickly at busy times is the sector's biggest operational challenge, and robots producing 120 coffees an hour could cut queues in high-volume commuter shops. <span class="mk">1</span> Automated brewing gives the same quality in every shop, supporting a brand whose NPS has slipped from 7.9 to 7.6. <span class="mk">1</span> With turnover higher than at other chains, robots would reduce the cost and disruption of constantly recruiting and training baristas. <span class="mk">1</span> Advanced machines also generate data on what customers order and when, which could improve stock planning and reduce waste. <span class="mk">1</span></div>
+    </div>
+    <div class="slide"><div class="st">Slide 2 · Key risks</div>
+      <div class="sb"><ul><li>Weakens our service-based positioning</li><li>Payback claim unverified</li><li>Staff and reputational impact</li><li>Roll-out too fast</li></ul></div>
+      <div class="sn"><b>Notes:</b> C Co competes on customer service and promises comfort and community. In community shops where customers stay, robots may feel impersonal and erode our advantage. <span class="mk">1</span> The 18-month payback comes from the supplier and excludes maintenance, downtime and installation, so it needs independent testing. <span class="mk">1</span> <span class="sk">Commercial acumen</span> Cutting barista hours by 40% would reduce staff income, including tips, at a time when staff satisfaction has already fallen from 7.1 to 6.2. It contradicts our CSR promise of a fair environment and could attract negative publicity. <span class="mk">1</span> Installing in all 700 shops by next summer leaves no time to learn from problems. A failure would affect the whole chain at once. <span class="mk">1</span></div>
+    </div>
+    <div class="slide"><div class="st">Slide 3 · Recommendation</div>
+      <div class="sb"><ul><li>Do not approve the full roll-out on Thursday</li><li>12-month pilot in 20 high-volume takeaway shops</li><li>Measure: fulfilment time, NPS, revenue per FTE, downtime</li><li>Redeploy baristas to customer service; no job losses in the pilot</li></ul></div>
+      <div class="sn"><b>Notes:</b> A pilot in busy station and city-centre shops, where speed matters most, would test the supplier's claims under real conditions at limited cost. <span class="mk">1</span> Success should be judged on order fulfilment time, NPS, revenue per FTE (currently about $224,000) and machine downtime, against similar non-pilot shops. Redeploying baristas to greet and serve customers would protect service quality and staff goodwill, and the board can then decide on a selective roll-out matched to shop type. <span class="mk">1</span> <span class="sk">Commercial acumen</span></div>
+    </div>
+    <p class="note">Notice how the slides stay short and the <strong>notes</strong> carry the marks. Commercial acumen comes from linking to C Co's positioning, its staff situation, the shop-type differences and a realistic, measurable pilot.</p>
+  </details>
+</section>
+
+<!-- ===================== PART 8 ===================== -->
+<div class="part" id="p8"><h2>8 · Your final 3 days, and exam-day calm</h2><p>Exam: Tuesday 8 December 2026</p></div>
+
+<section class="topic">
+  <div class="tw"><table>
+    <tr><th>Day</th><th>What to do</th><th>Time</th></tr>
+    <tr><td><strong>Sat 5 Dec</strong></td><td>Read this page. Do <strong>Task A</strong> timed (31 min) and compare with the model answer. Re-read the pre-seen once, slowly, with Part 2 open.</td><td>3–4 h</td></tr>
+    <tr><td><strong>Sun 6 Dec</strong></td><td>Do <strong>Tasks B and C</strong> timed. Send me any one answer for marking. Read the 5 professional-skills phrase banks (Chapter 1, section 16). Practise typing the report, email and slide layouts once.</td><td>3–4 h</td></tr>
+    <tr><td><strong>Mon 7 Dec</strong></td><td><strong>Light only.</strong> Skim Part 2 and Part 3 of this page, your revision cheat sheet and the model mnemonics. Check your exam docket, ID, route and start time. Stop studying by early evening. Sleep.</td><td>1–2 h</td></tr>
+    <tr><td><strong>Tue 8 Dec</strong></td><td>Exam day. Eat, arrive early, use the routine below.</td><td>–</td></tr>
+  </table></div>
+
+  <h3>If you get stuck in the exam</h3>
+  <div class="tw"><table>
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>"I don't recognise this topic"</td><td>Use common sense with case facts, structured with PAIR. A sensible, case-based answer still scores. Ask yourself: what's the problem, why does it matter for C Co, and what should they do?</td></tr>
+    <tr><td>"I can't think of a model"</td><td>You don't need one unless it's named. Use headings from the requirement.</td></tr>
+    <tr><td>"I'm running out of time on a task"</td><td>Write 2–3 short headed points with one-line explanations, add a recommendation, and move on.</td></tr>
+    <tr><td>"My mind went blank"</td><td>Go back to the requirement and underline V-M-R-A-F-S. Open the named exhibit and list every number or quote in it. Each is a point to write about.</td></tr>
+    <tr><td>"The new exhibits change everything I prepared"</td><td>That's intended. The pre-seen is background; the exhibits are the question. Trust the routine.</td></tr>
+  </table></div>
+
+  <h3>Exam-day checklist</h3>
+  <ul class="chk">
+    <li>For every task: V-M-R-A-F-S underlined before reading the exhibits</li>
+    <li>Finish clock-times written for every task</li>
+    <li>Headings taken from the requirement</li>
+    <li>Every paragraph: Point → Apply (case fact) → Implication → Response</li>
+    <li>At least one number used where data is given</li>
+    <li>The named professional skill made visible ("this assumption appears optimistic…")</li>
+    <li>A clear conclusion and recommendation in every task: what, who, when, why</li>
+    <li>The right format and audience: report header, slides with notes, press release tone</li>
+    <li>No task overrun</li>
+  </ul>
+
+  <div class="box calm"><span class="lbl">🧘 Last word</span>
+    <p>You only need <strong>50 marks</strong>. You don't have to be perfect. Steady, case-based paragraphs with clear recommendations, delivered in every task, are how people pass SBL. You already know C Co: its mission, its numbers, its board and its problems. On Tuesday you're simply advising a company you've been studying for weeks.</p>
+  </div>
+</section>
+
+<footer>
+  ACCA Strategic Business Leader (SBL) · Exam Technique &amp; Professional Skills · December 2026 pre-seen edition (Caynham Co)<br>
+  Pre-seen facts are from ACCA's December 2026 SBL pre-seen information. All practice exhibits, tasks and answers are invented for study purposes and are not predictions of exam content. Study notes for educational purposes.
+</footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement,min=14,max=26,cur=18;
+  try{var s=parseInt(localStorage.getItem('sblX_fs'),10);if(s>=min&&s<=max)cur=s;}catch(e){}
+  function set(v){cur=Math.max(min,Math.min(max,v));root.style.setProperty('--fs',cur+'px');try{localStorage.setItem('sblX_fs',cur);}catch(e){}}
+  if(window.matchMedia('(min-width:701px)').matches||cur!==18)set(cur);
+  document.getElementById('up').addEventListener('click',function(){set(cur+1);this.blur();});
+  document.getElementById('dn').addEventListener('click',function(){set(cur-1);this.blur();});
+})();
+</script>
+</body>
+</html>
