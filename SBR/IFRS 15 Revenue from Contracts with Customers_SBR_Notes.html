@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IFRS 15 Revenue – SBR Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb; --paper:#ffffff; --ink:#1e2433; --muted:#5b6478; --line:#e4e7ef;
+  --brand:#3b3f9e; --brand-2:#5b5fd6; --brand-soft:#eceefd;
+  --teal:#0e8a7d; --coral:#e2603f; --amber:#c27c0e; --rose:#c2334b; --green:#1f7a4a;
+  --ex-bg:#f1f3ff; --ex-ac:#5b5fd6;
+  --tip-bg:#fff8eb; --tip-ac:#e19a1b;
+  --warn-bg:#fff1f1; --warn-ac:#d6455c;
+  --rule-bg:#eefaf5; --rule-ac:#1f9a6b;
+  --code-bg:#f3f4f9;
+  --fs:20px; --shadow:0 1px 2px rgba(20,24,60,.05),0 8px 24px rgba(20,24,60,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:var(--fs);line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;line-height:1.25;color:#1b1f3b;letter-spacing:-.01em}
+h1{font-size:2.5em;margin:.1em 0 .35em;font-weight:700}
+h3{font-size:1.3em;margin:1.7em 0 .5em;color:var(--brand)}
+h4{font-size:1.1em;margin:1.2em 0 .4em}
+p{margin:.6em 0 .9em}
+strong{color:#12152e;font-weight:700}
+a{color:var(--brand-2)}
+ul,ol{padding-left:1.4em} li{margin:.35em 0}
+
+/* ===== top navigation ===== */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1500px;margin:0 auto;display:flex;align-items:center;gap:1em;padding:.55em 32px;font-size:.78em}
+.brand{display:flex;align-items:center;gap:.55em;font-weight:800;color:var(--brand);text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#5b5fd6,#0e8a7d);color:#fff;display:grid;place-items:center;font-size:.8em;font-weight:800}
+.menu{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:.2em}
+.grp{position:relative;margin:0}
+.gbtn{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;border-radius:10px;padding:.5em .85em;cursor:pointer;display:flex;align-items:center;gap:.4em}
+.gbtn:hover,.grp.open .gbtn,.grp.cur .gbtn{background:var(--brand-soft);color:var(--brand)}
+.gbtn svg{transition:transform .2s}
+.grp.open .gbtn svg{transform:rotate(180deg)}
+.drop{list-style:none;margin:0;padding:.45em;position:absolute;top:calc(100% + 8px);left:0;min-width:290px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(20,24,60,.14);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.16s}
+.grp:last-child .drop,.grp:nth-last-child(2) .drop{left:auto;right:0}
+.grp.open .drop{opacity:1;visibility:visible;transform:none}
+.drop li{margin:0}
+.drop a{display:flex;gap:.7em;align-items:center;padding:.5em .7em;border-radius:9px;text-decoration:none;color:var(--ink);font-weight:500}
+.drop a:hover,.drop a.active{background:var(--brand-soft);color:var(--brand)}
+.mn{flex:0 0 1.9em;height:1.9em;border-radius:7px;background:#f0f1f8;color:var(--muted);display:grid;place-items:center;font-size:.8em;font-weight:700}
+.drop a.active .mn,.drop a:hover .mn{background:var(--brand-2);color:#fff}
+.tools{display:flex;gap:.35em;margin-left:.5em}
+.tbtn{font:inherit;font-weight:600;font-size:.95em;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.42em .75em;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--brand-2);color:var(--brand)}
+.tbtn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tbtn.pri:hover{background:var(--brand-2);color:#fff}
+.burger{display:none}
+.progress{height:3px;background:linear-gradient(90deg,#5b5fd6,#0e8a7d,#e2603f);width:0;transition:width .1s}
+
+/* ===== page ===== */
+main{max-width:1500px;margin:0 auto;padding:28px 32px 80px}
+.hero{border-radius:24px;overflow:hidden;margin:0 0 2em;background:radial-gradient(1200px 400px at 90% -20%,rgba(255,255,255,.22),transparent),linear-gradient(120deg,#3b3f9e 0%,#5b5fd6 45%,#0e8a7d 100%);box-shadow:var(--shadow)}
+.hero-in{padding:2.4em 2.6em}
+.hero h1{color:#fff}
+.hero p{color:#e9ebff;margin:.3em 0;max-width:60em}
+.pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:.15em .9em;font-size:.74em;font-weight:600;margin:.6em .4em 0 0}
+
+h2.sec{display:flex;align-items:center;gap:.6em;font-size:1.7em;margin:2.6em 0 .8em;padding:.2em 0}
+h2.sec .num{flex:0 0 auto;width:1.75em;height:1.75em;border-radius:14px;background:linear-gradient(135deg,#5b5fd6,#0e8a7d);color:#fff;display:grid;place-items:center;font-family:"Plus Jakarta Sans",sans-serif;font-size:.62em;font-weight:800;box-shadow:0 6px 14px rgba(91,95,214,.28)}
+h2.sec::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--line),transparent);margin-left:.4em}
+
+/* boxes */
+.box{position:relative;border-radius:16px;padding:1.1em 1.4em 1.1em 1.6em;margin:1.3em 0;background:var(--paper);box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px}
+.box .lbl{display:inline-block;font-weight:800;font-size:.68em;text-transform:uppercase;letter-spacing:.09em;padding:.25em .75em;border-radius:999px;margin-bottom:.5em}
+.ex{background:var(--ex-bg)} .ex::before{background:var(--ex-ac)} .ex .lbl{background:#dfe2ff;color:#3b3f9e}
+.tip{background:var(--tip-bg)} .tip::before{background:var(--tip-ac)} .tip .lbl{background:#ffe9bd;color:#8a5400}
+.warn{background:var(--warn-bg)} .warn::before{background:var(--warn-ac)} .warn .lbl{background:#ffd9de;color:#9b1c33}
+.rule{background:var(--rule-bg)} .rule::before{background:var(--rule-ac)} .rule .lbl{background:#cdf0e0;color:#13623f}
+.box p:last-child{margin-bottom:0}
+
+/* tables */
+.tw{overflow-x:auto;margin:1em 0;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.88em}
+th,td{padding:.65em .9em;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:#f3f4fb;color:#2c3070;font-weight:700;font-size:.92em;letter-spacing:.01em;border-bottom:2px solid #d9dcf3}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td, table tr:hover td{background:#fafaff}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:800;background:#eef0ff !important;color:#2c3070;border-top:2px solid #c9cdf5}
+
+.je{font-family:"JetBrains Mono",Consolas,monospace;background:#1f2340;color:#e6e8ff;border-radius:12px;padding:.9em 1.2em;margin:.8em 0;font-size:.8em;white-space:pre;overflow-x:auto;line-height:1.7}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:.9em;margin:1.4em 0;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.1em .8em;text-align:center;box-shadow:var(--shadow);position:relative;transition:transform .15s}
+.step:hover{transform:translateY(-3px)}
+.step b{display:grid;place-items:center;width:2.2em;height:2.2em;margin:0 auto .5em;border-radius:50%;background:linear-gradient(135deg,#5b5fd6,#0e8a7d);color:#fff;font-size:1.25em;font-family:"Fraunces",serif}
+.step span{font-size:.82em;line-height:1.4;display:block}
+
+/* cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.1em;margin:1em 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1em 1.3em;box-shadow:var(--shadow);border-top:4px solid var(--teal)}
+.grid2 .card:nth-child(2n){border-top-color:var(--coral)}
+.card h4{margin-top:0}
+
+/* practice */
+.q{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.2em 1.6em;margin:1.5em 0;box-shadow:var(--shadow)}
+.q h4{margin-top:.1em;color:var(--teal);font-size:1.2em}
+details{background:#f7fbfa;border:1px solid #d6ece8;border-radius:14px;margin:.9em 0 .2em;padding:.1em 1.1em}
+details summary{cursor:pointer;font-weight:700;color:var(--teal);padding:.55em 0;list-style:none;display:flex;align-items:center;gap:.5em}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";display:grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:.85em}
+details[open] summary::before{content:"–"}
+details[open]{background:#fff;border-color:var(--teal)}
+
+.check{padding-left:0}
+.check li{list-style:none;padding:.55em .9em .55em 2.6em;background:#fff;border:1px solid var(--line);border-radius:12px;margin:.5em 0;position:relative;cursor:pointer;transition:.15s}
+.check li::before{content:"";position:absolute;left:.9em;top:.85em;width:1.05em;height:1.05em;border:2px solid var(--teal);border-radius:5px}
+.check li.done{background:#eefaf5;color:var(--muted);text-decoration:line-through}
+.check li.done::before{background:var(--teal);box-shadow:inset 0 0 0 2px #fff}
+
+footer{margin-top:4em;padding:1.4em 1.6em;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:.8em}
+.totop{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.2em;cursor:pointer;box-shadow:0 10px 24px rgba(59,63,158,.35);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+.totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:1100px){
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:.6em 16px 1em;box-shadow:0 16px 30px rgba(20,24,60,.1);max-height:80vh;overflow:auto}
+  .menu.show{display:flex}
+  .drop{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;display:none;min-width:0;padding:.2em 0 .4em .4em}
+  .grp.open .drop{display:block}
+  .gbtn{width:100%;justify-content:space-between}
+  .burger{display:inline-block;margin-left:auto}
+  .tools{margin-left:0}
+}
+@media (max-width:760px){
+  :root{--fs:18px}
+  .nav-in{padding:.5em 16px}
+  main{padding:18px 16px 60px}
+  .hero-in{padding:1.6em 1.3em}
+  h1{font-size:1.9em}
+  .steps{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .tools .hide-sm{display:none}
+  .brand .bt{display:none}
+}
+@media print{
+  .nav,.totop{display:none}
+  details>*{display:block}
+  .box,.card,.q,.tw{box-shadow:none}
+  :root{--fs:12.5pt}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top"><span class="logo">15</span><span class="bt">IFRS 15 · Revenue</span></a>
+    <button class="tbtn burger" id="burger" aria-label="Menu">☰ Menu</button>
+    <ul class="menu" id="menu"><li class="grp"><button class="gbtn" aria-expanded="false">Foundations<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><ul class="drop"><li><a href="#exam"><span class="mn">1</span>How SBR examines IFRS 15</a></li><li><a href="#defs"><span class="mn">2</span>Scope &amp; definitions</a></li><li><a href="#model"><span class="mn">3</span>5-step model overview</a></li></ul></li><li class="grp"><button class="gbtn" aria-expanded="false">The 5 Steps<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><ul class="drop"><li><a href="#s1"><span class="mn">4</span>Step 1 – Contract</a></li><li><a href="#mods"><span class="mn">5</span>Contract modifications</a></li><li><a href="#s2"><span class="mn">6</span>Step 2 – Performance obligations</a></li><li><a href="#s3"><span class="mn">7</span>Step 3 – Transaction price</a></li><li><a href="#s4"><span class="mn">8</span>Step 4 – Allocation</a></li><li><a href="#s5"><span class="mn">9</span>Step 5 – Recognition</a></li></ul></li><li class="grp"><button class="gbtn" aria-expanded="false">Costs &amp; Balances<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><ul class="drop"><li><a href="#onerous"><span class="mn">10</span>Onerous contracts</a></li><li><a href="#costs"><span class="mn">11</span>Contract costs</a></li><li><a href="#pres"><span class="mn">12</span>Contract assets &amp; liabilities</a></li><li><a href="#disc"><span class="mn">21</span>Disclosure</a></li></ul></li><li class="grp"><button class="gbtn" aria-expanded="false">Special Situations<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><ul class="drop"><li><a href="#agent"><span class="mn">13</span>Principal vs agent</a></li><li><a href="#warranty"><span class="mn">14</span>Warranties</a></li><li><a href="#return"><span class="mn">15</span>Right of return</a></li><li><a href="#options"><span class="mn">16</span>Loyalty &amp; options</a></li><li><a href="#breakage"><span class="mn">17</span>Upfront fees &amp; breakage</a></li><li><a href="#licence"><span class="mn">18</span>Licences of IP</a></li><li><a href="#repo"><span class="mn">19</span>Repurchase agreements</a></li><li><a href="#consign"><span class="mn">20</span>Consignment &amp; bill-and-hold</a></li></ul></li><li class="grp"><button class="gbtn" aria-expanded="false">Exam Zone<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><ul class="drop"><li><a href="#links"><span class="mn">22</span>Links to other standards</a></li><li><a href="#ethics"><span class="mn">23</span>Ethics &amp; revenue</a></li><li><a href="#technique"><span class="mn">24</span>Exam technique</a></li><li><a href="#practice"><span class="mn">25</span>Practice questions</a></li><li><a href="#summary"><span class="mn">26</span>One-page summary</a></li></ul></li></ul>
+    <div class="tools">
+      <button class="tbtn" onclick="fs(-1)" title="Smaller text">A−</button>
+      <button class="tbtn" onclick="fs(1)" title="Larger text">A+</button>
+      <button class="tbtn pri hide-sm" onclick="toggleAll()" id="tgl">Show answers</button>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+<main id="top">
+
+<header class="hero"><div class="hero-in">
+  <h1>IFRS 15 Revenue from Contracts with Customers</h1>
+  <p>Study notes for ACCA Strategic Business Reporting (SBR) – written to be simple, example-led and exam-focused.</p>
+  <p><span class="pill">Syllabus: Sept 2026 – June 2027</span><span class="pill">Section C – Reporting the financial performance</span><span class="pill">Very frequently examined</span></p>
+</div></header>
+
+<div class="box rule">
+  <span class="lbl">The one idea behind the whole standard</span>
+  <p>Revenue is recognised <strong>when (or as) control of promised goods or services passes to the customer</strong>, at the amount the entity <strong>expects to be entitled to</strong> in exchange. Every rule in IFRS 15 is just a way of answering two questions: <em>“When?”</em> and <em>“How much?”</em></p>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="exam" class="sec"><span class="num">1</span><span>How SBR examines IFRS 15</span></h2>
+
+<p>IFRS 15 is one of the most heavily tested standards in SBR. It appears in Section A (often as one issue inside the group scenario or as part of the ethics requirement) and very often in Section B as a stand-alone 8–15 mark issue. Unlike FR, SBR rarely asks you to just “calculate revenue”. It wants you to:</p>
+<ol>
+  <li><strong>Explain</strong> the relevant principle (the rule from the standard).</li>
+  <li><strong>Apply</strong> it to the facts in the scenario (this is where most marks are).</li>
+  <li><strong>Conclude</strong> on the accounting treatment, often with figures and a journal.</li>
+  <li>Sometimes, <strong>discuss ethics</strong> – e.g. a director pushing to recognise revenue early to hit a bonus target.</li>
+</ol>
+
+<h3>What the syllabus expects you to be able to do</h3>
+<div class="tw"><table>
+<tr><th>Syllabus area (revenue)</th><th>In plain English</th></tr>
+<tr><td>Discuss and apply the criteria that must be met before an entity can apply the revenue recognition model</td><td>Step 1 – is there a contract? Combining contracts, modifications.</td></tr>
+<tr><td>Discuss and apply the five-step model relating to revenue earned from a contract with a customer</td><td>All five steps, including variable consideration, financing, allocation and over time vs point in time.</td></tr>
+<tr><td>Apply the criteria for recognition of contract costs as an asset</td><td>Incremental costs of obtaining a contract and costs to fulfil it.</td></tr>
+<tr><td>Discuss and apply the recognition and measurement of revenue including performance obligations satisfied over time, sale and repurchase agreements, bill-and-hold arrangements, principal versus agent considerations and non-refundable upfront fees</td><td>The “specific situations” – warranties, returns, loyalty, licences, consignment, etc.</td></tr>
+</table></div>
+
+<div class="box tip">
+  <span class="lbl">Exam tip</span>
+  <p>The SBR examiner repeatedly says candidates lose marks by writing out the five steps generically and never applying them. Only explain the step(s) that are <strong>actually in dispute</strong> in the scenario, then apply hard to the facts.</p>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="defs" class="sec"><span class="num">2</span><span>Scope and key definitions</span></h2>
+
+<h3>Scope</h3>
+<p>IFRS 15 applies to all contracts with customers <strong>except</strong>:</p>
+<ul>
+  <li>Leases (IFRS 16)</li>
+  <li>Insurance contracts (IFRS 17)</li>
+  <li>Financial instruments and other contractual rights/obligations (IFRS 9, IFRS 10, IFRS 11, IAS 27, IAS 28)</li>
+  <li>Non-monetary exchanges between entities in the same line of business to facilitate sales to customers (e.g. two oil companies swapping oil to meet demand in different locations)</li>
+</ul>
+<p>If a contract is partly in IFRS 15 and partly in another standard, apply the other standard first to separate/measure its part, and IFRS 15 to the rest.</p>
+
+<h3>Key definitions (learn these – they are often quoted for marks)</h3>
+<div class="tw"><table>
+<tr><th style="width:28%">Term</th><th>Meaning</th></tr>
+<tr><td><strong>Contract</strong></td><td>An agreement between two or more parties that creates enforceable rights and obligations. Can be written, oral or implied by customary business practice.</td></tr>
+<tr><td><strong>Customer</strong></td><td>A party that has contracted with an entity to obtain goods or services that are an output of the entity’s <em>ordinary activities</em> in exchange for consideration. (Selling a factory building is usually not “revenue” for a manufacturer.)</td></tr>
+<tr><td><strong>Performance obligation (PO)</strong></td><td>A promise to transfer to the customer (a) a good or service (or bundle) that is <strong>distinct</strong>, or (b) a <strong>series</strong> of distinct goods/services that are substantially the same and have the same pattern of transfer.</td></tr>
+<tr><td><strong>Transaction price</strong></td><td>The amount of consideration the entity expects to be entitled to in exchange for transferring goods/services, excluding amounts collected for third parties (e.g. VAT/sales tax).</td></tr>
+<tr><td><strong>Stand-alone selling price (SSP)</strong></td><td>The price at which an entity would sell a promised good or service separately to a customer.</td></tr>
+<tr><td><strong>Revenue</strong></td><td>Income arising in the course of an entity’s ordinary activities.</td></tr>
+<tr><td><strong>Contract asset</strong></td><td>Right to consideration for goods/services transferred, when that right is <strong>conditional on something other than the passage of time</strong> (e.g. future performance).</td></tr>
+<tr><td><strong>Receivable</strong></td><td>A right to consideration that is <strong>unconditional</strong> – only the passage of time is required before payment is due.</td></tr>
+<tr><td><strong>Contract liability</strong></td><td>An obligation to transfer goods/services for which consideration has been received (or is due) from the customer. Often called “deferred income”.</td></tr>
+</table></div>
+
+<!-- ========================================================= -->
+<h2 id="model" class="sec"><span class="num">3</span><span>The five-step model – overview</span></h2>
+
+<div class="steps">
+  <div class="step"><b>1</b><span>Identify the <strong>contract</strong></span></div>
+  <div class="step"><b>2</b><span>Identify the <strong>performance obligations</strong></span></div>
+  <div class="step"><b>3</b><span>Determine the <strong>transaction price</strong></span></div>
+  <div class="step"><b>4</b><span><strong>Allocate</strong> the price to the POs</span></div>
+  <div class="step"><b>5</b><span><strong>Recognise</strong> revenue when / as each PO is satisfied</span></div>
+</div>
+
+<p>Memory aid: <strong>“C-P-P-A-R”</strong> – <em>Contract, Promises, Price, Allocate, Recognise</em>.</p>
+
+<div class="box ex">
+  <span class="lbl">Worked example 3.1 – the whole model in one go</span>
+  <p>On 1 January 20X6, Alpha Co sells a machine to a customer, installs it, and provides maintenance for 2 years, for a total fixed price of <strong>$585,000</strong>, received on 1 January. The installation is simple (other firms could do it) and does not modify the machine. Alpha sells each item separately for:</p>
+  <ul><li>Machine $500,000 · Installation $50,000 · 2-year maintenance $100,000 → total SSP $650,000</li></ul>
+  <p>Installation is completed on 31 January 20X6. Year end is 31 December 20X6.</p>
+  <p><strong>Step 1</strong> – A contract exists: approved, rights and payment terms identifiable, commercial substance, collection probable (cash already received).</p>
+  <p><strong>Step 2</strong> – Three distinct POs: the machine, installation (simple, could be done by others, no modification) and maintenance (a series of distinct monthly services).</p>
+  <p><strong>Step 3</strong> – Transaction price = $585,000 (fixed).</p>
+  <p><strong>Step 4</strong> – Allocate in proportion to SSPs. Bundle discount = $65,000 (10%), spread across all POs as nothing suggests it relates to one PO.</p>
+  <div class="tw"><table>
+    <tr><th>PO</th><th class="n">SSP $</th><th class="n">Allocation (× 585/650)</th><th>Recognition</th><th class="n">Revenue 20X6 $</th></tr>
+    <tr><td>Machine</td><td class="n">500,000</td><td class="n">450,000</td><td>Point in time – on delivery 1 Jan</td><td class="n">450,000</td></tr>
+    <tr><td>Installation</td><td class="n">50,000</td><td class="n">45,000</td><td>Over time – during January</td><td class="n">45,000</td></tr>
+    <tr><td>Maintenance</td><td class="n">100,000</td><td class="n">90,000</td><td>Over time – evenly over 2 years</td><td class="n">45,000</td></tr>
+    <tr class="tot"><td>Total</td><td class="n">650,000</td><td class="n">585,000</td><td></td><td class="n">540,000</td></tr>
+  </table></div>
+  <p><strong>Step 5</strong> – Revenue for 20X6 = $540,000. The remaining $45,000 is a <strong>contract liability</strong> (deferred income) at 31 December 20X6.</p>
+<div class="je">Dr Cash                         585,000
+   Cr Revenue                              540,000
+   Cr Contract liability                    45,000</div>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="s1" class="sec"><span class="num">4</span><span>Step 1 – Identify the contract</span></h2>
+
+<h3>The five criteria (ALL must be met)</h3>
+<ol>
+  <li>The parties have <strong>approved</strong> the contract and are <strong>committed</strong> to perform.</li>
+  <li>Each party’s <strong>rights</strong> regarding the goods/services can be identified.</li>
+  <li>The <strong>payment terms</strong> can be identified.</li>
+  <li>The contract has <strong>commercial substance</strong> (risk, timing or amount of future cash flows will change).</li>
+  <li>It is <strong>probable</strong> that the entity will <strong>collect</strong> the consideration it is entitled to (considering only the customer’s ability and intention to pay).</li>
+</ol>
+
+<div class="box ex">
+  <span class="lbl">Example 4.1 – collectability not probable</span>
+  <p>Beta Co sells a building for $1 million to a customer who pays a 5% non-refundable deposit. The rest is payable over 10 years from the profits of a restaurant the customer will open in the building – in a market where most new restaurants fail. The customer has no other assets and the loan is non-recourse.</p>
+  <p><strong>Analysis:</strong> It is not probable that Beta will collect the consideration, so <strong>criterion 5 is not met – no contract exists</strong> for IFRS 15 purposes yet.</p>
+  <p><strong>Consequence:</strong> Consideration received ($50,000) is recognised as a <strong>liability</strong>. It can only be recognised as revenue when (a) Beta has no remaining obligations and substantially all consideration is received and non-refundable, or (b) the contract is terminated and the amount is non-refundable, or (c) the criteria are reassessed and later met.</p>
+</div>
+
+<h3>Combining contracts</h3>
+<p>Two or more contracts entered into <strong>at or near the same time with the same customer</strong> are combined into one contract if any of the following apply:</p>
+<ul>
+  <li>They were negotiated as a <strong>package</strong> with a single commercial objective;</li>
+  <li>The consideration in one contract <strong>depends on</strong> the price or performance of the other; or</li>
+  <li>The goods/services promised are a <strong>single performance obligation</strong>.</li>
+</ul>
+
+<div class="box ex">
+  <span class="lbl">Example 4.2 – combining contracts</span>
+  <p>Gamma Co signs two contracts with the same customer on the same day: Contract A to sell software for $10,000 (SSP $50,000) and Contract B for consultancy at $90,000 (SSP $50,000). The low software price was agreed only because the customer accepted a high consultancy price.</p>
+  <p><strong>Analysis:</strong> The contracts were negotiated as a package, and the price of one depends on the other. They must be <strong>combined</strong>: total price $100,000 is allocated using SSPs – $50,000 software, $50,000 consultancy. Treating them separately would wrongly shift profit into the consultancy period.</p>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="mods" class="sec"><span class="num">5</span><span>Contract modifications</span></h2>
+<p>A modification is a change in scope and/or price approved by both parties. There are three possible treatments – use this decision tree:</p>
+
+<div class="box rule">
+  <span class="lbl">Decision tree</span>
+  <p><strong>Q1.</strong> Does the modification add <strong>distinct</strong> goods/services <strong>AND</strong> is the price increase equal to their <strong>stand-alone selling price</strong>?<br>
+  → <strong>Yes:</strong> Treat as a <strong>separate new contract</strong>. Original contract unaffected.</p>
+  <p><strong>Q2.</strong> If not – are the <strong>remaining</strong> goods/services distinct from those already transferred?<br>
+  → <strong>Yes:</strong> Treat as <strong>termination of the old contract and creation of a new one</strong> (prospective). New price = unrecognised consideration from the old contract + new consideration, spread over remaining POs.<br>
+  → <strong>No</strong> (e.g. a single construction PO partly done): treat as <strong>part of the existing contract</strong> and make a <strong>cumulative catch-up</strong> adjustment to revenue at the modification date.</p>
+</div>
+
+<div class="box ex">
+  <span class="lbl">Example 5.1 – separate contract</span>
+  <p>Delta Co agrees to sell 120 units for $100 each, delivered over 6 months. After 60 units are delivered, the customer orders 30 more units at $95 each, which is Delta’s current SSP for this customer type.</p>
+  <p><strong>Answer:</strong> Extra units are distinct and priced at SSP → <strong>separate contract</strong>. Remaining 60 original units at $100; 30 new units at $95.</p>
+</div>
+
+<div class="box ex">
+  <span class="lbl">Example 5.2 – termination and new contract (prospective)</span>
+  <p>Same facts, but the extra 30 units are priced at $80 (not SSP – a discount given because of a quality dispute that relates only to new units).</p>
+  <p><strong>Answer:</strong> Price is not SSP, but remaining units are distinct from those delivered → old contract terminated, new contract created.</p>
+  <div class="tw"><table>
+    <tr><th>Remaining consideration</th><th class="n">$</th></tr>
+    <tr><td>60 original units not yet delivered × $100</td><td class="n">6,000</td></tr>
+    <tr><td>30 new units × $80</td><td class="n">2,400</td></tr>
+    <tr class="tot"><td>Total for 90 units</td><td class="n">8,400</td></tr>
+  </table></div>
+  <p>Revenue per unit going forward = $8,400 ÷ 90 = <strong>$93.33</strong>. The 60 units already delivered stay at $100 – no restatement.</p>
+</div>
+
+<div class="box ex">
+  <span class="lbl">Example 5.3 – cumulative catch-up</span>
+  <p>Epsilon Co is building an office block (one PO satisfied over time). Price $10m, expected costs $8m. At the end of year 1, costs incurred are $4m (50% complete), so revenue of $5m has been recognised. Early in year 2 the customer changes the floor plan: price rises by $1m to $11m, expected total costs rise to $8.8m. Costs to date remain $4m.</p>
+  <p><strong>Answer:</strong> The remaining work is not distinct from work done (one building) → part of the existing contract.<br>
+  New progress = $4m / $8.8m = 45.45%. Cumulative revenue should be 45.45% × $11m = $5m.<br>
+  Revenue already recognised = $5m → catch-up adjustment at modification date = <strong>nil</strong> here. (If the numbers differed, the difference would be recognised immediately as an increase or decrease in revenue.)</p>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="s2" class="sec"><span class="num">6</span><span>Step 2 – Identify the performance obligations</span></h2>
+
+<p>A good or service is <strong>distinct</strong> if BOTH:</p>
+<div class="grid2">
+  <div class="card"><h4>(a) Capable of being distinct</h4><p>The customer can benefit from it on its own or together with resources readily available (sold separately by anyone, or already obtained).</p></div>
+  <div class="card"><h4>(b) Distinct in the context of the contract</h4><p>The promise is separately identifiable from other promises in the contract.</p></div>
+</div>
+
+<p>Indicators that promises are <strong>NOT</strong> separately identifiable (i.e. combine them into one PO):</p>
+<ul>
+  <li>The entity provides a <strong>significant service of integrating</strong> them into a combined output (e.g. building a house from bricks, labour and design).</li>
+  <li>One item <strong>significantly modifies or customises</strong> another.</li>
+  <li>The items are <strong>highly interdependent / interrelated</strong> – each significantly affects the other.</li>
+</ul>
+
+<div class="box ex">
+  <span class="lbl">Example 6.1 – software and installation</span>
+  <p><strong>Case A:</strong> Zeta Co sells a standard software licence, installation, and 2 years of updates and support. Installation is routine and done by many other firms; it does not change the software.<br>
+  → <strong>Four POs</strong>: licence, installation, updates, support.</p>
+  <p><strong>Case B:</strong> Same, but installation involves <strong>significant customisation</strong> – new functionality is coded so the software integrates with the customer’s systems.<br>
+  → Licence + customised installation become <strong>one PO</strong> (significant modification). Updates and support remain separate POs.</p>
+</div>
+
+<div class="box ex">
+  <span class="lbl">Example 6.2 – construction</span>
+  <p>A contractor builds a hospital: design, site clearance, foundations, construction, plumbing, electrics, finishing. Each could be bought separately from other firms (capable of being distinct), but the contractor <strong>integrates</strong> them into a single building. → <strong>One PO</strong>.</p>
+</div>
+
+<h3>The “series” rule</h3>
+<p>A series of distinct goods/services that are substantially the same and transferred with the same pattern (e.g. daily cleaning services for a year, monthly payroll processing) is treated as <strong>one PO</strong>. This simplifies accounting – you do not allocate the price to 365 separate days.</p>
+
+<h3>Things that are NOT performance obligations</h3>
+<ul>
+  <li>Set-up / administrative activities that do not transfer a good or service (e.g. setting up a customer account) – see <a href="#breakage">upfront fees</a>.</li>
+  <li>Assurance-type warranties (accounted for under IAS 37) – see <a href="#warranty">warranties</a>.</li>
+</ul>
+
+<!-- ========================================================= -->
+<h2 id="s3" class="sec"><span class="num">7</span><span>Step 3 – Determine the transaction price</span></h2>
+<p>The transaction price is what the entity expects to be <strong>entitled</strong> to. Consider these four elements:</p>
+<div class="grid2">
+  <div class="card"><h4>A. Variable consideration</h4><p>Discounts, rebates, refunds, bonuses, penalties, price concessions.</p></div>
+  <div class="card"><h4>B. Significant financing component</h4><p>Payment timing very different from transfer timing.</p></div>
+  <div class="card"><h4>C. Non-cash consideration</h4><p>Measured at fair value.</p></div>
+  <div class="card"><h4>D. Consideration payable to the customer</h4><p>Usually reduces revenue.</p></div>
+</div>
+<p>Always <strong>exclude</strong> amounts collected for third parties, e.g. VAT/sales taxes.</p>
+
+<h3>A. Variable consideration</h3>
+<p>Estimate using whichever method better predicts the amount:</p>
+<div class="tw"><table>
+<tr><th>Method</th><th>When to use</th></tr>
+<tr><td><strong>Expected value</strong> (probability-weighted)</td><td>Many possible outcomes, large number of similar contracts (e.g. volume rebates across many customers)</td></tr>
+<tr><td><strong>Most likely amount</strong></td><td>Only two possible outcomes (e.g. a bonus is either earned or not)</td></tr>
+</table></div>
+
+<div class="box rule">
+  <span class="lbl">The constraint – crucial for SBR</span>
+  <p>Variable consideration is only included to the extent that it is <strong>highly probable that a significant reversal</strong> of cumulative revenue will <strong>not</strong> occur when the uncertainty is resolved.</p>
+  <p>Factors increasing the risk of reversal: amount highly susceptible to factors outside the entity’s control (market volatility, weather, third-party judgement); long period before uncertainty is resolved; limited experience with similar contracts; broad range of possible outcomes; history of offering price concessions.</p>
+  <p>Re-estimate at each reporting date.</p>
+</div>
+
+<div class="box ex">
+  <span class="lbl">Example 7.1 – expected value</span>
+  <p>An asset manager earns a performance fee depending on fund returns. Possible fees: $0 (30% probability), $50,000 (50%), $100,000 (20%).</p>
+  <p>Expected value = 0 + 25,000 + 20,000 = <strong>$45,000</strong>.</p>
+  <p><strong>But</strong> the fee depends on stock market performance – highly susceptible to factors outside the entity’s control. Applying the constraint, it is <strong>not highly probable</strong> that a significant reversal won’t occur, so <strong>$0</strong> is included until the end of the measurement period (or until it becomes highly probable). This is exactly the argument the examiner wants.</p>
+</div>
+
+<div class="box ex">
+  <span class="lbl">Example 7.2 – most likely amount (construction bonus)</span>
+  <p>A contractor will receive a $200,000 bonus if a building is finished by 30 June 20X7. At 31 December 20X6, the project is well ahead of schedule; management assesses an 85% probability of achieving the deadline, with strong past experience.</p>
+  <p>Only two outcomes → use most likely amount = <strong>$200,000</strong>. Given experience and progress, it is highly probable there will be no significant reversal → include the $200,000 in the transaction price, and recognise it as revenue in line with progress on the contract.</p>
+</div>
+
+<div class="box ex">
+  <span class="lbl">Example 7.3 – volume rebate</span>
+  <p>Eta Co sells a product at $100 per unit. If a customer buys more than 1,000 units in the calendar year, the price for <strong>all</strong> units is reduced retrospectively to $90. In Q1, Eta sells 100 units to Customer X and, based on X’s history, expects X to buy 1,200 units in the year.</p>
+  <p>Eta expects the rebate to be earned, so the price per unit is $90.</p>
+<div class="je">Q1:  Dr Receivable                 10,000
+        Cr Revenue (100 × $90)               9,000
+        Cr Refund liability (100 × $10)      1,000</div>
+  <p>If in Q3 Eta concludes the customer will <strong>not</strong> reach 1,000 units, it reverses the liability and recognises extra revenue cumulatively at that point.</p>
+</div>
+
+<h3>B. Significant financing component</h3>
+<p>If the timing of payment gives either party a <strong>significant benefit of financing</strong>, adjust the price for the time value of money. Revenue is recognised at the <strong>cash selling price</strong>; the difference is interest income or expense (presented separately from revenue).</p>
+<p><strong>Practical expedient:</strong> ignore the financing effect if the gap between transfer and payment is <strong>one year or less</strong>.</p>
+<p><strong>No financing component</strong> exists where: the customer paid in advance and timing of transfer is at the customer’s discretion (e.g. prepaid phone card); consideration is variable and depends on future events outside both parties’ control (e.g. sales-based royalties); or the difference arises for non-financing reasons (e.g. a retention to protect the customer against poor workmanship).</p>
+
+<div class="box ex">
+  <span class="lbl">Example 7.4 – deferred payment (entity provides finance)</span>
+  <p>On 1 January 20X6 Theta Co sells goods with an invoice price of $1,210,000 payable on 31 December 20X7. The appropriate discount rate is 10%. Control passes on delivery on 1 January 20X6.</p>
+  <p>PV = 1,210,000 / 1.10² = <strong>$1,000,000</strong> → revenue on 1 Jan 20X6.</p>
+  <div class="tw"><table>
+    <tr><th>Year</th><th class="n">Opening $</th><th class="n">Interest income 10% $</th><th class="n">Closing $</th></tr>
+    <tr><td>20X6</td><td class="n">1,000,000</td><td class="n">100,000</td><td class="n">1,100,000</td></tr>
+    <tr><td>20X7</td><td class="n">1,100,000</td><td class="n">110,000</td><td class="n">1,210,000 (cash received)</td></tr>
+  </table></div>
+</div>
+
+<div class="box ex">
+  <span class="lbl">Example 7.5 – advance payment (customer provides finance)</span>
+  <p>On 1 January 20X6 Iota Co receives $2,000,000 for an asset to be delivered on 31 December 20X7. The customer paid early to obtain a lower price; the entity’s incremental borrowing rate is 6%.</p>
+  <p>Iota has effectively borrowed from the customer. The contract liability accrues interest expense:</p>
+  <div class="tw"><table>
+    <tr><th>Year</th><th class="n">Opening $</th><th class="n">Interest expense 6% $</th><th class="n">Closing $</th></tr>
+    <tr><td>20X6</td><td class="n">2,000,000</td><td class="n">120,000</td><td class="n">2,120,000</td></tr>
+    <tr><td>20X7</td><td class="n">2,120,000</td><td class="n">127,200</td><td class="n">2,247,200</td></tr>
+  </table></div>
+  <p>On delivery, revenue of <strong>$2,247,200</strong> is recognised (Dr Contract liability, Cr Revenue). Note: revenue is <em>higher</em> than cash received because interest expense has been recognised.</p>
+</div>
+
+<h3>C. Non-cash consideration</h3>
+<p>Measure at <strong>fair value</strong> (at contract inception). If fair value cannot be reasonably estimated, use the SSP of the goods/services given up.</p>
+<div class="box ex">
+  <span class="lbl">Example 7.6</span>
+  <p>A consultancy firm provides services in exchange for 10,000 shares in a start-up client. At contract inception the shares are worth $5 each. Revenue = <strong>$50,000</strong>, recognised as the service is performed. Later changes in the share price are <strong>not</strong> revenue – they are gains/losses on a financial asset under IFRS 9.</p>
+</div>
+
+<h3>D. Consideration payable to a customer</h3>
+<p>Payments to a customer (cash, credits, vouchers, “slotting fees”) are a <strong>reduction of revenue</strong>, unless the payment is for a <strong>distinct</strong> good or service supplied by the customer at fair value (then treat it as a normal purchase).</p>
+<div class="box ex">
+  <span class="lbl">Example 7.7 – slotting fee</span>
+  <p>A drinks manufacturer agrees to sell $1,000,000 of products to a supermarket chain over a year and pays the supermarket a non-refundable $50,000 to place its products on prime shelves. The shelf placement is not a distinct service (it is linked to selling the manufacturer’s own products to that customer).</p>
+  <p>Revenue is reduced by $50,000 → <strong>$950,000</strong>, recognised as the products are transferred (the $50,000 is effectively a discount on each sale).</p>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="s4" class="sec"><span class="num">8</span><span>Step 4 – Allocate the transaction price</span></h2>
+<p>Allocate to each PO in proportion to its <strong>stand-alone selling price</strong>. The best evidence is an observable price when sold separately. If not observable, estimate it:</p>
+<div class="tw"><table>
+<tr><th>Approach</th><th>How</th></tr>
+<tr><td><strong>Adjusted market assessment</strong></td><td>What would customers in the market pay? Look at competitors’ prices, adjusted for own costs/margins.</td></tr>
+<tr><td><strong>Expected cost plus margin</strong></td><td>Forecast cost of satisfying the PO + appropriate margin.</td></tr>
+<tr><td><strong>Residual</strong> (restricted)</td><td>Total price less observable SSPs of other items. Only allowed if the SSP is <strong>highly variable</strong> or <strong>uncertain</strong> (e.g. new product never sold before).</td></tr>
+</table></div>
+
+<div class="box ex">
+  <span class="lbl">Example 8.1 – allocating a discount to specific POs</span>
+  <p>An entity sells products A, B and C for $100 in total. SSPs: A $40, B $55, C $45 (total $140). The entity regularly sells B and C together for $60, and A alone for $40.</p>
+  <p>The whole $40 discount relates to B and C (SSP 100 → 60). So allocate the discount only to B and C:</p>
+  <div class="tw"><table>
+    <tr><th>Product</th><th class="n">Allocation $</th></tr>
+    <tr><td>A</td><td class="n">40</td></tr>
+    <tr><td>B (60 × 55/100)</td><td class="n">33</td></tr>
+    <tr><td>C (60 × 45/100)</td><td class="n">27</td></tr>
+    <tr class="tot"><td>Total</td><td class="n">100</td></tr>
+  </table></div>
+</div>
+
+<div class="box ex">
+  <span class="lbl">Example 8.2 – residual approach</span>
+  <p>A bundle sells for $1,000. Product X has an observable SSP of $300, Y $200. Product Z is new and its price is uncertain. Allocate Z = 1,000 − 300 − 200 = <strong>$500</strong> using the residual approach.</p>
+</div>
+
+<h3>Allocating variable consideration</h3>
+<p>Variable consideration can be allocated <strong>entirely to one PO</strong> (or to one distinct good in a series) if its terms relate specifically to that PO and the result is consistent with the allocation objective. Example: a bonus for completing phase 2 of a project on time is allocated to phase 2 only.</p>
+
+<h3>Changes in transaction price</h3>
+<p>Later changes in the transaction price are allocated on the <strong>same basis as at inception</strong> – do not re-allocate for changes in SSPs after inception.</p>
+
+<!-- ========================================================= -->
+<h2 id="s5" class="sec"><span class="num">9</span><span>Step 5 – Recognise revenue when (or as) POs are satisfied</span></h2>
+<p>A PO is satisfied when <strong>control</strong> passes. Control = the ability to <strong>direct the use of</strong>, and obtain <strong>substantially all the remaining benefits</strong> from, the asset (including preventing others doing so).</p>
+
+<h3>Over time – meet ANY ONE of these three criteria</h3>
+<ol>
+  <li>The customer <strong>simultaneously receives and consumes</strong> the benefits as the entity performs (e.g. cleaning, security, payroll services).</li>
+  <li>The entity’s performance <strong>creates or enhances an asset the customer controls</strong> as it is created (e.g. building on the customer’s land).</li>
+  <li>The entity’s performance does <strong>not create an asset with an alternative use</strong> to the entity <strong>AND</strong> the entity has an <strong>enforceable right to payment for performance completed to date</strong> (including a reasonable profit margin).</li>
+</ol>
+<p>If none of the criteria is met → recognise at a <strong>point in time</strong>.</p>
+
+<div class="box ex">
+  <span class="lbl">Example 9.1 – criterion 3 in practice (apartments)</span>
+  <p><strong>Developer A</strong> sells off-plan apartments. Contracts are for a specific unit, the developer cannot redirect it to another buyer, and if the buyer walks away the developer can enforce payment for work done plus margin (supported by local law).<br>
+  → No alternative use + enforceable right to payment → <strong>over time</strong>.</p>
+  <p><strong>Developer B</strong> sells similar apartments, but if the buyer cancels, the developer only keeps a 10% deposit.<br>
+  → No enforceable right to payment for work to date → <strong>point in time</strong> (usually on handover).</p>
+</div>
+
+<h3>Point in time – indicators of transfer of control</h3>
+<ul>
+  <li>Entity has a <strong>present right to payment</strong></li>
+  <li>Customer has <strong>legal title</strong></li>
+  <li>Customer has <strong>physical possession</strong> (but beware consignment and bill-and-hold)</li>
+  <li>Customer has the <strong>significant risks and rewards</strong> of ownership</li>
+  <li>Customer has <strong>accepted</strong> the asset</li>
+</ul>
+<div class="box tip"><span class="lbl">Exam tip</span><p>These are <em>indicators</em>, not a checklist. Weigh them and conclude. Note that “risks and rewards” is now only one indicator – IFRS 15 is a <strong>control</strong> model, not a risks-and-rewards model (contrast with old IAS 18).</p></div>
+
+<h3>Measuring progress for over-time POs</h3>
+<div class="grid2">
+  <div class="card"><h4>Output methods</h4><p>Based on value to the customer: surveys of work performed, milestones reached, units delivered, time elapsed.</p></div>
+  <div class="card"><h4>Input methods</h4><p>Based on the entity’s efforts: costs incurred ÷ total expected costs, labour hours, machine hours.</p></div>
+</div>
+<p>Exclude from an input method any costs that do not reflect progress, e.g. <strong>wasted materials</strong>, abnormal inefficiencies, or <strong>uninstalled materials</strong> bought but not yet used (for uninstalled materials, revenue may be recognised only to the extent of the cost, at zero margin, when certain conditions are met).</p>
+<p>If progress cannot be reasonably measured but costs are expected to be recovered, recognise revenue only to the extent of costs incurred (<strong>zero-profit method</strong>).</p>
+
+<div class="box ex">
+  <span class="lbl">Example 9.2 – construction contract (input method)</span>
+  <p>Kappa Co has a fixed-price contract for $10m to build a facility on the customer’s land (over time, criterion 2). Expected total costs $8m. During year 1: costs incurred $3m; amounts billed $3m; cash received $2.5m.</p>
+  <div class="tw"><table>
+    <tr><th>Item</th><th class="n">$m</th></tr>
+    <tr><td>Progress = 3 / 8</td><td class="n">37.5%</td></tr>
+    <tr><td>Revenue = 37.5% × 10</td><td class="n">3.75</td></tr>
+    <tr><td>Cost of sales</td><td class="n">(3.00)</td></tr>
+    <tr class="tot"><td>Profit</td><td class="n">0.75</td></tr>
+  </table></div>
+  <p><strong>Statement of financial position:</strong></p>
+  <ul>
+    <li>Contract asset = revenue recognised 3.75 − amounts billed 3.00 = <strong>$0.75m</strong> (conditional – needs further performance before it can be billed)</li>
+    <li>Trade receivable = billed 3.00 − cash 2.50 = <strong>$0.5m</strong> (unconditional)</li>
+  </ul>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="onerous" class="sec"><span class="num">10</span><span>Onerous contracts – the IAS 37 link</span></h2>
+<p>IFRS 15 does not deal with expected losses. If the unavoidable costs of meeting a contract exceed the economic benefits, the contract is <strong>onerous</strong> and the <strong>whole expected loss is provided for immediately under IAS 37</strong>. (Cost of fulfilling includes incremental costs and an allocation of other directly related costs, e.g. depreciation of equipment used.)</p>
+
+<div class="box ex">
+  <span class="lbl">Example 10.1 – loss-making contract</span>
+  <p>Contract price $10m; costs to date $3m; revised expected total costs $11m. Total expected loss = $1m.</p>
+  <div class="tw"><table>
+    <tr><th>Item</th><th class="n">$m</th></tr>
+    <tr><td>Progress = 3 / 11</td><td class="n">27.27%</td></tr>
+    <tr><td>Revenue = 27.27% × 10</td><td class="n">2.727</td></tr>
+    <tr><td>Costs incurred</td><td class="n">(3.000)</td></tr>
+    <tr><td>Loss on work to date</td><td class="n">(0.273)</td></tr>
+    <tr><td>Provision for remaining loss (IAS 37)</td><td class="n">(0.727)</td></tr>
+    <tr class="tot"><td>Total loss recognised this year</td><td class="n">(1.000)</td></tr>
+  </table></div>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="costs" class="sec"><span class="num">11</span><span>Contract costs</span></h2>
+
+<div class="grid2">
+  <div class="card">
+    <h4>Costs of OBTAINING a contract</h4>
+    <p>Capitalise <strong>incremental</strong> costs (would not have been incurred if the contract had not been obtained), if expected to be recovered. Example: sales commission payable only on signing.</p>
+    <p>Expense costs incurred <strong>regardless</strong> of winning the contract (e.g. legal fees for drafting a bid, travel to pitch).</p>
+    <p>Practical expedient: may expense if amortisation period ≤ 1 year.</p>
+  </div>
+  <div class="card">
+    <h4>Costs of FULFILLING a contract</h4>
+    <p>If not covered by another standard (IAS 2, IAS 16, IAS 38), capitalise only if ALL:</p>
+    <ul>
+      <li>relate directly to a specific contract;</li>
+      <li>generate or enhance resources used to satisfy future POs; and</li>
+      <li>are expected to be recovered.</li>
+    </ul>
+    <p>Always expense: general admin costs, wasted materials/labour, costs relating to POs already satisfied.</p>
+  </div>
+</div>
+<p>Capitalised costs are <strong>amortised</strong> on a systematic basis consistent with the transfer of the related goods/services, and tested for <strong>impairment</strong>: impairment loss if carrying amount &gt; remaining consideration expected less costs still to be incurred.</p>
+
+<div class="box ex">
+  <span class="lbl">Example 11.1</span>
+  <p>Lambda Co wins a 4-year outsourcing contract. Costs incurred: external legal fees for due diligence $15,000; travel to deliver proposal $25,000; commission to salesperson on signing $40,000. Lambda also spends $120,000 setting up IT systems specifically for this client, which will be used to deliver services over 4 years.</p>
+  <ul>
+    <li>Legal fees and travel ($40,000) – incurred whether or not the contract was won → <strong>expense</strong>.</li>
+    <li>Commission $40,000 – incremental → <strong>capitalise</strong>, amortise over 4 years ($10,000 p.a.).</li>
+    <li>IT set-up $120,000 – if not within IAS 16/IAS 38 (e.g. it is set-up work, not an asset Lambda controls under those standards), it meets the fulfilment cost criteria → <strong>capitalise</strong> and amortise over 4 years. If it is hardware Lambda controls → IAS 16.</li>
+  </ul>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="pres" class="sec"><span class="num">12</span><span>Presentation: contract assets, receivables, contract liabilities</span></h2>
+<div class="tw"><table>
+<tr><th>Situation</th><th>Present as</th></tr>
+<tr><td>Entity has performed more than the customer has paid / been billed, and payment is still <strong>conditional</strong> on further performance</td><td><strong>Contract asset</strong> (subject to IFRS 9 impairment)</td></tr>
+<tr><td>Right to payment is <strong>unconditional</strong> (only time must pass)</td><td><strong>Receivable</strong> (IFRS 9)</td></tr>
+<tr><td>Customer has paid (or payment is due) <strong>before</strong> the entity performs</td><td><strong>Contract liability</strong></td></tr>
+</table></div>
+
+<div class="box ex">
+  <span class="lbl">Example 12.1 – non-cancellable contract invoiced in advance</span>
+  <p>On 1 Dec 20X6 Mu Co signs a non-cancellable contract to deliver goods on 31 Jan 20X7 for $1,000. It invoices on 1 Dec, payment due 31 Dec. The customer pays on 10 Jan 20X7. Year end 31 Dec 20X6.</p>
+  <p>At 31 Dec 20X6, payment is due and the contract is non-cancellable → the right to consideration is unconditional:</p>
+<div class="je">Dr Receivable           1,000
+   Cr Contract liability       1,000</div>
+  <p>(If the contract were <em>cancellable</em>, nothing would be recorded until cash was received.) On delivery 31 Jan: Dr Contract liability / Cr Revenue $1,000.</p>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="agent" class="sec"><span class="num">13</span><span>Principal versus agent</span></h2>
+<p>Is the entity providing the goods/services itself (<strong>principal</strong> – revenue = <strong>gross</strong> amount) or arranging for another party to provide them (<strong>agent</strong> – revenue = <strong>net</strong> fee/commission)?</p>
+<p>The test: does the entity <strong>control</strong> the specified good or service <strong>before</strong> it is transferred to the customer? Indicators of being a principal:</p>
+<ul>
+  <li>Primarily <strong>responsible for fulfilling</strong> the promise (acceptability, quality)</li>
+  <li>Bears <strong>inventory risk</strong> before or after transfer (e.g. buys stock upfront, takes returns)</li>
+  <li>Has <strong>discretion in setting the price</strong></li>
+</ul>
+
+<div class="box ex">
+  <span class="lbl">Example 13.1 – travel website</span>
+  <p>An online travel platform sells hotel rooms at prices set by hotels. A customer pays $500; the platform keeps 10% and passes $450 to the hotel. The hotel is responsible for the stay; the platform holds no room inventory.</p>
+  <p>→ <strong>Agent</strong>. Revenue = <strong>$50</strong> commission (not $500 revenue and $450 cost).</p>
+  <p><em>Contrast:</em> if the platform pre-books a block of 1,000 rooms, must pay for them whether sold or not, sets its own selling prices and handles complaints → indicators point to <strong>principal</strong>, revenue $500 gross.</p>
+</div>
+
+<div class="box warn"><span class="lbl">Why this matters in SBR</span><p>Gross vs net doesn’t change profit, but it inflates revenue. Directors wanting to show “growth” may push for gross presentation – a classic ethics angle.</p></div>
+
+<!-- ========================================================= -->
+<h2 id="warranty" class="sec"><span class="num">14</span><span>Warranties</span></h2>
+<div class="grid2">
+  <div class="card"><h4>Assurance-type warranty</h4><p>Assures the product works as agreed (e.g. standard 1-year manufacturer warranty, often required by law). <strong>Not a separate PO</strong> → account for expected costs as a <strong>provision under IAS 37</strong>.</p></div>
+  <div class="card"><h4>Service-type warranty</h4><p>Provides a service beyond assurance – e.g. sold separately, or covers a longer period/extra cover. <strong>Separate PO</strong> → allocate part of the price, recognise revenue over the warranty period.</p></div>
+</div>
+<p>Indicators of service-type: customer can buy it separately; long coverage period; covers things beyond defects (e.g. accidental damage).</p>
+<div class="box ex">
+  <span class="lbl">Example 14.1</span>
+  <p>An electronics retailer sells a laptop for $1,000 with a statutory 1-year warranty. A customer also buys a 2-year extended warranty (years 2–3) for $120 (its SSP).</p>
+  <ul>
+    <li>Statutory warranty → IAS 37 provision for expected repair costs; $1,000 laptop revenue at point of sale.</li>
+    <li>Extended warranty → separate PO; $120 is a contract liability, recognised as revenue over years 2 and 3 ($60 per year).</li>
+  </ul>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="return" class="sec"><span class="num">15</span><span>Sale with a right of return</span></h2>
+<p>For goods sold with a right of return, recognise:</p>
+<ol>
+  <li><strong>Revenue</strong> only for goods <strong>not</strong> expected to be returned (variable consideration + constraint);</li>
+  <li>A <strong>refund liability</strong> for the amount expected to be refunded;</li>
+  <li>An <strong>asset</strong> (right to recover goods) at the former carrying amount of inventory, less expected recovery costs and impairment.</li>
+</ol>
+<div class="box ex">
+  <span class="lbl">Example 15.1</span>
+  <p>Nu Co sells 100 products at $100 each (cost $60 each), cash received. Customers may return unused products within 30 days. Based on experience, Nu expects 3% to be returned. Costs of recovering returned goods are immaterial and they can be resold at a profit.</p>
+<div class="je">Dr Cash                          10,000
+   Cr Revenue (97 × $100)                 9,700
+   Cr Refund liability (3 × $100)           300
+
+Dr Cost of sales (97 × $60)       5,820
+Dr Right to recover goods (3 × $60) 180
+   Cr Inventory (100 × $60)               6,000</div>
+</div>
+<p>Note: exchanges for another product of the same type, quality, condition and price (e.g. different size) are not returns.</p>
+
+<!-- ========================================================= -->
+<h2 id="options" class="sec"><span class="num">16</span><span>Customer options for additional goods/services (loyalty schemes)</span></h2>
+<p>An option (e.g. loyalty points, discount vouchers for future purchases) is a <strong>separate PO</strong> only if it gives the customer a <strong>material right</strong> – something it would not get without entering the contract (e.g. a discount bigger than those normally offered to that class of customer). Allocate part of the price to the option using its SSP (adjusted for the likelihood of redemption) and recognise revenue when the option is exercised or expires.</p>
+
+<div class="box ex">
+  <span class="lbl">Example 16.1 – loyalty points</span>
+  <p>Xi Co, a retailer, sells goods for $100,000 in 20X6 and awards customers 10,000 points (each worth $1 off future purchases). Xi expects 80% of points to be redeemed → SSP of points = $8,000. SSP of goods = $100,000.</p>
+  <div class="tw"><table>
+    <tr><th>PO</th><th class="n">SSP $</th><th class="n">Allocation $</th></tr>
+    <tr><td>Goods (100,000 × 100/108)</td><td class="n">100,000</td><td class="n">92,593</td></tr>
+    <tr><td>Points (100,000 × 8/108)</td><td class="n">8,000</td><td class="n">7,407</td></tr>
+    <tr class="tot"><td>Total</td><td class="n">108,000</td><td class="n">100,000</td></tr>
+  </table></div>
+  <p>At sale: revenue $92,593; contract liability $7,407.</p>
+  <p>By 31 Dec 20X6, 4,000 points have been redeemed; Xi still expects 8,000 in total. Revenue from points = 7,407 × 4,000/8,000 = <strong>$3,704</strong>. Contract liability carried forward = $3,703.</p>
+  <p>If Xi later revises expected total redemptions to 9,000 and cumulative redemptions reach 4,500, cumulative revenue = 7,407 × 4,500/9,000 = $3,704 – a catch-up approach based on the revised estimate.</p>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="breakage" class="sec"><span class="num">17</span><span>Non-refundable upfront fees and breakage</span></h2>
+
+<h3>Non-refundable upfront fees</h3>
+<p>Joining fees, activation fees, set-up fees: ask “does the fee relate to the transfer of a promised good or service?” Usually <strong>not</strong> – the set-up activity just benefits the entity. So the fee is an <strong>advance payment for future services</strong> and is recognised over the period those services are provided (which may include expected renewal periods if the fee gives the customer a material right to renew without paying it again).</p>
+<div class="box ex">
+  <span class="lbl">Example 17.1 – gym joining fee</span>
+  <p>A gym charges a $300 non-refundable joining fee plus $50/month for a 12-month membership. Joining does not transfer any service to the member.</p>
+  <p>→ The $300 is recognised over the period of service. Over a 12-month contract with no renewal right → $25/month, giving total monthly revenue of $75. If members can renew without paying the fee again and are expected to stay 3 years on average, the fee would be spread over 3 years instead.</p>
+  <p><strong>Common mistake:</strong> recognising the full $300 on day 1.</p>
+</div>
+
+<h3>Breakage – customers’ unexercised rights</h3>
+<p>Customers often don’t use all their rights (unused gift cards, non-refundable tickets). If the entity <strong>expects</strong> to be entitled to a breakage amount, it recognises it as revenue <strong>in proportion to the pattern of rights exercised</strong> by the customer. If it does not expect breakage, it recognises it only when the likelihood of exercise becomes remote. (If unclaimed amounts must be remitted to the government, they are a liability, not revenue.)</p>
+<div class="box ex">
+  <span class="lbl">Example 17.2 – gift cards</span>
+  <p>Omicron Co sells gift cards of $10,000 in 20X6. Past experience: 10% ($1,000) will never be redeemed. Cards worth $4,500 are redeemed by year end.</p>
+  <p>Expected redemptions = $9,000. Proportion redeemed = 4,500 / 9,000 = 50%.</p>
+  <p>Revenue = 4,500 redemption + 50% × 1,000 breakage = <strong>$5,000</strong>. Contract liability = <strong>$5,000</strong>.</p>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="licence" class="sec"><span class="num">18</span><span>Licences of intellectual property</span></h2>
+<p>First, decide if the licence is distinct from other promised goods/services (e.g. a licence that is useless without the entity’s ongoing hosting service is not distinct). If distinct, decide its nature:</p>
+<div class="grid2">
+  <div class="card"><h4>Right to ACCESS → over time</h4><p>The entity is expected to undertake activities that <strong>significantly affect</strong> the IP, the customer is exposed to those effects, and these activities do not themselves transfer a separate good/service. E.g. a sports team logo / brand name, where the licensor’s ongoing conduct affects the brand’s value.</p></div>
+  <div class="card"><h4>Right to USE → point in time</h4><p>The IP exists in its current form with significant stand-alone functionality and the licensor does not change it. E.g. software with no updates, a completed film, a music recording. Revenue when the customer can use it.</p></div>
+</div>
+<div class="box rule"><span class="lbl">Sales- or usage-based royalties exception</span><p>For royalties on a licence of IP (e.g. 5% of the licensee’s sales), revenue is recognised only at the <strong>later</strong> of (a) the subsequent sale or usage occurring, and (b) satisfaction of the PO. Do <strong>not</strong> estimate future royalties as variable consideration.</p></div>
+<div class="box ex">
+  <span class="lbl">Example 18.1</span>
+  <p>A football club licenses its crest to a clothing manufacturer for 3 years for a fixed $3m plus 5% royalty on sales of branded clothing. The club continues playing matches and promoting the brand, which affects the crest’s value.</p>
+  <p>→ Right to access → fixed $3m recognised <strong>over 3 years</strong> ($1m p.a.). Royalties recognised as the manufacturer’s sales occur.</p>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="repo" class="sec"><span class="num">19</span><span>Sale and repurchase agreements</span></h2>
+<p>If the seller has an obligation or right to repurchase the asset, the customer does <strong>not</strong> obtain control (it is limited in directing use). Classify as:</p>
+<div class="tw"><table>
+<tr><th>Type</th><th>Repurchase price vs original selling price</th><th>Accounting</th></tr>
+<tr><td rowspan="2"><strong>Forward</strong> (obligation) or <strong>call option</strong> (seller’s right)</td><td>Repurchase price <strong>&lt;</strong> original price</td><td><strong>Lease</strong> (IFRS 16) – seller is lessor (unless part of a sale and leaseback)</td></tr>
+<tr><td>Repurchase price <strong>≥</strong> original price</td><td><strong>Financing arrangement</strong> – keep the asset, recognise a financial liability, difference = interest</td></tr>
+<tr><td rowspan="2"><strong>Put option</strong> (customer’s right to make the seller buy back)</td><td>Customer has a <strong>significant economic incentive</strong> to exercise</td><td>Lease if repurchase price &lt; original price; financing if ≥ original price and above expected market value</td></tr>
+<tr><td>No significant economic incentive</td><td>Treat as a <strong>sale with a right of return</strong></td></tr>
+</table></div>
+
+<div class="box ex">
+  <span class="lbl">Example 19.1 – financing</span>
+  <p>On 1 January 20X6, Pi Co “sells” a property to a bank for $5m and is obliged to buy it back on 31 December 20X7 for $5.5m. The bank does not occupy the property; Pi keeps using it.</p>
+  <p>Forward, repurchase price ≥ selling price → <strong>financing</strong>. No sale, no revenue, no derecognition. Effective interest rate ≈ 4.88% (because 5.5 / 5.0 = 1.10 over 2 years, √1.10 − 1).</p>
+  <div class="tw"><table>
+    <tr><th>Year</th><th class="n">Opening $000</th><th class="n">Interest 4.88% $000</th><th class="n">Closing $000</th></tr>
+    <tr><td>20X6</td><td class="n">5,000</td><td class="n">244</td><td class="n">5,244</td></tr>
+    <tr><td>20X7</td><td class="n">5,244</td><td class="n">256</td><td class="n">5,500</td></tr>
+  </table></div>
+<div class="je">1 Jan 20X6:  Dr Cash 5,000   Cr Financial liability 5,000</div>
+  <p>The property stays in PPE and continues to be depreciated.</p>
+  <p><em>Variation:</em> if the repurchase price were $4.5m (&lt; $5m) → treat as a <strong>lease</strong>: Pi Co is effectively a lessor receiving $0.5m for 2 years’ use – but here Pi keeps using the asset, so the substance would need careful examination (and could fall under the IFRS 16 sale and leaseback rules).</p>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="consign" class="sec"><span class="num">20</span><span>Consignment, bill-and-hold, customer acceptance</span></h2>
+
+<h3>Consignment arrangements</h3>
+<p>Goods are delivered to a dealer/distributor who sells them to end customers, but the entity retains control. Indicators of consignment:</p>
+<ul>
+  <li>Entity controls the product until a specified event (e.g. sale to end customer) or a period expires;</li>
+  <li>Entity can require return of the goods or transfer them to another dealer;</li>
+  <li>Dealer has no unconditional obligation to pay (although a deposit may be required).</li>
+</ul>
+<p>→ <strong>No revenue on delivery</strong> to the dealer; revenue when the dealer sells to the end customer (or obtains control).</p>
+<div class="box ex">
+  <span class="lbl">Example 20.1 – car manufacturer</span>
+  <p>A car manufacturer delivers 50 cars to a dealer. The dealer can return unsold cars at any time without penalty, pays the manufacturer only when a car is sold, and the manufacturer can recall cars for other dealers. Price and risk of obsolescence remain with the manufacturer.</p>
+  <p>→ <strong>Consignment</strong>. The 50 cars remain in the manufacturer’s inventory; revenue recognised when each car is sold to an end customer.</p>
+</div>
+
+<h3>Bill-and-hold arrangements</h3>
+<p>The entity bills the customer but keeps the goods. Revenue can be recognised before delivery only if <strong>all four</strong> criteria are met:</p>
+<ol>
+  <li>The reason for the arrangement is <strong>substantive</strong> (e.g. the customer requested it because it lacks warehouse space);</li>
+  <li>The product is <strong>separately identified</strong> as belonging to the customer;</li>
+  <li>The product is <strong>ready for physical transfer</strong>;</li>
+  <li>The entity <strong>cannot use</strong> the product or direct it to another customer.</li>
+</ol>
+<p>If met, the entity also considers whether it provides a separate custodial (storage) service PO.</p>
+<div class="box ex">
+  <span class="lbl">Example 20.2</span>
+  <p>On 20 December, Rho Co invoices a customer for specialised equipment. The customer’s new factory will not be ready until March and it has asked Rho in writing to hold the goods. The equipment is complete, tagged with the customer’s name in a separate area, and cannot be used for other orders.</p>
+  <p>→ All four criteria met → revenue in December. If instead Rho’s sales director had <em>suggested</em> billing early to meet year-end targets, criterion 1 (substantive reason – customer request) fails → no revenue.</p>
+</div>
+
+<h3>Customer acceptance clauses</h3>
+<p>If the entity can objectively determine that the goods meet agreed specifications (e.g. weight, size), acceptance is a formality and does not delay revenue. If it cannot (e.g. the product must perform in the customer’s environment), revenue waits until acceptance. Products delivered for a <strong>trial period</strong> with no commitment to pay → no revenue until the customer accepts or the trial lapses.</p>
+
+<!-- ========================================================= -->
+<h2 id="disc" class="sec"><span class="num">21</span><span>Disclosure (overview)</span></h2>
+<p>The objective: enable users to understand the <strong>nature, amount, timing and uncertainty</strong> of revenue and cash flows. Main disclosures:</p>
+<ul>
+  <li><strong>Disaggregation</strong> of revenue (e.g. by product line, geography, timing – over time vs point in time)</li>
+  <li><strong>Contract balances</strong> – opening/closing contract assets, liabilities and receivables, and significant changes</li>
+  <li><strong>Performance obligations</strong> – when typically satisfied, significant payment terms, nature of goods, obligations for returns/warranties, agent arrangements</li>
+  <li><strong>Remaining performance obligations</strong> – transaction price allocated to unsatisfied POs and when expected to be recognised (“order book”)</li>
+  <li><strong>Significant judgements</strong> – timing of satisfaction, transaction price, constraint on variable consideration, allocation methods</li>
+  <li><strong>Contract cost assets</strong> – judgements, closing balances, amortisation and impairment</li>
+</ul>
+
+<!-- ========================================================= -->
+<h2 id="links" class="sec"><span class="num">22</span><span>Links to other standards and the Conceptual Framework</span></h2>
+<div class="tw"><table>
+<tr><th>Link</th><th>What to remember</th></tr>
+<tr><td><strong>Conceptual Framework</strong></td><td>Income = increases in assets or decreases in liabilities that increase equity (not from owners). IFRS 15’s control-based, asset/liability approach (contract assets and liabilities) is consistent with this. SBR may ask you to discuss this.</td></tr>
+<tr><td><strong>IFRS 16 sale and leaseback</strong></td><td>Use IFRS 15 control rules to decide whether the transfer is a “sale”. If the seller-lessee has a substantive repurchase option, there is no sale.</td></tr>
+<tr><td><strong>IFRS 16 repurchases</strong></td><td>Forward/call option at less than original price = lease.</td></tr>
+<tr><td><strong>IFRS 9</strong></td><td>Receivables and contract assets are subject to the expected credit loss model (simplified approach permitted). Price concessions expected at inception reduce revenue (IFRS 15); later credit deterioration is an impairment (IFRS 9).</td></tr>
+<tr><td><strong>IAS 37</strong></td><td>Onerous contracts; assurance-type warranties.</td></tr>
+<tr><td><strong>IAS 2 / IAS 16 / IAS 38</strong></td><td>Check these first for contract fulfilment costs. Cost of inventory sold → cost of sales on transfer.</td></tr>
+<tr><td><strong>IFRS 18</strong></td><td>Revenue from main business activities sits in the operating category of the new statement of profit or loss structure. Financing-component interest goes to the category determined by IFRS 18’s rules – it is never presented as revenue from contracts with customers.</td></tr>
+<tr><td><strong>IAS 12</strong></td><td>Revenue recognised for accounting at a different time from tax → temporary differences and deferred tax (e.g. contract liabilities taxed on receipt).</td></tr>
+</table></div>
+
+<!-- ========================================================= -->
+<h2 id="ethics" class="sec"><span class="num">23</span><span>Ethics and revenue recognition</span></h2>
+<p>Revenue is the most common area for ethical issues in SBR because judgement is involved and directors are often rewarded on revenue or profit. Typical scenarios:</p>
+<ul>
+  <li>Director wants to recognise revenue on a <strong>bill-and-hold</strong> arrangement the customer never requested;</li>
+  <li>Recognising <strong>gross</strong> revenue when the entity is really an agent;</li>
+  <li>Not applying the <strong>constraint</strong> to variable consideration / including uncertain bonuses;</li>
+  <li>Recognising upfront fees immediately;</li>
+  <li>“<strong>Channel stuffing</strong>” – pushing excess goods to distributors near year end with generous return rights;</li>
+  <li>Treating a <strong>sale and repurchase</strong> (financing) as a sale to boost revenue and reduce reported debt.</li>
+</ul>
+
+<div class="box tip">
+  <span class="lbl">How to structure an ethics answer (typically 6–8 marks incl. professional marks)</span>
+  <ol>
+    <li><strong>Correct accounting:</strong> briefly state what IFRS 15 actually requires and why the director’s proposal is wrong.</li>
+    <li><strong>Why it matters:</strong> financial statements would not be faithfully representative; users (investors, lenders) misled; possible covenant implications.</li>
+    <li><strong>Ethical threats:</strong> <em>self-interest</em> (bonus/share options), <em>intimidation</em> (pressure on the accountant), lack of <em>objectivity</em> and <em>integrity</em>.</li>
+    <li><strong>ACCA fundamental principles</strong>: integrity, objectivity, professional competence and due care, confidentiality, professional behaviour – apply the relevant ones, don’t just list them.</li>
+    <li><strong>Action:</strong> explain the correct treatment to the director, document discussions, escalate to the audit committee/board if pressure continues, seek advice from ACCA’s ethics helpline or legal advice, and, as a last resort, consider resigning. Never just “follow instructions”.</li>
+  </ol>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="technique" class="sec"><span class="num">24</span><span>Exam technique</span></h2>
+<h3>The 3-part paragraph for each issue</h3>
+<div class="box rule">
+  <span class="lbl">Rule → Apply → Conclude</span>
+  <p><strong>Rule:</strong> “IFRS 15 states that revenue is recognised over time if the entity’s performance does not create an asset with an alternative use and the entity has an enforceable right to payment for performance to date.”</p>
+  <p><strong>Apply:</strong> “The yachts are built to each customer’s specification and contractual restrictions prevent Sigma redirecting them. However, if the customer cancels, Sigma is only entitled to keep the 20% deposit, which would not compensate it for work done plus a reasonable margin.”</p>
+  <p><strong>Conclude:</strong> “Sigma does not have an enforceable right to payment, so revenue should be recognised at a point in time, on delivery. The $4m recognised during the year should be reversed, with a corresponding adjustment to inventory/work in progress.”</p>
+</div>
+
+<h3>Common traps</h3>
+<ul>
+  <li>Writing all five steps when only one is relevant.</li>
+  <li>Forgetting the <strong>constraint</strong> on variable consideration.</li>
+  <li>Using “risks and rewards” as the only test instead of <strong>control</strong>.</li>
+  <li>Recognising revenue on <strong>cash received</strong> rather than performance (contract liabilities!).</li>
+  <li>Confusing a <strong>contract asset</strong> (conditional) with a <strong>receivable</strong> (unconditional).</li>
+  <li>Ignoring the <strong>financing component</strong> when payment is deferred for more than a year.</li>
+  <li>Not providing for the <strong>whole loss</strong> on an onerous contract.</li>
+  <li>Treating a <strong>repurchase</strong> obligation as a sale.</li>
+  <li>Allocating discounts across all POs when evidence shows they relate to specific ones.</li>
+</ul>
+
+<!-- ========================================================= -->
+<h2 id="practice" class="sec"><span class="num">25</span><span>Practice questions (SBR style)</span></h2>
+<p>Try each one before opening the answer. Use the Rule → Apply → Conclude format.</p>
+
+<div class="q">
+<h4>Q1 – Bundled telecoms contract (8 marks)</h4>
+<p>Tau Co, a telecoms company, offers a 24-month plan: a free handset plus a monthly service charge of $50. The handset is sold separately for $480; the monthly service alone is sold for $40/month. Contracts start 1 July 20X6; year end 31 December 20X6. The finance director recognises $50 per month as revenue and expenses the cost of the handset on day 1. Discuss.</p>
+<details><summary>Show answer</summary>
+<p><strong>Rule:</strong> Promises that are distinct are separate POs; transaction price is allocated using relative SSPs.</p>
+<p><strong>Apply:</strong> The handset and network service are each capable of being distinct (sold separately) and separately identifiable → two POs. Transaction price = 24 × $50 = $1,200. Total SSP = 480 + (24 × 40 = 960) = $1,440.</p>
+<ul>
+  <li>Handset: 1,200 × 480/1,440 = <strong>$400</strong> → recognised 1 July 20X6 (point in time).</li>
+  <li>Service: 1,200 × 960/1,440 = <strong>$800</strong> → $33.33 per month over 24 months.</li>
+</ul>
+<p>Revenue for 6 months to 31 Dec 20X6 = 400 + 6 × 33.33 = <strong>$600</strong> per contract (FD’s approach: 6 × 50 = $300).</p>
+<p>Billed to date = $300 → contract asset = 600 − 300 = <strong>$300</strong> (Tau has transferred the handset but can only bill monthly as service is provided – right is conditional).</p>
+<p>Payment is spread over 24 months, so Tau should consider whether there is a significant financing component for the handset; if the effect is material, revenue for the handset would be at its cash selling price and part of the consideration treated as interest.</p>
+<p><strong>Conclude:</strong> The FD’s method understates revenue in early periods and misrepresents the pattern of performance. Revenue should be front-loaded for the handset.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>Q2 – Bill-and-hold and ethics (10 marks)</h4>
+<p>Upsilon Co manufactures industrial boilers. On 28 December 20X6, the sales director instructs that 15 standard boilers held in the warehouse be invoiced to a regular customer and recognised as revenue of $3m, “to meet the annual target”. The customer has not asked Upsilon to hold the goods; delivery is scheduled for February. The boilers are standard models and can be supplied to any customer. The sales director’s bonus is based on annual revenue. The financial controller, an ACCA member, has been told her job depends on cooperating.</p>
+<details><summary>Show answer</summary>
+<p><strong>Accounting:</strong> Revenue on a bill-and-hold basis requires all four criteria: substantive reason (usually customer-requested), product separately identified as the customer’s, ready for transfer, and entity unable to use/redirect it. Here the arrangement was initiated by Upsilon, not the customer, the boilers are standard and can be sent to other customers, and they are not separately identified. Control has not passed → <strong>no revenue in 20X6</strong>. Revenue of $3m is recognised in February 20X7 on delivery. Inventory remains on the statement of financial position.</p>
+<p><strong>Ethics:</strong> The sales director faces a <strong>self-interest threat</strong> (bonus) and is acting without <strong>integrity</strong>; recognising the revenue would make the financial statements misleading and not a faithful representation. The financial controller faces an <strong>intimidation threat</strong> to her objectivity. As an ACCA member, she must comply with the fundamental principles of integrity, objectivity and professional behaviour, and has a duty of professional competence to apply IFRS 15 correctly.</p>
+<p><strong>Actions:</strong> explain the correct treatment to the sales director; document the discussion; if pressure continues, escalate to the finance director, audit committee or board; consider ACCA’s ethics advisory service and legal advice; if the issue cannot be resolved, consider resignation. She should not process the entries.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>Q3 – Variable consideration and constraint (8 marks)</h4>
+<p>Phi Co signs a 2-year contract on 1 January 20X6 to manage a client’s warehouse for a fixed fee of $2m per year plus a bonus of $1m if the client’s inventory losses are below 1% in each year. Phi has no previous experience with this type of contract; inventory losses are heavily influenced by the client’s own staff. At 31 Dec 20X6, losses for 20X6 were 0.8%. Directors propose recognising $2m + $1m + an estimated $1m for 20X7’s bonus = $4m in 20X6.</p>
+<details><summary>Show answer</summary>
+<p><strong>Rule:</strong> Variable consideration is estimated (expected value or most likely amount) and constrained to the amount for which it is highly probable that a significant reversal will not occur. The bonus terms relate specifically to each year, so variable consideration can be allocated to the distinct services in that year (series guidance).</p>
+<p><strong>Apply:</strong> Each bonus has two outcomes → most likely amount. For 20X6, the uncertainty is resolved (losses 0.8%) → the 20X6 bonus of $1m is earned and recognised. For 20X7, Phi has no experience, and results depend on the client’s staff (outside Phi’s control) → constraint applies; not highly probable that a significant reversal will not occur → <strong>exclude</strong>.</p>
+<p><strong>Conclude:</strong> Revenue for 20X6 = $2m + $1m = <strong>$3m</strong>. The directors’ figure overstates revenue by $1m. The 20X7 bonus should be reassessed at each reporting date.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>Q4 – Over time vs point in time (8 marks)</h4>
+<p>Chi Co builds luxury yachts to customers’ specifications. Customers pay 20% on signing and the balance on delivery. If a customer cancels, Chi keeps the 20% deposit and can sell the yacht to another buyer after making modest changes costing about 5% of the price. Chi has recognised revenue over time based on costs incurred. Discuss.</p>
+<details><summary>Show answer</summary>
+<p>Criteria 1 and 2 are not met (the customer doesn’t consume benefits as the yacht is built; the customer doesn’t control the yacht during construction – it is on Chi’s premises with no transfer of title).</p>
+<p>Criterion 3: <strong>alternative use</strong> – the yacht can be redirected to another buyer with modest changes (5%), so it is likely to have an alternative use. Even if it did not, Chi’s right on cancellation is limited to the 20% deposit, which is unlikely to compensate for costs incurred plus a reasonable margin once work is advanced → <strong>no enforceable right to payment</strong>.</p>
+<p><strong>Conclusion:</strong> Criterion 3 not met → revenue is recognised at a <strong>point in time</strong> (on delivery/acceptance). Revenue recognised to date should be reversed; costs incurred are held as inventory (IAS 2); deposits received are contract liabilities.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>Q5 – Principal or agent (6 marks)</h4>
+<p>Psi Co runs an online marketplace. Third-party sellers list goods and set prices; Psi processes payment, takes 15% commission and passes the rest to sellers, who ship goods directly to buyers and handle returns. In 20X6, buyers paid $40m through the platform. Psi reported revenue of $40m and cost of sales of $34m.</p>
+<details><summary>Show answer</summary>
+<p>The question is whether Psi controls the goods before they pass to buyers. Sellers fulfil and ship (primary responsibility), bear inventory risk (returns) and set prices – all indicators that sellers are principals and Psi is an <strong>agent</strong>. Psi never controls the goods; it arranges for them to be provided.</p>
+<p>Revenue should be <strong>$6m</strong> (15% × $40m) net. Profit unchanged, but revenue is overstated by $34m – material and misleading for users assessing growth and margins.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>Q6 – Sale and repurchase (6 marks)</h4>
+<p>On 1 January 20X6 Omega Co sold maturing whisky inventory (carrying amount $3m) to a bank for $4m and recognised revenue of $4m. Omega has an option to repurchase the whisky on 31 December 20X8 for $5.32m. The whisky will be worth far more than this by then, and Omega needs it for its premium brand. Discuss.</p>
+<details><summary>Show answer</summary>
+<p>A call option held by the seller means the bank cannot direct the use of the asset → control has <strong>not</strong> passed. Omega has a significant incentive to exercise (whisky worth more than $5.32m and needed for its brand). Repurchase price $5.32m ≥ original price $4m → <strong>financing arrangement</strong>.</p>
+<p>Correction: reverse the revenue of $4m and cost of sales of $3m; reinstate inventory $3m; recognise a financial liability $4m. Interest over 3 years: $1.32m total (effective rate ≈ 10% since 4 × 1.1³ = 5.324). Year 1 interest ≈ $0.4m, increasing the liability to $4.4m.</p>
+<p>Effect: profit was overstated by $1m (gain) and $0.4m interest was omitted; liabilities understated – a misleading picture of gearing.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>Q7 – Upfront fee and contract costs (6 marks)</h4>
+<p>Sigma Co provides cloud payroll services under 3-year contracts. It charges a non-refundable set-up fee of $36,000 on signing plus $10,000 per month. Set-up involves migrating the client’s data to Sigma’s platform; the client receives no benefit until the service starts. Sigma pays its salesperson a $9,000 commission on signing and recognised both the $36,000 fee as revenue and the commission as an expense on day 1.</p>
+<details><summary>Show answer</summary>
+<p><strong>Fee:</strong> Data migration is a set-up activity that does not transfer a service to the client (no benefit on its own) → not a PO. The $36,000 is an advance payment for the payroll service → recognise over 3 years ($1,000 per month), unless a renewal option at no fee creates a material right (then over the expected customer relationship). Contract liability initially $36,000.</p>
+<p><strong>Commission:</strong> Incremental cost of obtaining the contract, expected to be recovered → <strong>capitalise</strong> $9,000 and amortise over 3 years ($3,000 p.a.), consistent with the service transfer. The practical expedient (expense) is only for amortisation periods of one year or less.</p>
+<p><strong>Migration costs:</strong> may qualify as fulfilment costs (directly related, generate resources used to satisfy the PO, recoverable) → capitalise and amortise.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>Q8 – Contract modification (6 marks)</h4>
+<p>Sky Co agreed to provide cleaning services to a hospital for 3 years at $300,000 per year. At the start of year 3, the hospital agreed to extend the contract by 2 more years at $240,000 per year, although Sky’s current price for such services is $300,000. The services are the same each year. How should Sky account for the modification?</p>
+<details><summary>Show answer</summary>
+<p>Cleaning is a series of distinct services (one PO). The extension adds distinct services, but the price ($240,000) does not reflect SSP ($300,000) → not a separate contract.</p>
+<p>The remaining services (years 3–5) are distinct from those already provided → account as a <strong>termination of the old contract and creation of a new contract</strong> (prospectively).</p>
+<p>Remaining consideration = $300,000 (year 3) + 2 × $240,000 = $780,000 over 3 years → revenue of <strong>$260,000 per year</strong> in years 3–5. No adjustment to revenue for years 1–2.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>Q9 – Loyalty points quick calc (4 marks)</h4>
+<p>A coffee chain sells $500,000 of drinks and grants points worth $25,000 if all redeemed. It expects 60% redemption. During the year 40% of the points granted are redeemed. Calculate revenue and the closing contract liability.</p>
+<details><summary>Show answer</summary>
+<p>SSP of points = 60% × 25,000 = $15,000. Total SSP = $515,000.</p>
+<p>Allocation to points = 500,000 × 15/515 = $14,563; to drinks = $485,437.</p>
+<p>Points redeemed = 40% of total granted = $10,000 of points; expected redemptions = $15,000 → 2/3 of the expected redemptions are complete. Revenue from points = 14,563 × 2/3 = $9,709.</p>
+<p>Total revenue = 485,437 + 9,709 = <strong>$495,146</strong>. Contract liability = <strong>$4,854</strong>.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>Q10 – Licence (4 marks)</h4>
+<p>A software house grants a customer a 5-year licence to use version 7 of its accounting software for $500,000 paid upfront. No updates are promised; the software has significant stand-alone functionality. The software house recognises $100,000 per year. Is this correct?</p>
+<details><summary>Show answer</summary>
+<p>The licensor will not undertake activities that significantly affect the IP; the software has stand-alone functionality in its current form → <strong>right to use</strong> → revenue at a <strong>point in time</strong>, when the customer can use and benefit from the licence (start of the licence period). Recognise $500,000 at that point. Spreading over 5 years is incorrect. (If there were a significant financing component it would need consideration, but payment is upfront at transfer, so none arises.)</p>
+</details>
+</div>
+
+<!-- ========================================================= -->
+<h2 id="summary" class="sec"><span class="num">26</span><span>One-page summary</span></h2>
+
+<div class="tw"><table>
+<tr><th style="width:26%">Topic</th><th>Key rule</th></tr>
+<tr><td>Core principle</td><td>Recognise revenue on transfer of <strong>control</strong>, at the amount the entity expects to be <strong>entitled</strong> to.</td></tr>
+<tr><td>Step 1 Contract</td><td>Approved · rights · payment terms · commercial substance · collection probable. Combine if package / price interdependent / single PO.</td></tr>
+<tr><td>Modifications</td><td>Distinct + SSP → separate contract. Remaining distinct → prospective. Not distinct → cumulative catch-up.</td></tr>
+<tr><td>Step 2 POs</td><td>Distinct = capable of being distinct + separately identifiable. Integration/customisation/interdependence → combine. Series = one PO.</td></tr>
+<tr><td>Step 3 Price</td><td>Variable (EV / most likely + <strong>constraint</strong>) · financing (&gt;1 year) · non-cash at FV · payments to customer reduce revenue · exclude VAT.</td></tr>
+<tr><td>Step 4 Allocate</td><td>Relative SSP. Adjusted market / cost plus margin / residual (only if variable or uncertain). Discounts & variable consideration to specific POs if evidence.</td></tr>
+<tr><td>Step 5 Recognise</td><td>Over time if: consume as performed · customer controls WIP · no alternative use + right to payment. Else point in time (indicators: payment right, title, possession, risks/rewards, acceptance).</td></tr>
+<tr><td>Onerous</td><td>Provide for whole loss immediately (IAS 37).</td></tr>
+<tr><td>Contract costs</td><td>Capitalise incremental obtaining costs; fulfilment costs if direct, create resources, recoverable. Amortise & impair.</td></tr>
+<tr><td>Balances</td><td>Contract asset = conditional · Receivable = unconditional · Contract liability = paid before performance.</td></tr>
+<tr><td>Principal/agent</td><td>Control before transfer? Indicators: fulfilment responsibility, inventory risk, pricing discretion. Agent = net.</td></tr>
+<tr><td>Warranties</td><td>Assurance → IAS 37. Service → separate PO.</td></tr>
+<tr><td>Right of return</td><td>Revenue for goods not expected back · refund liability · asset for right to recover goods.</td></tr>
+<tr><td>Loyalty / options</td><td>Material right → separate PO; allocate by SSP adjusted for redemption.</td></tr>
+<tr><td>Upfront fees</td><td>Usually advance for future services → defer.</td></tr>
+<tr><td>Breakage</td><td>Recognise expected breakage in proportion to rights exercised.</td></tr>
+<tr><td>Licences</td><td>Access → over time; use → point in time; royalties when sales occur.</td></tr>
+<tr><td>Repurchases</td><td>Forward/call: &lt; price → lease; ≥ price → financing. Put: incentive → lease/financing; no incentive → right of return.</td></tr>
+<tr><td>Consignment</td><td>No revenue on delivery to dealer.</td></tr>
+<tr><td>Bill-and-hold</td><td>Substantive reason · identified · ready · can’t redirect.</td></tr>
+</table></div>
+
+<h3>Final revision checklist</h3>
+<ul class="check">
+  <li>I can state the five contract criteria and explain collectability.</li>
+  <li>I can apply the modification decision tree with numbers.</li>
+  <li>I can explain “distinct” with both limbs and give examples.</li>
+  <li>I can explain the variable consideration constraint and argue it from facts.</li>
+  <li>I can calculate a financing component in both directions.</li>
+  <li>I can allocate a discount using relative SSPs and to specific POs.</li>
+  <li>I can apply the three over-time criteria, especially “no alternative use + right to payment”.</li>
+  <li>I can calculate revenue, contract asset and receivable for a construction contract.</li>
+  <li>I can deal with an onerous contract.</li>
+  <li>I can explain principal vs agent, warranties, returns, loyalty, upfront fees, licences, repurchases, consignment and bill-and-hold.</li>
+  <li>I can write a structured ethics answer on revenue manipulation.</li>
+</ul>
+
+<footer>
+  <p>Study notes on IFRS 15 <em>Revenue from Contracts with Customers</em> prepared for ACCA Strategic Business Reporting (syllabus September 2026 – June 2027). Examples are illustrative and simplified. Always check the latest ACCA syllabus, examiner’s reports and technical articles.</p>
+</footer>
+
+</main>
+<button class="totop" id="totop" onclick="window.scrollTo({top:0})" aria-label="Back to top">↑</button>
+<script>
+var size=20;
+function setFs(v){size=Math.max(14,Math.min(30,v));document.documentElement.style.setProperty('--fs',size+'px');try{localStorage.setItem('ifrs15fs',size)}catch(e){}}
+function fs(d){setFs(size+d)}
+try{var s=parseInt(localStorage.getItem('ifrs15fs'));if(s)setFs(s)}catch(e){}
+
+var opened=false;
+function toggleAll(){opened=!opened;document.querySelectorAll('details').forEach(function(d){d.open=opened});document.getElementById('tgl').textContent=opened?'Hide answers':'Show answers'}
+
+var groups=[].slice.call(document.querySelectorAll('.grp'));
+groups.forEach(function(g){
+  g.querySelector('.gbtn').addEventListener('click',function(e){
+    e.stopPropagation();var was=g.classList.contains('open');
+    groups.forEach(function(x){x.classList.remove('open');x.querySelector('.gbtn').setAttribute('aria-expanded','false')});
+    if(!was){g.classList.add('open');this.setAttribute('aria-expanded','true')}
+  });
+});
+document.addEventListener('click',function(){groups.forEach(function(x){x.classList.remove('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')groups.forEach(function(x){x.classList.remove('open')})});
+var menu=document.getElementById('menu');
+document.getElementById('burger').addEventListener('click',function(e){e.stopPropagation();menu.classList.toggle('show')});
+document.querySelectorAll('.drop a').forEach(function(a){a.addEventListener('click',function(){groups.forEach(function(x){x.classList.remove('open')});menu.classList.remove('show')})});
+
+var links=[].slice.call(document.querySelectorAll('.drop a'));
+var heads=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+var bar=document.getElementById('progress'),tb=document.getElementById('totop');
+function spy(){
+  var y=window.scrollY+130,idx=-1;
+  heads.forEach(function(h,i){if(h&&h.offsetTop<=y)idx=i});
+  links.forEach(function(a,i){a.classList.toggle('active',i===idx)});
+  groups.forEach(function(g){g.classList.toggle('cur',idx>=0&&g.contains(links[idx]))});
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  bar.style.width=(max>0?window.scrollY/max*100:0)+'%';
+  tb.classList.toggle('show',window.scrollY>600);
+}
+window.addEventListener('scroll',spy,{passive:true});spy();
+
+document.querySelectorAll('.check li').forEach(function(li,i){
+  try{if(localStorage.getItem('ifrs15c'+i)==='1')li.classList.add('done')}catch(e){}
+  li.addEventListener('click',function(){li.classList.toggle('done');try{localStorage.setItem('ifrs15c'+i,li.classList.contains('done')?'1':'0')}catch(e){}});
+});
+</script>
+</body>
+</html>
