@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ACCA Study Notes</title>
-<meta name="description" content="Structured ACCA study notes: SBL, SBR, FM, TX and AA.">
+<title>SBR Study · ACCA Notes</title>
+<meta name="description" content="ACCA study notes: SBR (current focus), SBL, FM, TX and AA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <!-- ╔══════════════════════════════════════════════════════════════════╗
      ║  HOW TO ADD A NEW NOTE                                           ║
-     ║  1. Upload the HTML file to the exam folder (e.g. SBL/).         ║
+     ║  1. Upload the HTML file to the exam folder (e.g. SBR/).         ║
      ║  2. Scroll down to "NOTES LIST" (inside the <script> near the    ║
      ║     bottom of this file).                                        ║
      ║  3. Copy any existing line in the right exam, paste it below,    ║
@@ -24,245 +24,370 @@
      ║           tag   = small label, e.g. "C5" or "Cheatsheet"         ║
      ║                   (optional — defaults to the exam code)         ║
      ║           ai    = source label, e.g. "Kimi" (optional)           ║
-     ║           pinned: true = also shows in the "Start here" row      ║
-     ║                   at the top of the page (optional)              ║
+     ║           pinned: true = also shows in "Start here" (only for    ║
+     ║                   the CURRENT_FOCUS exam)                        ║
+     ║           isNew: true = shows a "New" ribbon on the card         ║
+     ║                                                                  ║
+     ║  SBR roadmap: a standard lights up automatically when an SBR     ║
+     ║  note title contains its code (e.g. "IFRS 16"). Edit the list    ║
+     ║  in SBR_ROADMAP.                                                 ║
      ║                                                                  ║
      ║  Exam fields:  done: true = section starts folded (past exams)   ║
-     ║  Exam date for the countdown: see EXAM_DATE in SETTINGS.         ║
-     ║  Counts, search and filters update automatically.               ║
+     ║  Exam date, study plan and quotes: see SETTINGS.                 ║
      ╚══════════════════════════════════════════════════════════════════╝ -->
 
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg:       #F4F5FA;
+  --bg:       #F6F4EF;
+  --bg-2:     #EFECE4;
   --surface:  #FFFFFF;
-  --border:   #E3E6EF;
-  --ink:      #121626;
-  --ink-2:    #4A5166;
-  --ink-3:    #858CA0;
+  --border:   #E6E2D8;
+  --ink:      #17182B;
+  --ink-2:    #4B4E63;
+  --ink-3:    #8A8C9C;
 
-  --sbl: #E11D48; --sbl-soft: #FFE9EE;
-  --sbr: #7C3AED; --sbr-soft: #F1EAFE;
-  --fm:  #2F5BEA; --fm-soft:  #E9EFFE;
-  --tx:  #EA6A0C; --tx-soft:  #FFF0E3;
-  --aa:  #17956A; --aa-soft:  #E3F6EE;
+  --sbr: #6D28D9; --sbr-soft: #EFE8FD;
+  --sbl: #E0475B; --sbl-soft: #FDEBEE;
+  --fm:  #2563EB; --fm-soft:  #E7EEFD;
+  --tx:  #DD7A0E; --tx-soft:  #FDF0E0;
+  --aa:  #0E9F6E; --aa-soft:  #E1F5EC;
 
-  --radius: 20px;
-  --shadow: 0 1px 2px rgba(18,22,38,.04), 0 6px 18px rgba(18,22,38,.05);
+  --night: #1B1640;
+  --gold:  #F5B93A;
+  --coral: #FB7185;
+
+  --shadow: 0 1px 2px rgba(23,24,43,.04), 0 10px 30px -12px rgba(23,24,43,.10);
+  --shadow-lg: 0 24px 48px -20px rgba(23,24,43,.30);
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 }
 
 html { scroll-behavior: smooth; }
 body {
   font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
-  background: var(--bg);
+  background:
+    radial-gradient(900px 500px at 100% -10%, rgba(109,40,217,.07), transparent 60%),
+    radial-gradient(700px 400px at -10% 10%, rgba(251,113,133,.07), transparent 60%),
+    var(--bg);
   color: var(--ink);
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
 }
-.page { max-width: 1280px; margin: 0 auto; padding: 0 28px 90px; }
+.page { max-width: 1360px; margin: 0 auto; padding: 0 32px 90px; }
 
-/* ── TOP BAR ── */
+/* ═════════ TOP BAR ═════════ */
 .topbar {
-  position: sticky; top: 0; z-index: 20;
-  background: rgba(244,245,250,.86);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(246,244,239,.82);
+  backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
   border-bottom: 1px solid var(--border);
 }
 .topbar-inner {
-  max-width: 1280px; margin: 0 auto; padding: 12px 28px;
-  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  max-width: 1360px; margin: 0 auto; padding: 12px 32px;
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
 }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
 .brand-mark {
-  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
-  background: conic-gradient(from 200deg, var(--sbl), var(--sbr), var(--fm), var(--aa), var(--tx), var(--sbl));
-  color: #fff; font-size: 15px; font-weight: 800;
+  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(140deg, var(--night), var(--sbr));
+  color: #fff; font-weight: 800; font-size: 13px; letter-spacing: .04em;
+  box-shadow: 0 8px 18px -8px var(--sbr);
 }
+.brand-text b { display: block; font-family: var(--serif); font-size: 20px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
+.brand-text small { display: block; font-size: 12px; font-weight: 700; color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip {
   font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
   padding: 8px 15px; border-radius: 999px;
   border: 1.5px solid var(--border); background: var(--surface); color: var(--ink-2);
-  transition: all .15s;
+  transition: all .15s; display: inline-flex; align-items: center; gap: 7px;
 }
+.chip .d { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--ink-3)); }
 .chip:hover { color: var(--ink); border-color: var(--ink-3); }
 .chip.active { background: var(--c, var(--ink)); border-color: var(--c, var(--ink)); color: #fff; }
-.search { flex: 1 1 240px; position: relative; margin-left: auto; max-width: 380px; }
+.chip.active .d { background: #fff; }
+.search { flex: 1 1 240px; position: relative; margin-left: auto; max-width: 360px; }
 .search input {
   width: 100%; font: inherit; font-size: 15px;
-  padding: 10px 40px 10px 40px;
-  border: 1.5px solid var(--border); border-radius: 12px;
+  padding: 11px 40px;
+  border: 1.5px solid var(--border); border-radius: 14px;
   background: var(--surface); color: var(--ink); outline: none;
   transition: border-color .15s, box-shadow .15s;
 }
-.search input:focus { border-color: var(--fm); box-shadow: 0 0 0 4px rgba(47,91,234,.12); }
-.search .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-3); }
+.search input:focus { border-color: var(--sbr); box-shadow: 0 0 0 4px rgba(109,40,217,.12); }
+.search .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-3); font-size: 14px; }
 .search .kbd {
   position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
   font-size: 12px; color: var(--ink-3); border: 1px solid var(--border);
   border-radius: 6px; padding: 1px 7px; background: var(--bg);
 }
 
-/* ── HERO (bento) ── */
-.hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin: 28px 0 34px; }
+/* ═════════ HERO BENTO ═════════ */
+.bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 30px 0 44px; }
 .tile {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: 26px; box-shadow: var(--shadow); padding: 34px 36px;
+  border-radius: 28px; box-shadow: var(--shadow); padding: 30px 32px;
   position: relative; overflow: hidden;
 }
-.hero-main::before {
-  content: ''; position: absolute; inset: auto -80px -120px auto; width: 320px; height: 320px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(124,58,237,.14), transparent 65%);
-}
-.hero-main::after {
-  content: ''; position: absolute; inset: -100px auto auto -60px; width: 260px; height: 260px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(225,29,72,.10), transparent 65%);
-}
-.kicker {
-  display: inline-flex; align-items: center; gap: 8px; position: relative;
-  font-size: 13px; font-weight: 700; color: var(--ink-2);
-  background: var(--bg); border: 1px solid var(--border);
-  padding: 6px 14px; border-radius: 999px;
-}
-.kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--aa); box-shadow: 0 0 0 4px rgba(23,149,106,.15); }
-.hero h1 {
-  position: relative; font-size: clamp(34px, 5vw, 54px); font-weight: 800;
-  letter-spacing: -0.035em; line-height: 1.05; margin: 18px 0 10px;
-}
-.hero h1 span {
-  background: linear-gradient(90deg, var(--sbl), var(--sbr) 50%, var(--fm));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.hero-main p { position: relative; font-size: 17px; color: var(--ink-2); max-width: 560px; line-height: 1.6; }
-.stats { position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.stat { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 10px 18px; min-width: 104px; }
-.stat b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-.stat small { font-size: 12.5px; color: var(--ink-3); font-weight: 600; }
+.t-label { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); display: flex; align-items: center; gap: 8px; }
 
-.countdown {
-  color: #fff; border: none;
+/* main hero */
+.hero {
+  grid-column: span 2; color: #fff; border: 0; padding: 40px 44px;
   background:
-    radial-gradient(circle at 100% 0%, rgba(255,255,255,.22), transparent 45%),
-    linear-gradient(145deg, #E11D48, #9F1239 70%);
-  display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    radial-gradient(520px 300px at 92% 115%, rgba(251,113,133,.55), transparent 60%),
+    radial-gradient(420px 260px at 70% -20%, rgba(245,185,58,.35), transparent 60%),
+    linear-gradient(135deg, #1B1640 0%, #3B1C8C 55%, #6D28D9 100%);
+  box-shadow: var(--shadow-lg);
 }
-.countdown .label { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
-.countdown .big { font-size: 72px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-.countdown .big small { font-size: 22px; font-weight: 700; letter-spacing: 0; margin-left: 6px; opacity: .9; }
-.countdown .when { font-size: 16px; font-weight: 600; opacity: .95; }
-.countdown a {
-  align-self: flex-start; text-decoration: none; color: #9F1239; background: #fff;
-  font-weight: 800; font-size: 14px; padding: 10px 16px; border-radius: 12px;
-  transition: transform .15s;
+.hero::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,.14) 1px, transparent 1px);
+  background-size: 22px 22px; mask-image: linear-gradient(90deg, transparent 30%, #000);
+  -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000);
 }
-.countdown a:hover { transform: translateX(3px); }
+.hero > * { position: relative; z-index: 1; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 13px; font-weight: 700; color: #EDE7FF;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+  padding: 7px 15px; border-radius: 999px;
+}
+.kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 4px rgba(74,222,128,.22); animation: pulse 2s infinite; }
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(44px, 6vw, 76px); font-weight: 800;
+  letter-spacing: -0.03em; line-height: 1; margin: 20px 0 14px;
+}
+.hero h1 em { font-style: italic; font-weight: 700; color: var(--gold); }
+.hero p.lead { font-size: 18px; color: #DCD6F5; max-width: 600px; line-height: 1.6; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.stat { background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.18); border-radius: 16px; padding: 12px 20px; min-width: 112px; backdrop-filter: blur(4px); }
+.stat b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.stat small { font-size: 12.5px; color: #CFC7F0; font-weight: 600; }
 
-/* ── SECTION HEADINGS ── */
-.block { margin-bottom: 44px; scroll-margin-top: 90px; animation: fadeUp .45s ease both; }
-.block-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-.block-left { display: flex; align-items: center; gap: 14px; }
-.badge {
-  width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center;
-  font-size: 14px; font-weight: 800; color: #fff; letter-spacing: .02em;
-  background: var(--c); box-shadow: 0 8px 18px -8px var(--c);
+/* countdown */
+.countdown { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; background: var(--surface); }
+.countdown::before {
+  content: ''; position: absolute; right: -70px; top: -70px; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(109,40,217,.14), transparent 70%);
 }
-.block-title { font-size: 22px; font-weight: 800; letter-spacing: -0.015em; }
-.block-sub { font-size: 14px; color: var(--ink-3); margin-top: 2px; font-weight: 600; }
+.ring-wrap { display: flex; align-items: center; gap: 20px; position: relative; }
+.ring { width: 128px; height: 128px; flex-shrink: 0; }
+.ring circle { fill: none; stroke-width: 11; }
+.ring .bg { stroke: var(--sbr-soft); }
+.ring .fg { stroke: url(#rg); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 1s ease; }
+.ring text { font-family: var(--serif); font-weight: 800; fill: var(--ink); }
+.cd-big { font-family: var(--serif); font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.cd-when { font-size: 14.5px; color: var(--ink-2); font-weight: 600; margin-top: 4px; }
+.cd-hours { font-size: 13.5px; color: var(--ink-3); margin-top: 8px; font-weight: 600; }
+.btn {
+  align-self: flex-start; text-decoration: none; color: #fff; background: var(--ink);
+  font-weight: 800; font-size: 14px; padding: 11px 18px; border-radius: 13px;
+  transition: transform .15s, background .15s; display: inline-flex; gap: 8px; align-items: center;
+}
+.btn:hover { transform: translateX(3px); background: var(--sbr); }
+
+/* mantra */
+.mantra, .tip { display: flex; flex-direction: column; }
+.mantra .mini-btn, .tip .mini-btn { margin-top: auto; align-self: flex-start; }
+.mantra { background: linear-gradient(160deg, #FFF8E8 0%, #FFFFFF 70%); }
+.mantra::before { content: '“'; position: absolute; right: 18px; top: -30px; font-family: var(--serif); font-size: 200px; color: rgba(245,185,58,.28); line-height: 1; }
+.mantra .t-label { color: #A8740F; }
+.mantra blockquote { position: relative; font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; margin: 16px 0 18px; min-height: 3.9em; }
+.mini-btn {
+  font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  background: #fff; border: 1.5px solid var(--border); color: var(--ink-2);
+  border-radius: 999px; padding: 6px 13px; transition: .15s;
+}
+.mini-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+
+/* tip */
+.tip { background: linear-gradient(160deg, var(--sbr-soft) 0%, #FFFFFF 70%); }
+.tip .t-label { color: var(--sbr); }
+.tip .tip-text { font-size: 19px; font-weight: 700; line-height: 1.5; margin: 16px 0 18px; min-height: 4.5em; }
+.tip .tip-n { position: absolute; right: 24px; bottom: 14px; font-family: var(--serif); font-size: 64px; font-weight: 800; color: rgba(109,40,217,.10); line-height: 1; }
+
+/* plan */
+.plan .t-label { color: var(--aa); }
+.phase-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin: 22px 0 10px; background: var(--bg-2); position: relative; }
+.phase-bar span { display: block; height: 100%; }
+.phase-bar .marker { position: absolute; top: -5px; width: 4px; height: 24px; border-radius: 4px; background: var(--ink); box-shadow: 0 0 0 3px #fff; }
+.phases { display: grid; gap: 10px; margin-top: 16px; }
+.phase { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; }
+.phase i { width: 12px; height: 12px; border-radius: 4px; margin-top: 4px; flex-shrink: 0; }
+.phase b { display: block; font-size: 14.5px; }
+.phase small { color: var(--ink-3); font-weight: 600; font-size: 13px; }
+.phase.now b::after { content: 'You are here'; margin-left: 8px; font-size: 11px; font-weight: 800; letter-spacing: .04em; color: #fff; background: var(--ink); padding: 2px 8px; border-radius: 999px; vertical-align: 2px; }
+
+/* ═════════ SECTION HEADINGS ═════════ */
+.block { margin-bottom: 52px; scroll-margin-top: 100px; animation: fadeUp .5s ease both; }
+.block-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+.block-left { display: flex; align-items: center; gap: 16px; }
+.badge {
+  width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center;
+  font-size: 14px; font-weight: 800; color: #fff; letter-spacing: .03em;
+  background: linear-gradient(140deg, var(--c), color-mix(in srgb, var(--c) 65%, #000));
+  box-shadow: 0 12px 22px -10px var(--c);
+}
+.block-title { font-family: var(--serif); font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.block-sub { font-size: 14px; color: var(--ink-3); margin-top: 3px; font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.status { font-size: 11.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+.status.live { background: var(--c); color: #fff; }
+.status.done { background: var(--bg-2); color: var(--ink-2); }
 .block-right { display: flex; align-items: center; gap: 8px; }
-.count { font-size: 13px; font-weight: 700; color: var(--c); background: var(--c-soft); padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.count { font-size: 13px; font-weight: 700; color: var(--c); background: var(--c-soft); padding: 7px 13px; border-radius: 999px; white-space: nowrap; }
 .fold {
   font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--ink-2);
-  background: var(--surface); border: 1.5px solid var(--border); border-radius: 999px; padding: 6px 12px;
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 999px; padding: 6px 13px;
 }
 .fold:hover { border-color: var(--ink-3); color: var(--ink); }
 .block.folded .grid { display: none; }
+.block.folded.open-temp .grid { display: grid; }
 
-/* ── START HERE (pinned) ── */
-.pinned-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+/* ═════════ SBR ROADMAP ═════════ */
+.roadmap { padding: 30px 32px; }
+.rm-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.rm-head h2 { font-family: var(--serif); font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.rm-head p { color: var(--ink-3); font-size: 14px; font-weight: 600; margin-top: 2px; }
+.rm-progress { display: flex; align-items: center; gap: 12px; min-width: 260px; }
+.rm-bar { flex: 1; height: 10px; border-radius: 999px; background: var(--sbr-soft); overflow: hidden; }
+.rm-bar span { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--sbr), var(--coral)); transition: width 1s ease; }
+.rm-pct { font-weight: 800; font-size: 15px; color: var(--sbr); white-space: nowrap; }
+.rm-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.rm-group h3 { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
+.rm-list { display: flex; flex-wrap: wrap; gap: 7px; }
+.std {
+  font-size: 13.5px; font-weight: 700; padding: 7px 12px; border-radius: 11px;
+  border: 1.5px dashed #D9D4C8; color: var(--ink-3); background: #FCFBF8; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px; transition: .15s;
+}
+.std.on { border: 1.5px solid transparent; background: linear-gradient(135deg, var(--sbr), #8B5CF6); color: #fff; box-shadow: 0 6px 14px -8px var(--sbr); }
+.std.on::before { content: '✓'; font-weight: 800; }
+.std.on:hover { transform: translateY(-2px); }
+
+/* ═════════ START HERE ═════════ */
+.pinned-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
 .pin {
-  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 12px;
+  position: relative; overflow: hidden; display: flex; gap: 18px; align-items: center;
   text-decoration: none; color: var(--ink);
-  border-radius: 24px; padding: 24px 24px 20px; min-height: 210px;
-  background: linear-gradient(150deg, var(--c-soft) 0%, #fff 75%);
-  border: 1px solid var(--border); box-shadow: var(--shadow);
+  border-radius: 24px; padding: 22px 24px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
   transition: transform .2s ease, box-shadow .2s ease;
 }
-.pin::after {
-  content: ''; position: absolute; right: -40px; bottom: -40px; width: 160px; height: 160px; border-radius: 50%;
-  background: radial-gradient(circle, var(--c-soft), transparent 70%);
-}
-.pin:hover { transform: translateY(-5px); box-shadow: 0 18px 38px -14px rgba(18,22,38,.22); }
-.pin .pin-icon { width: 56px; height: 56px; border-radius: 16px; background: #fff; border: 1px solid var(--border); display: grid; place-items: center; font-size: 28px; }
-.pin .pin-title { font-size: 19px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; }
-.pin .pin-desc { font-size: 14px; color: var(--ink-2); line-height: 1.5; flex: 1; }
-.pin .pin-go { font-size: 14px; font-weight: 800; color: var(--c); position: relative; z-index: 1; }
+.pin::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 6px; background: linear-gradient(180deg, var(--c), var(--coral)); }
+.pin:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.pin .pin-icon { width: 64px; height: 64px; flex-shrink: 0; border-radius: 20px; background: var(--c-soft); display: grid; place-items: center; font-size: 32px; }
+.pin .pin-title { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.pin .pin-desc { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; margin-top: 4px; }
+.pin .pin-go { margin-left: auto; width: 42px; height: 42px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 800; transition: transform .2s; }
+.pin:hover .pin-go { transform: translateX(4px); }
 
-/* ── NOTE CARDS ── */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+/* ═════════ NOTE CARDS ═════════ */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
 .card {
-  position: relative; overflow: hidden;
-  display: flex; flex-direction: column; gap: 12px;
+  position: relative; display: flex; flex-direction: column;
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 20px 20px 16px;
+  border-radius: 24px; overflow: hidden;
   text-decoration: none; color: var(--ink);
   box-shadow: var(--shadow);
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  transition: transform .22s ease, box-shadow .22s ease;
 }
-.card::before {
-  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c); opacity: .9;
-}
-.card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px -14px rgba(18,22,38,.20); border-color: transparent; }
-.card:focus-visible, .pin:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 0 0 2px var(--c), var(--shadow-lg); }
+.card:focus-visible, .pin:focus-visible, .std:focus-visible { outline: 3px solid var(--c, var(--sbr)); outline-offset: 3px; }
 
-.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.card-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--c-soft); display: grid; place-items: center; font-size: 23px; flex-shrink: 0; }
-.tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.card-cover {
+  position: relative; height: 104px;
+  background:
+    radial-gradient(160px 100px at 100% 0%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%),
+    linear-gradient(135deg, var(--c-soft), #FFFFFF 90%);
+}
+.card-cover::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--c) 35%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px; opacity: .55;
+  mask-image: linear-gradient(120deg, transparent 35%, #000 100%);
+  -webkit-mask-image: linear-gradient(120deg, transparent 35%, #000 100%);
+}
+.card-num {
+  position: absolute; right: 18px; top: 10px;
+  font-family: var(--serif); font-size: 54px; font-weight: 800; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--c) 45%, transparent);
+}
+.card-icon {
+  position: absolute; left: 22px; bottom: -28px;
+  width: 64px; height: 64px; border-radius: 20px; background: #fff;
+  display: grid; place-items: center; font-size: 30px;
+  box-shadow: 0 10px 22px -10px rgba(23,24,43,.35); border: 1px solid var(--border);
+  transition: transform .25s ease;
+}
+.card:hover .card-icon { transform: rotate(-6deg) scale(1.06); }
+.ribbon {
+  position: absolute; left: 16px; top: 14px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  color: #fff; background: linear-gradient(90deg, var(--coral), #F97316); padding: 4px 10px; border-radius: 999px;
+  box-shadow: 0 6px 14px -6px var(--coral);
+}
+.card-body { padding: 40px 22px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .tag { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 8px; color: var(--c); background: var(--c-soft); }
 .tag-ai { color: var(--ink-2); background: var(--bg); border: 1px solid var(--border); text-transform: none; letter-spacing: 0; font-weight: 700; }
-
-.card-name { font-size: 17px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; }
+.card-name { font-size: 18px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; }
 .card-desc {
-  font-size: 14px; color: var(--ink-3); line-height: 1.5; flex: 1;
+  font-size: 14px; color: var(--ink-2); line-height: 1.55; flex: 1;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
-.card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px dashed var(--border); margin-top: auto; }
-.card-open { font-size: 13.5px; font-weight: 700; color: var(--ink-3); transition: color .15s; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; border-top: 1px solid var(--border); background: #FCFBF8; }
+.card-open { font-size: 13.5px; font-weight: 800; color: var(--ink-3); transition: color .15s; }
 .card-arrow {
-  width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
-  background: var(--bg); border: 1px solid var(--border); color: var(--ink-3); font-size: 16px;
-  transition: all .18s;
+  width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center;
+  background: #fff; border: 1px solid var(--border); color: var(--ink-3); font-size: 16px; font-weight: 800;
+  transition: all .2s;
 }
 .card:hover .card-open { color: var(--c); }
 .card:hover .card-arrow { background: var(--c); border-color: var(--c); color: #fff; transform: translateX(3px); }
 
-/* ── EMPTY / FOOTER ── */
+/* ═════════ EMPTY / FOOTER ═════════ */
 .empty { display: none; text-align: center; padding: 60px 20px; color: var(--ink-3); font-size: 17px; }
 .empty b { display: block; font-size: 42px; margin-bottom: 8px; }
 .footer {
-  margin-top: 20px; padding-top: 22px; border-top: 1px solid var(--border);
-  display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;
-  font-size: 13.5px; color: var(--ink-3);
+  margin-top: 30px; padding: 26px 30px; border-radius: 24px;
+  background: var(--night); color: #CFC7F0;
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+  font-size: 14px;
 }
-.footer strong { color: var(--ink); }
+.footer strong { color: #fff; font-family: var(--serif); font-size: 17px; }
+.footer em { color: var(--gold); font-style: normal; font-weight: 700; }
 .to-top {
-  position: fixed; right: 22px; bottom: 22px; width: 48px; height: 48px; border-radius: 14px;
-  background: var(--ink); color: #fff; text-decoration: none; display: grid; place-items: center; font-size: 20px;
-  box-shadow: 0 8px 20px rgba(18,22,38,.25); opacity: 0; pointer-events: none; transition: opacity .2s;
+  position: fixed; right: 22px; bottom: 22px; width: 50px; height: 50px; border-radius: 16px;
+  background: linear-gradient(140deg, var(--night), var(--sbr)); color: #fff; text-decoration: none; display: grid; place-items: center; font-size: 20px;
+  box-shadow: 0 10px 24px -8px var(--sbr); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 25;
 }
 .to-top.show { opacity: 1; pointer-events: auto; }
 
-@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(74,222,128,0); } }
 
-@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
-@media (max-width: 640px) {
-  .page, .topbar-inner { padding-left: 14px; padding-right: 14px; }
-  .tile { padding: 26px 22px; border-radius: 22px; }
-  .grid { grid-template-columns: 1fr; }
+@media (max-width: 1080px) {
+  .bento { grid-template-columns: 1fr 1fr; }
+  .hero { grid-column: span 2; }
+}
+@media (max-width: 720px) {
+  .page, .topbar-inner { padding-left: 16px; padding-right: 16px; }
+  .bento { grid-template-columns: 1fr; gap: 14px; }
+  .hero { grid-column: auto; padding: 30px 24px; }
+  .tile { padding: 24px 22px; border-radius: 24px; }
+  .grid, .pinned-grid { grid-template-columns: 1fr; }
   .search { max-width: none; }
   .search .kbd { display: none; }
-  .countdown .big { font-size: 58px; }
+  .block-title { font-size: 25px; }
+  .mantra blockquote { font-size: 22px; }
+  .ring { width: 96px; height: 96px; }
+  .ring-wrap { gap: 14px; }
+  .cd-big { font-size: 23px; }
+  .topbar { position: static; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex-shrink: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
@@ -271,11 +396,14 @@ body {
 
 <div class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#top"><span class="brand-mark">A</span>ACCA Notes</a>
+    <a class="brand" href="#top">
+      <span class="brand-mark">SBR</span>
+      <span class="brand-text"><b>SBR Study</b><small>ACCA Notes</small></span>
+    </a>
     <div class="chips" id="chips"></div>
     <label class="search">
       <span class="ico">🔍</span>
-      <input id="q" type="search" placeholder="Search… e.g. TARA, NPV, VAT" autocomplete="off" aria-label="Search notes">
+      <input id="q" type="search" placeholder="Search… e.g. IFRS 15, NPV, VAT" autocomplete="off" aria-label="Search notes">
       <span class="kbd">/</span>
     </label>
   </div>
@@ -283,31 +411,81 @@ body {
 
 <div class="page">
 
-  <header class="hero">
-    <div class="tile hero-main">
-      <span class="kicker"><span class="dot"></span> Hosted on GitHub Pages · Updated December 2026</span>
-      <h1>ACCA <span>Study Notes</span></h1>
-      <p>Exam-focused notes, cheat sheets and quizzes for the ACCA Applied Skills and Strategic Professional exams.</p>
+  <!-- ═════════ HERO BENTO ═════════ -->
+  <header class="bento">
+    <div class="tile hero">
+      <span class="kicker"><span class="dot"></span> Current focus · Strategic Business Reporting</span>
+      <h1>SBR <em>Study</em></h1>
+      <p class="lead">One standard at a time. Learn the rule, apply it to the scenario, conclude like an advisor — and walk into the exam hall ready.</p>
       <div class="stats">
-        <div class="stat"><b id="stat-notes">–</b><small>Notes</small></div>
-        <div class="stat"><b id="stat-exams">–</b><small>Exams</small></div>
-        <div class="stat"><b id="stat-focus">–</b><small>Current focus</small></div>
+        <div class="stat"><b id="stat-sbr">–</b><small>SBR notes</small></div>
+        <div class="stat"><b id="stat-cov">–</b><small>Roadmap covered</small></div>
+        <div class="stat"><b id="stat-notes">–</b><small>Notes in library</small></div>
+        <div class="stat"><b id="stat-done">–</b><small>Exams behind you</small></div>
       </div>
     </div>
-    <div class="tile countdown" id="countdown">
-      <div class="label" id="cd-label">Next exam</div>
-      <div>
-        <div class="big" id="cd-days">–</div>
-        <div class="when" id="cd-when"></div>
+
+    <div class="tile countdown">
+      <div class="t-label" id="cd-label">Exam countdown</div>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D28D9"/><stop offset="1" stop-color="#FB7185"/></linearGradient></defs>
+          <circle class="bg" cx="60" cy="60" r="50"/>
+          <circle class="fg" id="ring-fg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+          <text x="60" y="62" text-anchor="middle" font-size="30" id="ring-n">–</text>
+          <text x="60" y="82" text-anchor="middle" font-size="11" fill="#8A8C9C" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700" id="ring-u">days</text>
+        </svg>
+        <div>
+          <div class="cd-big" id="cd-big">–</div>
+          <div class="cd-when" id="cd-when"></div>
+          <div class="cd-hours" id="cd-hours"></div>
+        </div>
       </div>
-      <a id="cd-link" href="#sbl">Open revision →</a>
+      <a class="btn" id="cd-link" href="#sbr">Open SBR notes →</a>
+    </div>
+
+    <div class="tile mantra">
+      <div class="t-label">✦ Today's mantra</div>
+      <blockquote id="mantra">–</blockquote>
+      <button class="mini-btn" id="mantra-next" type="button">↻ Another one</button>
+    </div>
+
+    <div class="tile tip">
+      <span class="tip-n" id="tip-n">01</span>
+      <div class="t-label">◆ SBR exam tip</div>
+      <div class="tip-text" id="tip">–</div>
+      <button class="mini-btn" id="tip-next" type="button">Next tip →</button>
+    </div>
+
+    <div class="tile plan">
+      <div class="t-label">● Study plan</div>
+      <div class="phase-bar" id="phase-bar"></div>
+      <div class="phases" id="phases"></div>
     </div>
   </header>
 
+  <!-- ═════════ SBR ROADMAP ═════════ -->
+  <section class="block" id="roadmap">
+    <div class="tile roadmap">
+      <div class="rm-head">
+        <div>
+          <h2>SBR roadmap</h2>
+          <p>Key standards in the syllabus — each one lights up when its notes are added</p>
+        </div>
+        <div class="rm-progress">
+          <div class="rm-bar"><span id="rm-fill"></span></div>
+          <span class="rm-pct" id="rm-pct">0 / 0</span>
+        </div>
+      </div>
+      <div class="rm-groups" id="rm-groups"></div>
+    </div>
+  </section>
+
+  <!-- ═════════ START HERE ═════════ -->
   <section class="block" id="start">
     <div class="block-head">
       <div class="block-left">
-        <div class="badge" style="--c:#121626">★</div>
+        <div class="badge" style="--c:#17182B">★</div>
         <div><div class="block-title">Start here</div><div class="block-sub">The pages to open first for the current exam</div></div>
       </div>
     </div>
@@ -320,7 +498,7 @@ body {
 
   <footer class="footer">
     <span><strong>ACCA Study Notes</strong> · for educational purposes</span>
-    <span>June &amp; December 2026 sessions</span>
+    <span>Next stop: <em>SBR · March 2027</em></span>
   </footer>
 </div>
 
@@ -330,33 +508,97 @@ body {
 /* ════════════════════════════════════════════════════════════════════
    SETTINGS
    ════════════════════════════════════════════════════════════════════ */
-var CURRENT_FOCUS = 'sbl';                 // exam code shown in "Current focus"
-var EXAM_DATE     = '2026-12-08';          // countdown date (YYYY-MM-DD)
-var EXAM_NAME     = 'SBL exam';            // countdown label
+var CURRENT_FOCUS = 'sbr';                 // exam shown first, pinned in "Start here"
+var EXAM_DATE     = '2027-03-04';          // countdown date (YYYY-MM-DD) — SBR, Thursday 4 March 2027
+var EXAM_NAME     = 'SBR exam';            // countdown label
+var STUDY_START   = '2026-12-14';          // used for the countdown ring
+var HOURS_WEEKDAY = 2;                     // study hours per weekday (for "hours left")
+var HOURS_WEEKEND = 4;                     // study hours per weekend day
+
+// Study plan phases (shown as a bar with a "You are here" marker)
+var PLAN = [
+  { name: 'Learn',          from: '2026-12-14', to: '2027-02-07', note: 'Lectures + notes, one standard at a time', color: '#6D28D9' },
+  { name: 'Practise',       from: '2027-02-08', to: '2027-03-03', note: 'Exam kit questions, timed mocks, review',  color: '#FB7185' },
+  { name: 'Exam day',       from: '2027-03-04', to: '2027-03-04', note: 'Thursday 4 March 2027',                     color: '#F5B93A' },
+];
+
+var MANTRAS = [
+  'Small steps every day beat cramming every weekend.',
+  'If you can explain it simply, you can pass it.',
+  'One standard at a time. One question at a time.',
+  'The exam rewards application, not recitation.',
+  'Progress, not perfection.',
+  'Finish the question first — then make it better.',
+  'Consistency compounds, just like interest.',
+  'Tired? Do 25 minutes. Momentum will do the rest.',
+  'Every kit question you attempt is a mark you have already rehearsed.',
+  'Discipline is choosing what you want most over what you want now.',
+  'The hard chapters are where the marks are.',
+  'Your future self is grateful for tonight’s session.',
+  'Strategic Professional: think like the advisor, not the student.',
+  'Nine exams done. This is the home stretch — finish strong.',
+];
+
+var TIPS = [
+  'Use Rule → Apply → Conclude for every accounting issue.',
+  'Don’t list all five IFRS 15 steps — discuss only the step that’s in dispute.',
+  'Ethics answers: name the threat, the principle, and the action to take.',
+  'No standard fits? Go back to the Conceptual Framework definitions.',
+  'Quote numbers and facts from the scenario — application earns the marks.',
+  'Budget 1.95 minutes per mark and move on when the time is up.',
+  'Show group workings in clear, labelled tables the marker can follow.',
+  'Explain the impact on users — investors, lenders, ratios, covenants.',
+  'Read the requirement first, then the scenario with that lens.',
+  'Professional marks: write for the reader named in the requirement.',
+  'IFRS 9 classification = business model test + SPPI test.',
+  'Every judgement needs a conclusion — sitting on the fence scores nothing.',
+  'Directors want a better number? That’s your cue for an ethics discussion.',
+  'Practise full Section A questions under time — groups + ethics together.',
+];
+
+// SBR roadmap — `code` must appear in an SBR note title to light up (case-insensitive)
+var SBR_ROADMAP = [
+  { group: 'Framework & ethics',     items: [ { code: 'Conceptual Framework' }, { code: 'Ethics' }, { code: 'IAS 8', label: 'IAS 8 Policies' }, { code: 'IFRS 13', label: 'IFRS 13 Fair value' } ] },
+  { group: 'Performance & revenue',  items: [ { code: 'IFRS 15', label: 'IFRS 15 Revenue' }, { code: 'IFRS 18', label: 'IFRS 18 Presentation' }, { code: 'IFRS 8', label: 'IFRS 8 Segments' }, { code: 'IAS 33', label: 'IAS 33 EPS' }, { code: 'IFRS 5', label: 'IFRS 5 Held for sale' } ] },
+  { group: 'Assets & liabilities',   items: [ { code: 'IFRS 16', label: 'IFRS 16 Leases' }, { code: 'IAS 16', label: 'IAS 16 PPE' }, { code: 'IAS 36', label: 'IAS 36 Impairment' }, { code: 'IAS 38', label: 'IAS 38 Intangibles' }, { code: 'IAS 37', label: 'IAS 37 Provisions' }, { code: 'IAS 12', label: 'IAS 12 Deferred tax' }, { code: 'IAS 19', label: 'IAS 19 Employee benefits' }, { code: 'IFRS 2', label: 'IFRS 2 Share-based payment' } ] },
+  { group: 'Financial instruments',  items: [ { code: 'IFRS 9', label: 'IFRS 9 Instruments' }, { code: 'IAS 32', label: 'IAS 32 Presentation' } ] },
+  { group: 'Groups',                 items: [ { code: 'IFRS 3', label: 'IFRS 3 Business combinations' }, { code: 'IFRS 10', label: 'IFRS 10 Consolidation' }, { code: 'IFRS 11', label: 'IFRS 11 Joint arrangements' }, { code: 'IAS 28', label: 'IAS 28 Associates' }, { code: 'IAS 21', label: 'IAS 21 Foreign currency' }, { code: 'IAS 7', label: 'IAS 7 Group cash flows' } ] },
+  { group: 'Reporting & sustainability', items: [ { code: 'IFRS S1', label: 'IFRS S1 / S2' }, { code: 'Integrated', label: 'Integrated reporting' }, { code: 'IFRS 19', label: 'IFRS 19 Subsidiaries' }, { code: 'IFRS for SMEs', label: 'IFRS for SMEs' } ] },
+];
 
 /* ════════════════════════════════════════════════════════════════════
    NOTES LIST — edit here. One line per note. Order = display order.
+   Exams display in this order: current focus first.
    ════════════════════════════════════════════════════════════════════ */
 var EXAMS = [
 
-  /* ── SBL — ordered by syllabus area (A → H) ── */
-  { code: 'sbl', name: 'Strategic Business Leader', sub: 'Strategic Professional · December 2026',
+  /* ── SBR — current focus (March 2027) ── */
+  { code: 'sbr', name: 'Strategic Business Reporting', sub: 'Strategic Professional · March 2027',
     notes: [
-      { file: 'SBL/SBL - C Co Pre-seen Cheat Sheet Dec2026.html', title: 'Caynham Co — Pre-seen Cheat Sheet', icon: '☕', tag: 'Pre-seen', pinned: true,
+      { file: 'SBR/IFRS 15 Revenue from Contracts with Customers_SBR_Notes.html', title: 'IFRS 15 — Revenue from Contracts with Customers', icon: '🧾', tag: 'Revenue', pinned: true, isNew: true,
+        desc: '5-step model · modifications · variable consideration & constraint · over time vs point in time · agent · licences · repurchases · 10 practice questions' },
+      { file: 'SBR/IFRS2_Share_Based_Payment_SBR_Notes.html', title: 'IFRS 2 — Share-based Payment', icon: '💼', tag: 'Employees', pinned: true,
+        desc: 'Vesting conditions · equity- vs cash-settled · choice of settlement · modifications & cancellations · group schemes · deferred tax · worked question' },
+    ]
+  },
+
+  /* ── SBL — sat December 2026 ── */
+  { code: 'sbl', name: 'Strategic Business Leader', sub: 'Strategic Professional · December 2026', done: true,
+    notes: [
+      { file: 'SBL/SBL - C Co Pre-seen Cheat Sheet Dec2026.html', title: 'Caynham Co — Pre-seen Cheat Sheet', icon: '☕', tag: 'Pre-seen',
         desc: 'Every model applied to C Co · key numbers · 7 lines to memorise · risk register · exam rules' },
-      { file: 'SBL/SBL - Revision Cheat Sheet.html', title: 'Revision Cheat Sheet — All Models & Acronyms', icon: '🧠', tag: 'Cheatsheet', pinned: true,
+      { file: 'SBL/SBL Exam Technique Dec2026 Pre-seen Edition.html', title: 'Exam Technique — Dec 2026 Pre-seen Edition (Caynham Co)', icon: '☕', tag: 'Pre-seen',
+        desc: 'Exam day · Caynham Co key facts & ratios · likely themes · every exhibit type · task types · answer formats · 3 worked tasks' },
+      { file: 'SBL/SBL - Revision Cheat Sheet.html', title: 'Revision Cheat Sheet — All Models & Acronyms', icon: '🧠', tag: 'Cheatsheet',
         desc: 'Every model A–I on one page · mnemonics · exam triggers · "which model when?" table · Recall mode & ★ shaky-card drill' },
-      { file: 'SBL/SBL Exam Technique and Professional Skills Notes Dec2026.html', title: 'Exam Technique & Professional Skills', icon: '🧭', tag: 'I–J', pinned: false,
+      { file: 'SBL/SBL Exam Technique and Professional Skills Notes Dec2026.html', title: 'Exam Technique & Professional Skills', icon: '🧭', tag: 'I–J',
         desc: 'How SBL is marked · the 5 professional skills · answer formats · time management · worked mini-case' },
-      // A — Leadership (+ H3–H4 talent & performance)
       { file: 'SBL/SBL-A-H-Leadership-Ethics-Talent.html', title: 'Leadership, Culture, Ethics & Talent', icon: '👑', tag: 'A1–A3, H3–H4',
         desc: 'Leadership traits · intrapreneurship · cultural web · public value · IESBA principles & threats · fraud & bribery · talent · POPIT · Baldrige · CSFs' },
-      // B — Governance
       { file: 'SBL/Governance 1 agency, stakeholders, CSR, governance approaches.html', title: 'Governance 1 — Agency, Stakeholders, CSR & Approaches', icon: '🤝', tag: 'B1–B3',
         desc: 'Agency theory · Mendelow · CSR & Carroll · rules vs principles · institutional investors · family vs joint stock · ICGN' },
       { file: 'SBL/Governance 2 board, committees, integrated reporting, public sector.html', title: 'Governance 2 — Board, Committees, <IR> & Public Sector', icon: '🪑', tag: 'B4–B6',
         desc: 'Board & NEDs · committees · remuneration · six capitals · ISO 14001 vs EMAS · 3Es & public value' },
-      // C — Strategy
       { file: 'SBL/SBL Strategy Concepts and External Environment Notes Dec2026.html', title: 'Strategy Concepts & External Environment', icon: '🌍', tag: 'C1–C2',
         desc: "JSW & SAF · PESTEL · key drivers · strategic drift · Porter's Diamond · scenarios" },
       { file: 'SBL/SBL Competitive Forces and Value Chain Notes Dec2026.html', title: 'Competitive Forces & Value Chain', icon: '⚔️', tag: 'C3',
@@ -365,34 +607,21 @@ var EXAMS = [
         desc: 'Threshold vs core competences · VRIN · dynamic capabilities · knowledge & SECI · SWOT & TOWS' },
       { file: 'SBL/SBL Strategic Choices Notes Dec2026.html', title: 'Strategic Choices', icon: '♟️', tag: 'C5',
         desc: 'Porter · strategy clock · Ansoff · BCG · public sector matrix · M&A & alliances · SAF' },
-      // D — Risk
       { file: 'SBL/SBL - Risk Identify, Assess, Manage & Monitor.html', title: 'Risk — Identify, Assess, Manage & Monitor', icon: '⚠️', tag: 'D1–D2',
         desc: 'ERM · strategic vs operational risk · risk appetite · heat maps · TARA · ALARP · four lines of defence' },
-      // E — Technology & data analytics
       { file: 'SBL/SBL - Technology and Data Analytics.html', title: 'Technology & Data Analytics', icon: '💻', tag: 'E1–E5',
         desc: "Cloud & smart tech · big data · AI & machine learning · e-business & the 6 I's · cyber security" },
-      // F — Organisational control & audit
       { file: 'SBL/SBL Organisational Control and Audit Notes Dec2026.html', title: 'Organisational Control & Audit', icon: '🗝️', tag: 'F1–F3',
         desc: 'COSO internal control · information flows · control weaknesses · internal audit · independence · audit committee · environmental audits' },
-      // G — Finance in planning & decision making
       { file: 'SBL/SBL Finance in Planning and Decision Making Notes Dec2026.html', title: 'Finance in Planning & Decision Making', icon: '💰', tag: 'G1–G3',
         desc: 'Finance function & business partnering · investment appraisal · ratios · sources of finance · budgeting' },
-      // H — Enabling success & change
       { file: 'SBL/SBL - Change Process Redesign & Projects.html', title: 'Change, Process Redesign & Projects', icon: '🔄', tag: 'H5–H6',
         desc: 'Balogun & Hope Hailey · Lewin · resistance · POPIT · Harmon matrix · redesign · business case & PID · costs/benefits · PIR' },
-           { file: 'SBL/SBL Exam Technique Dec2026 Pre-seen Edition.html', title: 'Exam Technique — Dec 2026 Pre-seen Edition (Caynham Co)', pinned: true, icon: '☕', featured: true,
-        desc: 'Exam day · Caynham Co key facts & ratios · likely themes · every exhibit type · task types · answer formats · 3 worked tasks' },
-    ]
-  },
-
-  { code: 'sbr', name: 'Strategic Business Reporting', sub: 'Strategic Professional · December 2026',
-    notes: [
-      { file: 'SBR/IFRS2_Share_Based_Payment_SBR_Notes.html', title: 'IFRS 2 — Share-based Payment', icon: '💼' },
     ]
   },
 
   /* ── FM — A function → C working capital → D investment appraisal → E finance → F valuations → G risk ── */
-  { code: 'fm', name: 'Financial Management', sub: 'Corporate Finance · June 2026', done: true,
+  { code: 'fm', name: 'Financial Management', sub: 'Corporate Finance · passed', done: true,
     notes: [
       { file: 'FM/FM Financial Management Function.html', title: 'Financial Management Function', icon: '🎯', tag: 'A' },
       { file: 'FM/FM_Working_Capital_Management.html', title: 'Working Capital Management', icon: '💰', tag: 'C' },
@@ -464,11 +693,17 @@ var EXAMS = [
     node.style.setProperty('--c-soft', 'var(--' + code + '-soft, var(--bg))');
   }
   function href(file) { return encodeURI(file).replace(/#/g, '%23'); }
+  function day(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+
+  // current focus first, then the rest in list order
+  EXAMS.sort(function (a, b) { return (b.code === CURRENT_FOCUS) - (a.code === CURRENT_FOCUS); });
 
   var root = document.getElementById('sections');
   var chipsBox = document.getElementById('chips');
   var pinBox = document.getElementById('pinned');
-  var total = 0;
+  var total = 0, doneCount = 0, sbrTitles = [], sbrNotes = [];
 
   var allChip = el('button', 'chip active', 'All');
   allChip.dataset.filter = 'all';
@@ -476,8 +711,11 @@ var EXAMS = [
 
   EXAMS.forEach(function (exam) {
     var code = exam.code.toLowerCase();
+    if (exam.done) doneCount++;
 
-    var chip = el('button', 'chip', code.toUpperCase());
+    var chip = el('button', 'chip');
+    chip.appendChild(el('span', 'd'));
+    chip.appendChild(document.createTextNode(code.toUpperCase()));
     chip.dataset.filter = code;
     colourVars(chip, code);
     chipsBox.appendChild(chip);
@@ -492,7 +730,11 @@ var EXAMS = [
     left.appendChild(el('div', 'badge', code.toUpperCase()));
     var titles = el('div');
     titles.appendChild(el('div', 'block-title', exam.name));
-    if (exam.sub) titles.appendChild(el('div', 'block-sub', exam.sub));
+    var sub = el('div', 'block-sub');
+    if (code === CURRENT_FOCUS) sub.appendChild(el('span', 'status live', 'In progress'));
+    else if (exam.done) sub.appendChild(el('span', 'status done', 'Completed ✓'));
+    if (exam.sub) sub.appendChild(el('span', null, exam.sub));
+    titles.appendChild(sub);
     left.appendChild(titles);
     head.appendChild(left);
 
@@ -508,24 +750,28 @@ var EXAMS = [
     sec.appendChild(head);
 
     var grid = el('div', 'grid');
-    exam.notes.forEach(function (n) {
+    exam.notes.forEach(function (n, i) {
       var a = el('a', 'card');
       a.href = href(n.file);
 
-      var top = el('div', 'card-top');
-      top.appendChild(el('div', 'card-icon', n.icon || '📄'));
+      var cover = el('div', 'card-cover');
+      cover.appendChild(el('span', 'card-num', pad(i + 1)));
+      if (n.isNew) cover.appendChild(el('span', 'ribbon', 'New'));
+      cover.appendChild(el('div', 'card-icon', n.icon || '📄'));
+      a.appendChild(cover);
+
+      var body = el('div', 'card-body');
       var tags = el('div', 'tags');
-      if (n.ai) tags.appendChild(el('span', 'tag tag-ai', n.ai));
       tags.appendChild(el('span', 'tag', n.tag || code.toUpperCase()));
-      top.appendChild(tags);
-      a.appendChild(top);
+      if (n.ai) tags.appendChild(el('span', 'tag tag-ai', n.ai));
+      body.appendChild(tags);
+      body.appendChild(el('span', 'card-name', n.title));
+      if (n.desc) body.appendChild(el('span', 'card-desc', n.desc));
+      a.appendChild(body);
 
-      a.appendChild(el('span', 'card-name', n.title));
-      if (n.desc) a.appendChild(el('span', 'card-desc', n.desc));
-
-      var foot = el('div', 'card-footer');
+      var foot = el('div', 'card-foot');
       var isQuiz = (n.tag || '').toLowerCase() === 'quiz';
-      foot.appendChild(el('span', 'card-open', isQuiz ? 'Open quiz' : 'Open note'));
+      foot.appendChild(el('span', 'card-open', isQuiz ? 'Take the quiz' : 'Open note'));
       foot.appendChild(el('span', 'card-arrow', '→'));
       a.appendChild(foot);
 
@@ -533,14 +779,18 @@ var EXAMS = [
       grid.appendChild(a);
       total++;
 
-      if (n.pinned) {
+      if (code === 'sbr') { sbrTitles.push(n.title); sbrNotes.push(n); }
+
+      if (n.pinned && code === CURRENT_FOCUS) {
         var p = el('a', 'pin');
         p.href = href(n.file);
         colourVars(p, code);
         p.appendChild(el('div', 'pin-icon', n.icon || '📄'));
-        p.appendChild(el('div', 'pin-title', n.title));
-        if (n.desc) p.appendChild(el('div', 'pin-desc', n.desc));
-        p.appendChild(el('div', 'pin-go', 'Open →'));
+        var txt = el('div');
+        txt.appendChild(el('div', 'pin-title', n.title));
+        if (n.desc) txt.appendChild(el('div', 'pin-desc', n.desc));
+        p.appendChild(txt);
+        p.appendChild(el('div', 'pin-go', '→'));
         pinBox.appendChild(p);
       }
     });
@@ -550,26 +800,108 @@ var EXAMS = [
 
   if (!pinBox.children.length) document.getElementById('start').style.display = 'none';
 
-  // ── Stats ──
-  document.getElementById('stat-notes').textContent = total;
-  document.getElementById('stat-exams').textContent = EXAMS.length;
-  document.getElementById('stat-focus').textContent = CURRENT_FOCUS.toUpperCase();
+  // ── SBR roadmap ──
+  var covered = 0, totalStd = 0;
+  var rmBox = document.getElementById('rm-groups');
+  function matchNote(code) {
+    var esc = code.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*');
+    var re = new RegExp('(^|[^A-Za-z0-9])' + esc + '(?![0-9])', 'i');
+    for (var i = 0; i < sbrNotes.length; i++) if (re.test(sbrNotes[i].title)) return sbrNotes[i];
+    return null;
+  }
+  SBR_ROADMAP.forEach(function (g) {
+    var box = el('div', 'rm-group');
+    box.appendChild(el('h3', null, g.group));
+    var list = el('div', 'rm-list');
+    g.items.forEach(function (it) {
+      totalStd++;
+      var hit = matchNote(it.code);
+      var s = el(hit ? 'a' : 'span', 'std' + (hit ? ' on' : ''), it.label || it.code);
+      if (hit) { s.href = href(hit.file); covered++; s.title = 'Open: ' + hit.title; }
+      list.appendChild(s);
+    });
+    box.appendChild(list);
+    rmBox.appendChild(box);
+  });
+  var pct = totalStd ? Math.round(covered / totalStd * 100) : 0;
+  document.getElementById('rm-pct').textContent = covered + ' / ' + totalStd + ' · ' + pct + '%';
+  setTimeout(function () { document.getElementById('rm-fill').style.width = pct + '%'; }, 150);
 
-  // ── Countdown ──
+  // ── Stats ──
+  document.getElementById('stat-sbr').textContent = sbrNotes.length;
+  document.getElementById('stat-cov').textContent = pct + '%';
+  document.getElementById('stat-notes').textContent = total;
+  document.getElementById('stat-done').textContent = doneCount;
+
+  // ── Countdown ring ──
   (function () {
-    var parts = EXAM_DATE.split('-');
-    var exam = new Date(+parts[0], +parts[1] - 1, +parts[2]);
-    var now = new Date(); now.setHours(0, 0, 0, 0);
-    var days = Math.round((exam - now) / 86400000);
-    var big = document.getElementById('cd-days');
+    var exam = day(EXAM_DATE), start = day(STUDY_START);
+    var days = Math.round((exam - today) / 86400000);
+    var span = Math.max(1, Math.round((exam - start) / 86400000));
     var when = exam.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    document.getElementById('cd-label').textContent = EXAM_NAME;
+    document.getElementById('cd-label').textContent = EXAM_NAME + ' countdown';
     document.getElementById('cd-link').href = '#' + CURRENT_FOCUS;
-    if (days > 1)       { big.innerHTML = days + '<small>days to go</small>'; }
-    else if (days === 1){ big.innerHTML = '1<small>day to go</small>'; }
-    else if (days === 0){ big.textContent = 'Today'; when = 'Good luck! Read the requirement first.'; }
-    else                { big.textContent = 'Done ✓'; when = 'Exam sat on ' + when; }
+    var big = document.getElementById('cd-big'), n = document.getElementById('ring-n'), u = document.getElementById('ring-u');
+    var hours = 0;
+    for (var d = new Date(today); d < exam; d.setDate(d.getDate() + 1)) {
+      var wd = d.getDay(); hours += (wd === 0 || wd === 6) ? HOURS_WEEKEND : HOURS_WEEKDAY;
+    }
+    if (days > 0) {
+      n.textContent = days; u.textContent = days === 1 ? 'day' : 'days';
+      big.textContent = Math.floor(days / 7) + ' weeks ' + (days % 7 ? (days % 7) + ' days' : '');
+      document.getElementById('cd-hours').textContent = '≈ ' + hours + ' study hours left at your pace';
+    } else if (days === 0) {
+      n.textContent = '🎯'; u.textContent = 'today'; big.textContent = 'Exam day';
+      when = 'Read the requirement first. You’ve got this.';
+    } else {
+      n.textContent = '✓'; u.textContent = 'done'; big.textContent = 'Exam sat';
+    }
     document.getElementById('cd-when').textContent = when;
+    var elapsed = Math.min(1, Math.max(0, 1 - days / span));
+    setTimeout(function () { document.getElementById('ring-fg').style.strokeDashoffset = (314.16 * (1 - elapsed)).toFixed(1); }, 150);
+  })();
+
+  // ── Mantra & tip of the day ──
+  (function () {
+    var doy = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
+    var mi = doy % MANTRAS.length, ti = doy % TIPS.length;
+    var mEl = document.getElementById('mantra'), tEl = document.getElementById('tip'), tn = document.getElementById('tip-n');
+    function showM() { mEl.textContent = MANTRAS[mi]; }
+    function showT() { tEl.textContent = TIPS[ti]; tn.textContent = pad(ti + 1); }
+    showM(); showT();
+    document.getElementById('mantra-next').addEventListener('click', function () { mi = (mi + 1) % MANTRAS.length; showM(); });
+    document.getElementById('tip-next').addEventListener('click', function () { ti = (ti + 1) % TIPS.length; showT(); });
+  })();
+
+  // ── Study plan ──
+  (function () {
+    var bar = document.getElementById('phase-bar'), list = document.getElementById('phases');
+    var first = day(PLAN[0].from), last = day(PLAN[PLAN.length - 1].to);
+    var spanD = Math.max(1, (last - first) / 86400000 + 1);
+    PLAN.forEach(function (ph) {
+      var f = day(ph.from), t = day(ph.to);
+      var w = ((t - f) / 86400000 + 1) / spanD * 100;
+      var s = el('span'); s.style.width = Math.max(w, 2.5) + '%'; s.style.background = ph.color; bar.appendChild(s);
+      var row = el('div', 'phase' + (today >= f && today <= t ? ' now' : ''));
+      var dot = el('i'); dot.style.background = ph.color; row.appendChild(dot);
+      var txt = el('div');
+      txt.appendChild(el('b', null, ph.name));
+      var range = f.getTime() === t.getTime()
+        ? ph.note
+        : f.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' – ' + t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' · ' + ph.note;
+      txt.appendChild(el('small', null, range));
+      row.appendChild(txt);
+      list.appendChild(row);
+    });
+    var pos = (today - first) / 86400000 / spanD * 100;
+    if (pos >= 0 && pos <= 100) { var m = el('span', 'marker'); m.style.left = 'calc(' + pos + '% - 2px)'; bar.appendChild(m); }
+    if (pos < 0) {
+      var dl = Math.round((first - today) / 86400000);
+      var pre = el('div', 'phase now');
+      var dot = el('i'); dot.style.background = '#17182B'; pre.appendChild(dot);
+      var tx = el('div'); tx.appendChild(el('b', null, 'Warm-up')); tx.appendChild(el('small', null, 'Plan starts in ' + dl + (dl === 1 ? ' day' : ' days') + ' — skim a note today'));
+      pre.appendChild(tx); list.insertBefore(pre, list.firstChild);
+    }
   })();
 
   // ── Search + filter ──
@@ -578,13 +910,16 @@ var EXAMS = [
   var q = document.getElementById('q');
   var empty = document.getElementById('empty');
   var start = document.getElementById('start');
+  var roadmap = document.getElementById('roadmap');
   var filter = 'all';
 
   function apply() {
     var term = q.value.trim().toLowerCase();
     var searching = term.length > 0;
     var anyVisible = false;
-    start.style.display = (searching || (filter !== 'all' && filter !== CURRENT_FOCUS) || !pinBox.children.length) ? 'none' : '';
+    var showFocus = !searching && (filter === 'all' || filter === CURRENT_FOCUS);
+    start.style.display = (showFocus && pinBox.children.length) ? '' : 'none';
+    roadmap.style.display = showFocus ? '' : 'none';
     sections.forEach(function (s) {
       var examOk = filter === 'all' || s.dataset.exam === filter;
       var cards = s.querySelectorAll('.card');
@@ -595,7 +930,6 @@ var EXAMS = [
         if (ok) shown++;
       });
       s.style.display = shown ? '' : 'none';
-      // Unfold while searching or when an exam is picked, so results are visible
       if (searching || filter === s.dataset.exam) s.classList.add('open-temp'); else s.classList.remove('open-temp');
       if (shown) {
         anyVisible = true;
@@ -626,6 +960,5 @@ var EXAMS = [
   }, { passive: true });
 })();
 </script>
-<style>.block.folded.open-temp .grid { display: grid; }</style>
 </body>
 </html>
