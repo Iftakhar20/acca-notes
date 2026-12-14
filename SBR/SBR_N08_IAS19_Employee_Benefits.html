@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAS 19 Employee Benefits — ACCA SBR Lecture (N08)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213d; --ink-2:#3d4a63; --muted:#6b7690;
+  --bg:#f6f4ef; --paper:#ffffff; --line:#e4e0d6;
+  --navy:#0f2a44; --teal:#0e8f80; --teal-soft:#e3f4f1;
+  --amber:#b7791f; --amber-soft:#fdf3e1;
+  --red:#b42318; --red-soft:#fdecea;
+  --violet:#5b3fa8; --violet-soft:#efeafb;
+  --blue:#1d5fa8; --blue-soft:#e8f0fb;
+  --green:#2f7d32; --green-soft:#e8f5e9;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,61,.05),0 6px 20px rgba(20,33,61,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16.5px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;color:var(--navy)}
+h2{font-size:1.85rem;margin:0 0 .35rem}
+h3{font-size:1.22rem;margin:1.8rem 0 .5rem}
+p{margin:.6rem 0}
+a{color:var(--teal)}
+strong{color:var(--navy)}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em}
+
+/* progress */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),#3cc3a9);z-index:60}
+
+/* hero */
+.hero{background:radial-gradient(1200px 400px at 80% -10%,rgba(60,195,169,.35),transparent 60%),linear-gradient(135deg,#0f2a44 0%,#16385a 55%,#0e4f5c 100%);color:#fff;padding:64px 20px 56px}
+.hero-inner{max-width:980px;margin:0 auto}
+.kicker{display:inline-block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#a7e8dc;border:1px solid rgba(167,232,220,.35);padding:5px 12px;border-radius:999px}
+.hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.4rem);margin:18px 0 10px}
+.hero p.tag{font-size:1.15rem;color:#d6e4f0;max-width:720px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:7px 14px;border-radius:10px;font-size:.88rem;color:#e8f1f8}
+.pill b{color:#fff}
+
+/* top nav */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(246,244,239,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{max-width:1100px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:thin}
+nav.top a{flex:0 0 auto;text-decoration:none;color:var(--ink-2);font-size:.86rem;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+nav.top a:hover{background:#fff;border-color:var(--line)}
+nav.top a.active{background:var(--navy);color:#fff}
+
+main{max-width:980px;margin:0 auto;padding:28px 20px 40px}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 36px;margin:26px 0}
+.sec-no{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--teal);letter-spacing:.1em;font-weight:500}
+.lead{font-size:1.07rem;color:var(--ink-2)}
+
+/* callouts */
+.callout{border-radius:12px;padding:16px 20px 14px 20px;margin:18px 0;border-left:5px solid;position:relative}
+.callout .label{font-size:.74rem;text-transform:uppercase;letter-spacing:.11em;font-weight:700;display:block;margin-bottom:4px}
+.callout p:first-of-type{margin-top:2px}
+.c-tip{background:var(--amber-soft);border-color:var(--amber)} .c-tip .label{color:var(--amber)}
+.c-crit{background:var(--red-soft);border-color:var(--red)} .c-crit .label{color:var(--red)}
+.c-def{background:var(--blue-soft);border-color:var(--blue)} .c-def .label{color:var(--blue)}
+.c-sbr{background:var(--violet-soft);border-color:var(--violet)} .c-sbr .label{color:var(--violet)}
+.c-real{background:var(--teal-soft);border-color:var(--teal)} .c-real .label{color:var(--teal)}
+.c-first{background:linear-gradient(135deg,#fff7e6,#fdecea);border-color:var(--red)} .c-first .label{color:var(--red)}
+
+/* example box */
+.example{border:1px solid #cfe5e1;border-radius:12px;margin:22px 0;overflow:hidden}
+.example .ex-head{background:var(--teal-soft);padding:10px 18px;font-weight:600;color:#0b5e55;display:flex;gap:10px;align-items:center}
+.example .ex-head .tagx{background:var(--teal);color:#fff;font-size:.72rem;padding:2px 9px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+.example .ex-body{padding:14px 20px 16px}
+.answer{background:#fafaf7;border-top:1px dashed #d7d2c4;padding:14px 20px 16px}
+.answer .label{font-size:.74rem;text-transform:uppercase;letter-spacing:.11em;font-weight:700;color:var(--green)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--navy);color:#fff;font-weight:600;font-size:.86rem}
+thead th:first-child{border-top-left-radius:8px} thead th:last-child{border-top-right-radius:8px}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.total td{font-weight:700;border-top:2px solid var(--navy);border-bottom:3px double var(--navy)}
+tr.sub td{font-weight:600;background:#f7f6f1}
+tr.hl td{background:#fff8e6}
+tbody tr:hover td{background:#fbfaf6}
+
+/* grids & diagrams */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px;background:#fff}
+.tile h4{margin:0 0 6px;font-size:1rem;color:var(--navy)}
+.tile .eg{font-size:.86rem;color:var(--muted)}
+.tile.t1{border-top:4px solid #3cc3a9}.tile.t2{border-top:4px solid var(--blue)}.tile.t3{border-top:4px solid var(--amber)}.tile.t4{border-top:4px solid var(--red)}
+
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.flow .box{border-radius:12px;padding:16px;text-align:center}
+.flow .box .big{font-family:Fraunces,serif;font-size:1.15rem;font-weight:700;display:block;margin-bottom:4px}
+.flow .box .to{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.fb1{background:#e8f0fb}.fb1 .to{background:var(--blue);color:#fff}
+.fb2{background:#fdf3e1}.fb2 .to{background:var(--amber);color:#fff}
+.fb3{background:#efeafb}.fb3 .to{background:var(--violet);color:#fff}
+@media(max-width:700px){.flow{grid-template-columns:1fr}section.card{padding:24px 20px}}
+
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
+.vs>div{padding:16px 18px}
+.vs .l{background:#f2faf8;border-right:1px solid var(--line)}
+.vs .r{background:#f6f3fd}
+.vs h4{margin:0 0 6px;font-family:Fraunces,serif;color:var(--navy)}
+@media(max-width:700px){.vs{grid-template-columns:1fr}.vs .l{border-right:0;border-bottom:1px solid var(--line)}}
+
+ul.check{list-style:none;padding-left:0}
+ul.check li{padding-left:30px;position:relative;margin:7px 0}
+ul.check li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-weight:700;display:grid;place-items:center;font-size:.8rem}
+
+.formula{font-family:"JetBrains Mono",monospace;background:#0f2a44;color:#e7f6f3;border-radius:10px;padding:14px 18px;margin:14px 0;font-size:.92rem;overflow-x:auto;line-height:1.7}
+.formula .c{color:#89d6c8}
+
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:4px 0 10px 46px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+
+.je{font-family:"JetBrains Mono",monospace;font-size:.88rem;background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:12px 16px;line-height:1.75;overflow-x:auto;white-space:pre}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;background:#fff}
+.q .qt{font-weight:600;margin-bottom:10px}
+.q .qt span{color:var(--teal);font-family:"JetBrains Mono",monospace;margin-right:6px}
+.opt{display:block;width:100%;text-align:left;background:#f8f7f3;border:1px solid var(--line);border-radius:9px;padding:9px 13px;margin:6px 0;font:inherit;font-size:.95rem;color:var(--ink);cursor:pointer;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--teal);background:#fff}
+.opt.right{background:var(--green-soft);border-color:var(--green);color:#1b4d1e;font-weight:600}
+.opt.wrong{background:var(--red-soft);border-color:var(--red);color:#7a1a12}
+.opt:disabled{cursor:default}
+.why{display:none;margin-top:10px;font-size:.93rem;background:#f4f8f7;border-radius:8px;padding:10px 13px;color:var(--ink-2)}
+.why.show{display:block}
+.score{position:sticky;bottom:14px;margin:18px auto 0;width:max-content;background:var(--navy);color:#fff;border-radius:999px;padding:8px 18px;font-weight:600;font-size:.9rem;box-shadow:var(--shadow)}
+.btn{background:transparent;border:1px solid var(--navy);color:var(--navy);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;margin-left:8px}
+
+details.reveal{margin:10px 0;border:1px solid var(--line);border-radius:10px;background:#fafaf7}
+details.reveal summary{cursor:pointer;padding:10px 14px;font-weight:600;color:var(--teal)}
+details.reveal>div{padding:0 16px 12px}
+
+footer{max-width:980px;margin:0 auto;padding:10px 20px 60px;color:var(--muted);font-size:.9rem}
+footer .next{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;box-shadow:var(--shadow)}
+footer .next b{color:var(--navy)}
+.totop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;border:0;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+.totop.show{opacity:1;pointer-events:auto}
+@media print{nav.top,#progress,.totop,.score{display:none}section.card{box-shadow:none;break-inside:avoid-page}.hero{padding:24px}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="kicker">ACCA Strategic Business Reporting · March 2027 sitting · Module N08</span>
+    <h1>IAS 19 Employee Benefits</h1>
+    <p class="tag">From your first payroll accrual to the defined benefit pension, the asset ceiling and the SBR discussion points that win marks. Starts from zero and finishes at exam standard.</p>
+    <div class="hero-meta">
+      <span class="pill"><b>Syllabus:</b> Area C: Reporting the financial performance of a range of entities</span>
+      <span class="pill"><b>Study time:</b> ~4 hours + questions</span>
+      <span class="pill"><b>Exam home:</b> Section B, and side issues in Q1/Q2</span>
+    </div>
+  </div>
+</header>
+
+<nav class="top"><div class="wrap">
+  <a href="#start">Start here</a>
+  <a href="#map">The 4 families</a>
+  <a href="#short">Short-term</a>
+  <a href="#post">DC vs DB</a>
+  <a href="#dc">Defined contribution</a>
+  <a href="#db">Defined benefit basics</a>
+  <a href="#puc">Projected unit credit</a>
+  <a href="#components">3 components</a>
+  <a href="#proforma">The proforma</a>
+  <a href="#timing">Mid-year cash</a>
+  <a href="#psc">Past service & curtailments</a>
+  <a href="#settle">Settlements</a>
+  <a href="#midyear">Mid-year amendments</a>
+  <a href="#ceiling">Asset ceiling</a>
+  <a href="#otherlt">Other long-term</a>
+  <a href="#term">Termination</a>
+  <a href="#present">Presentation & links</a>
+  <a href="#sbr">SBR discussion</a>
+  <a href="#cheat">Cheat sheet</a>
+  <a href="#quiz">Test yourself</a>
+</div></nav>
+
+<main>
+
+<!-- 0 START -->
+<section class="card" id="start">
+  <div class="sec-no">00 · START HERE</div>
+  <h2>Why this standard matters</h2>
+  <p class="lead">Staff cost is often the biggest expense a business has. At a hospital group it can be more than half of operating costs. Most of it is easy, like salaries for this month. The hard part is the promises an employer makes today and pays years later: pensions, long-service awards and redundancy packages. IAS 19 tells us <strong>when</strong> to recognise those promises, <strong>how much</strong> to recognise and <strong>where</strong> in the financial statements each part goes.</p>
+
+  <div class="callout c-first"><span class="label">Read this before anything else</span>
+    <p>IAS 19 rests on one idea: <strong>the cost of employee benefits is recognised in the period in which the employee earns them, not when they are paid.</strong> A nurse working in 2026 earns part of a pension that might be paid in 2056. The cost belongs to 2026. Everything else in this lecture follows from that idea.</p>
+  </div>
+
+  <h3>What the syllabus expects of you</h3>
+  <p>The SBR syllabus and study guide (2026–27) expects you to be able to:</p>
+  <ul class="check">
+    <li>Apply and discuss the accounting for <strong>short-term and long-term employee benefits</strong></li>
+    <li>Apply and discuss the accounting for <strong>defined contribution and defined benefit plans</strong></li>
+    <li>Account for gains and losses on <strong>settlements and curtailments</strong> (and plan amendments)</li>
+    <li>Account for the <strong>asset ceiling</strong> test and the reporting of <strong>remeasurements</strong></li>
+    <li>Discuss all of the above in a scenario, covering ethics, stakeholders, judgement and presentation, because that is what SBR marks</li>
+  </ul>
+
+  <div class="callout c-def"><span class="label">Scope: what IAS 19 does NOT cover</span>
+    <p><strong>Share-based payments</strong> (share options and similar awards to staff) are covered by <strong>IFRS 2</strong>, which is N11 in your plan. Reporting <em>by</em> the pension plan itself is covered by IAS 26 and is not examinable here. IAS 19 is about the <strong>employer's</strong> books.</p>
+  </div>
+</section>
+
+<!-- 1 MAP -->
+<section class="card" id="map">
+  <div class="sec-no">01 · THE BIG PICTURE</div>
+  <h2>The four families of employee benefits</h2>
+  <p>IAS 19 sorts every benefit into one of four categories. Your first job in any question is to <strong>classify</strong> the benefit, because each family has its own rules.</p>
+  <div class="grid g4">
+    <div class="tile t1"><h4>1 · Short-term benefits</h4><p>Expected to be settled <strong>wholly within 12 months</strong> after the end of the period in which the service was rendered.</p><p class="eg">Salaries, social security, paid annual leave, sick leave, bonuses, medical cover, housing, cars</p></div>
+    <div class="tile t2"><h4>2 · Post-employment benefits</h4><p>Payable <strong>after employment ends</strong>.</p><p class="eg">Pensions, post-retirement medical cover, lump sums on retirement, end-of-service gratuity</p></div>
+    <div class="tile t3"><h4>3 · Other long-term benefits</h4><p>Everything else not settled within 12 months that is not post-employment or termination.</p><p class="eg">Long-service leave, sabbaticals, jubilee awards, long-term disability benefits, deferred bonuses</p></div>
+    <div class="tile t4"><h4>4 · Termination benefits</h4><p>Paid because employment is <strong>ended</strong>, either by the entity or by the employee accepting an offer.</p><p class="eg">Redundancy and severance pay, early-retirement incentives</p></div>
+  </div>
+  <div class="callout c-tip"><span class="label">Exam tip</span>
+    <p>Look for the <em>trigger</em>. If the payment is made <strong>because the person worked</strong>, it is short-term, post-employment or other long-term. If it is made <strong>because the job ends</strong>, it is a termination benefit. A redundancy payment that also requires the employee to <em>keep working until the closure date</em> is partly a reward for service, so it is not purely a termination benefit. We come back to this in section 15.</p>
+  </div>
+</section>
+
+<!-- 2 SHORT-TERM -->
+<section class="card" id="short">
+  <div class="sec-no">02 · SHORT-TERM BENEFITS</div>
+  <h2>Short-term benefits: accruals accounting</h2>
+  <p>This is accruals accounting you already know. When an employee renders service, recognise the <strong>undiscounted</strong> amount expected to be paid:</p>
+  <div class="formula">Dr  Expense (or asset, if another standard allows, e.g. IAS 16 / IAS 2)<br>Cr  Accrual (liability), after deducting amounts already paid<br><span class="c">// If more was paid than earned, recognise a prepayment, but only if it will lead to a refund or a reduction in future payments</span></div>
+  <p>No discounting, no actuaries. Within 12 months the time value of money is immaterial.</p>
+
+  <h3>2.1 Paid absences: accumulating or not?</h3>
+  <div class="vs">
+    <div class="l"><h4>Accumulating</h4><p>Unused leave <strong>carries forward</strong> to future periods.</p><p>Recognise the liability <strong>as the service is rendered</strong>, because the employee's service increases their future entitlement.</p><p>Measure at the <strong>additional amount expected to be paid</strong> because of the unused entitlement at the reporting date.</p><p class="eg"><em>Vesting</em> (paid out in cash on leaving) or <em>non-vesting</em>: either way there is a liability. For non-vesting leave, allow for the chance that it is never used.</p></div>
+    <div class="r"><h4>Non-accumulating</h4><p>Unused leave <strong>lapses</strong> at year end.</p><p>Recognise <strong>only when the absence occurs</strong>. No accrual for unused days, because nothing carries forward.</p><p class="eg">Examples: maternity or paternity leave, jury service, military service, sick leave that cannot be carried forward.</p></div>
+  </div>
+
+  <div class="example">
+    <div class="ex-head"><span class="tagx">Example 1</span> Accumulating sick leave at Oasis Health</div>
+    <div class="ex-body">
+      <p>Oasis Health (a fictional hospital group) employs 100 nurses. Each is entitled to 5 days' paid sick leave a year. Unused days carry forward for one year only. Leave taken comes first out of the current year's entitlement (a LIFO basis). The leave is <strong>not paid out</strong> on leaving, so it is non-vesting.</p>
+      <p>At 31 December 20X1 the average unused entitlement is 2 days per nurse. Past experience suggests that in 20X2, <strong>92 nurses</strong> will take no more than 5 days, and <strong>8 nurses</strong> will take an average of 6½ days each. One day of nurse cost is $400.</p>
+    </div>
+    <div class="answer"><span class="label">Solution</span>
+      <p>The 92 nurses will use only their 20X2 entitlement, so their brought-forward days lapse and there is <strong>no extra cost</strong>.</p>
+      <p>The 8 nurses will use 1½ days each from the carried-forward balance. That is the <em>additional</em> amount caused by the unused entitlement:</p>
+      <div class="formula">8 nurses × 1.5 days × $400 = <b>$4,800 liability at 31 Dec 20X1</b></div>
+      <p>Note that it is <strong>not</strong> 100 × 2 × $400 = $80,000. That would overstate the liability, because most of the carried-forward leave will simply lapse.</p>
+    </div>
+  </div>
+
+  <h3>2.2 Profit-sharing and bonus plans</h3>
+  <p>Recognise the expected cost only when <strong>both</strong> of these are met:</p>
+  <ol class="steps">
+    <li>There is a <strong>present legal or constructive obligation</strong> to pay as a result of past events. A history of always paying creates a constructive obligation even if the contract says the bonus is "discretionary".</li>
+    <li>A <strong>reliable estimate</strong> can be made, for example because the plan has a formula, the amount was set before the accounts were authorised, or past practice gives clear evidence.</li>
+  </ol>
+
+  <div class="example">
+    <div class="ex-head"><span class="tagx">Example 2</span> Discretionary bonus</div>
+    <div class="ex-body"><p>Oasis Health's contracts say a staff bonus is "at the board's discretion". In each of the last six years the board has paid 3% of profit before bonus. Profit before bonus for 20X1 is $20m. The bonus is paid in March 20X2 only to staff still employed then. Staff turnover means about 5% of the bonus will be forfeited.</p></div>
+    <div class="answer"><span class="label">Solution</span>
+      <p>Six years of consistent payment create a <strong>constructive obligation</strong>: staff have a valid expectation and the entity has no realistic alternative but to pay. The formula gives a reliable estimate.</p>
+      <div class="formula">$20m × 3% × 95% = <b>$570,000</b> &nbsp;<span class="c">// Dr Staff costs, Cr Accrual at 31 Dec 20X1</span></div>
+      <p>The forfeiture for leavers <em>reduces the measurement</em>. It does not remove the obligation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 POST EMPLOYMENT -->
+<section class="card" id="post">
+  <div class="sec-no">03 · POST-EMPLOYMENT BENEFITS</div>
+  <h2>Defined contribution vs defined benefit: who carries the risk?</h2>
+  <p>Every post-employment plan is one of two types. The question that decides it is simple: <strong>who bears the risk if the money in the plan is not enough?</strong></p>
+  <div class="vs">
+    <div class="l"><h4>Defined contribution (DC)</h4>
+      <p>The employer pays <strong>fixed contributions</strong> into a separate fund and has <strong>no further obligation</strong>, legal or constructive, if the fund does badly.</p>
+      <p>The <strong>employee</strong> carries the investment risk and the actuarial risk. The pension they get depends on what the fund earns.</p>
+      <p><em>Accounting: easy. Expense = contribution payable for the period.</em></p></div>
+    <div class="r"><h4>Defined benefit (DB)</h4>
+      <p>The employer promises a <strong>defined pension</strong>, often based on salary and years of service, for example "1/60th of final salary for each year worked".</p>
+      <p>The <strong>employer</strong> carries the risk. If investments underperform or staff live longer, the employer must pay more.</p>
+      <p><em>Accounting: complex. Actuarial estimates, discounting, the remeasurement split.</em></p></div>
+  </div>
+  <div class="callout c-crit"><span class="label">Critical</span>
+    <p>Classification follows <strong>substance, not labels</strong>. A plan called "defined contribution" is a DB plan if the employer guarantees a minimum return, or has a constructive obligation to top up the fund because it always has done in the past. If the employer is on the hook when things go wrong, it is defined benefit.</p>
+  </div>
+  <h3>Special cases you should recognise</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Situation</th><th>Treatment</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Multi-employer plans</strong> (industry-wide schemes pooling several employers)</td><td>Classify as DC or DB using the plan's terms. If it is DB but there is not enough information to account for the employer's share, account for it as <strong>DC</strong> and disclose that it is really DB.</td></tr>
+      <tr><td><strong>State plans</strong> (set up by law, run by government)</td><td>Account for in the same way as a multi-employer plan. Usually treated as DC because the employer's only obligation is to pay contributions as they fall due.</td></tr>
+      <tr><td><strong>Insured benefits</strong> (the employer buys an insurance policy to fund the plan)</td><td>DC, <strong>unless</strong> the employer keeps a legal or constructive obligation to pay the benefits directly or to pay more if the insurer does not cover everything. If it keeps that obligation, it is DB.</td></tr>
+      <tr><td><strong>Group plans</strong> (subsidiaries share a plan run by the parent)</td><td>In the subsidiaries' individual accounts, follow the group's stated policy for charging the net cost. If there is none, the sponsoring entity records the full net cost.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout c-real"><span class="label">Real-world link: the UAE</span>
+    <p>The <strong>end-of-service gratuity</strong> paid to expatriate employees under UAE labour law is a lump sum based on final salary and years of service. The employer bears the risk and there is usually no separate fund, so it is commonly accounted for as an <strong>unfunded defined benefit obligation</strong>, often measured using the projected unit credit method. Contributions to the government pension scheme for UAE nationals are usually treated as a <strong>state plan</strong> and accounted for as defined contribution. Thinking about a familiar case like this makes the theory easier to remember.</p>
+  </div>
+</section>
+
+<!-- 4 DC -->
+<section class="card" id="dc">
+  <div class="sec-no">04 · DEFINED CONTRIBUTION PLANS</div>
+  <h2>Defined contribution: the easy one</h2>
+  <p>Recognise the contribution <strong>payable in exchange for the employee's service in the period</strong>:</p>
+  <div class="formula">Dr  Staff costs (P/L)     with the contribution payable for the period<br>Cr  Cash                  with the amount paid<br>Cr  Accrual / Dr Prepayment  with the difference</div>
+  <p>Discounting is needed only if contributions are not due wholly within 12 months after the period end, which is rare.</p>
+  <div class="example">
+    <div class="ex-head"><span class="tagx">Example 3</span> DC plan</div>
+    <div class="ex-body"><p>Oasis Health contributes 5% of gross salaries to a DC pension fund. Gross salaries for 20X1 were $10m. During 20X1 it paid $420,000 to the fund, and it pays the balance in January 20X2.</p></div>
+    <div class="answer"><span class="label">Solution</span>
+      <p>Expense = 5% × $10m = <strong>$500,000</strong> in P/L. Paid $420,000, so there is an <strong>accrual of $80,000</strong> at the year end.</p>
+      <p>That is all. No actuarial gains, no OCI, no asset or liability for the fund itself.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 DB BASICS -->
+<section class="card" id="db">
+  <div class="sec-no">05 · DEFINED BENEFIT: THE BUILDING BLOCKS</div>
+  <h2>Defined benefit plans: three numbers to understand</h2>
+  <p>In a funded DB plan the employer pays contributions into a separate trust. The trust invests the money and later pays the pensions. The employer reports the <strong>net</strong> position on its statement of financial position:</p>
+  <div class="formula">Net defined benefit liability (asset) = PV of defined benefit obligation − Fair value of plan assets<br><span class="c">// adjusted for any asset ceiling effect where there is a surplus (section 13)</span></div>
+  <div class="grid g2">
+    <div class="tile t2"><h4>Defined benefit obligation (DBO)</h4><p>The <strong>present value</strong> of the future pension payments employees have earned up to the reporting date. It is estimated by an actuary using the <strong>projected unit credit method</strong> (section 6).</p><p class="eg">Increases with service and interest (unwinding). Decreases when benefits are paid.</p></div>
+    <div class="tile t1"><h4>Plan assets</h4><p>Investments held by the separate fund, such as shares, bonds, property and qualifying insurance policies, measured at <strong>fair value</strong> (IFRS 13).</p><p class="eg">Increases with contributions and investment returns. Decreases when benefits are paid.</p></div>
+  </div>
+  <p style="margin-top:14px">If the DBO is bigger than the assets, the plan is in <strong>deficit</strong>, which is a net liability. If the assets are bigger, the plan is in <strong>surplus</strong>, which is a net asset, subject to the asset ceiling.</p>
+
+  <h3>5.1 Actuarial assumptions</h3>
+  <p>The DBO depends on many estimates. IAS 19 requires them to be <strong>unbiased</strong> (neither imprudent nor excessively conservative) and <strong>mutually compatible</strong>:</p>
+  <div class="grid g2">
+    <div class="tile"><h4>Demographic assumptions</h4><p class="eg">Mortality (life expectancy), staff turnover, early retirement, proportion of members with dependants, medical claim rates</p></div>
+    <div class="tile"><h4>Financial assumptions</h4><p class="eg">Discount rate, future salary increases, future benefit increases, medical cost trends</p></div>
+  </div>
+
+  <h3>5.2 The discount rate: the most important assumption</h3>
+  <div class="callout c-crit"><span class="label">Critical: memorise this</span>
+    <p>The discount rate is set by reference to <strong>market yields at the end of the reporting period on high-quality corporate bonds</strong>, with currency and term consistent with the obligation. In countries without a deep market in such bonds, <strong>government bond yields</strong> are used instead.</p>
+    <p>The <strong>same rate</strong> is used to calculate interest on the plan assets. The <em>expected</em> return on assets is <strong>never</strong> used.</p>
+  </div>
+  <p>Why so much fuss? A <em>higher</em> discount rate gives a <em>lower</em> present value, so the reported deficit is smaller. Management therefore has an incentive to choose a high rate. That makes it a favourite <strong>ethics</strong> point in SBR Question 2 (see section 17).</p>
+</section>
+
+<!-- 6 PUC -->
+<section class="card" id="puc">
+  <div class="sec-no">06 · THE PROJECTED UNIT CREDIT METHOD</div>
+  <h2>How the actuary builds the obligation</h2>
+  <p>Under the projected unit credit (PUC) method, each year of service earns <strong>one additional unit</strong> of benefit. Each unit is measured separately and discounted back to today. You will not be asked to run a full actuarial valuation in SBR, but seeing one small example makes "current service cost" and "interest" make sense.</p>
+
+  <div class="example">
+    <div class="ex-head"><span class="tagx">Example 4</span> A three-year lump sum</div>
+    <div class="ex-body"><p>An employee will receive a lump sum of <strong>$3,000</strong> on leaving after 3 years, earned evenly at <strong>$1,000 per year</strong> of service. Discount rate: <strong>10%</strong>. Assume nothing else changes.</p></div>
+    <div class="answer"><span class="label">Solution</span>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>$</th><th class="n">Year 1</th><th class="n">Year 2</th><th class="n">Year 3</th></tr></thead>
+        <tbody>
+          <tr><td>Opening obligation</td><td class="n">0</td><td class="n">826</td><td class="n">1,818</td></tr>
+          <tr><td>Interest (10% × opening)</td><td class="n">0</td><td class="n">83</td><td class="n">182</td></tr>
+          <tr><td>Current service cost: the PV of this year's $1,000 unit</td><td class="n">826<br><small>1,000 ÷ 1.1²</small></td><td class="n">909<br><small>1,000 ÷ 1.1</small></td><td class="n">1,000</td></tr>
+          <tr class="total"><td>Closing obligation</td><td class="n">826</td><td class="n">1,818</td><td class="n">3,000</td></tr>
+        </tbody>
+      </table></div>
+      <p>The obligation grows from two sources: <strong>new service</strong> (current service cost) and the <strong>passage of time</strong> (interest, as the discount unwinds). At the end of year 3 the obligation equals the $3,000 to be paid.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 COMPONENTS -->
+<section class="card" id="components">
+  <div class="sec-no">07 · THE HEART OF IAS 19</div>
+  <h2>The three components and where each one goes</h2>
+  <p>Every movement in the net defined benefit liability (other than cash contributions and benefits paid) belongs to one of three components. <strong>This table is the most examined part of IAS 19.</strong></p>
+  <div class="flow">
+    <div class="box fb1"><span class="big">Service cost</span>Current service cost<br>+ Past service cost<br>+/− Gain or loss on settlement<br><span class="to">P/L, operating</span></div>
+    <div class="box fb2"><span class="big">Net interest</span>Opening net liability (asset)<br>× discount rate<br>(adjusted for cash flows in the year)<br><span class="to">P/L, finance</span></div>
+    <div class="box fb3"><span class="big">Remeasurements</span>Actuarial gains and losses<br>+ Return on assets above/below interest<br>+ Change in asset ceiling effect<br><span class="to">OCI, never recycled</span></div>
+  </div>
+
+  <h3>7.1 Service cost</h3>
+  <ul>
+    <li><strong>Current service cost:</strong> the increase in the DBO from employee service in the current period. The actuary gives you this figure.</li>
+    <li><strong>Past service cost:</strong> the change in the DBO for service in <em>prior</em> periods, caused by a <strong>plan amendment</strong> (changing the benefits) or a <strong>curtailment</strong> (a significant cut in the number of employees covered). It can be positive (benefits improved) or negative (benefits cut).</li>
+    <li><strong>Gain or loss on settlement</strong>: see section 11.</li>
+  </ul>
+
+  <h3>7.2 Net interest on the net defined benefit liability (asset)</h3>
+  <p>One calculation on the <strong>net</strong> figure, using the discount rate set at the <strong>start</strong> of the period:</p>
+  <div class="formula">Net interest = Opening net DB liability (asset) × Discount rate<br><span class="c">// = interest cost on DBO − interest income on plan assets (± interest on the asset ceiling effect)</span></div>
+  <p>Because interest income on assets uses the <em>discount rate</em> and not the expected return, a company cannot boost profit by assuming optimistic investment returns.</p>
+
+  <h3>7.3 Remeasurements</h3>
+  <ul>
+    <li><strong>Actuarial gains and losses</strong> on the DBO. These are <em>experience adjustments</em> (what actually happened differed from what was assumed, for example higher pay rises or more leavers) and <em>changes in assumptions</em> (for example a new discount rate or new mortality tables).</li>
+    <li><strong>Return on plan assets</strong>, excluding the amount already in net interest. If assets actually earned 8% but interest income was calculated at 5%, the extra 3% is a remeasurement gain.</li>
+    <li><strong>Any change in the effect of the asset ceiling</strong>, excluding the amount in net interest.</li>
+  </ul>
+  <div class="callout c-crit"><span class="label">Critical</span>
+    <p>Remeasurements go to <strong>OCI</strong> and are <strong>never reclassified</strong> to profit or loss in a later period. They may be transferred within equity, for example to retained earnings.</p>
+  </div>
+  <div class="callout c-sbr"><span class="label">Why it is done this way (an SBR discussion point)</span>
+    <p>Remeasurements are volatile and driven by market movements and estimates outside management's control. Putting them in OCI keeps <strong>profit or loss</strong> focused on the cost of the year's service and the financing cost. Critics say this lets large losses bypass profit and reduces their visibility to investors. That is a good stakeholder point for Section B.</p>
+  </div>
+</section>
+
+<!-- 8 PROFORMA -->
+<section class="card" id="proforma">
+  <div class="sec-no">08 · THE EXAM PROFORMA</div>
+  <h2>The working that solves every DB question</h2>
+  <p>Set up three columns: obligation, assets and net. Put in every known movement, then compare with the actuary's closing valuation. <strong>The remeasurement is the balancing figure.</strong></p>
+  <ol class="steps">
+    <li>Enter the <strong>opening</strong> DBO and plan assets</li>
+    <li>Add <strong>interest</strong> on both at the opening discount rate</li>
+    <li>Add <strong>current and past service cost</strong> to the DBO</li>
+    <li>Add <strong>contributions</strong> to the assets</li>
+    <li>Deduct <strong>benefits paid</strong> from both (no effect on the net figure)</li>
+    <li>Adjust for any <strong>settlements</strong></li>
+    <li>Compare with the actuary's <strong>closing values</strong>. The difference is the <strong>remeasurement</strong>, which goes to OCI</li>
+  </ol>
+
+  <div class="example">
+    <div class="ex-head"><span class="tagx">Example 5</span> Full-year DB plan: the core example</div>
+    <div class="ex-body">
+      <p>Oasis Health's DB plan for the year to 31 December 20X1 ($m):</p>
+      <ul>
+        <li>1 Jan 20X1: PV of obligation <strong>1,000</strong>, fair value of plan assets <strong>800</strong></li>
+        <li>Discount rate (high-quality corporate bonds) at 1 Jan 20X1: <strong>5%</strong></li>
+        <li>Current service cost: <strong>120</strong></li>
+        <li>Contributions paid into the plan: <strong>90</strong>. Benefits paid to pensioners: <strong>60</strong>. Both at year end</li>
+        <li>31 Dec 20X1 actuarial valuation: obligation <strong>1,150</strong>, plan assets <strong>860</strong></li>
+      </ul>
+      <p><em>Required: amounts in P/L, OCI and the statement of financial position.</em></p>
+    </div>
+    <div class="answer"><span class="label">Solution</span>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>$m</th><th class="n">Obligation</th><th class="n">Plan assets</th><th class="n">Net liability</th><th>Goes to</th></tr></thead>
+        <tbody>
+          <tr><td>Opening 1 Jan 20X1</td><td class="n">1,000</td><td class="n">800</td><td class="n">200</td><td></td></tr>
+          <tr><td>Interest at 5%</td><td class="n">50</td><td class="n">40</td><td class="n">10</td><td>P/L finance</td></tr>
+          <tr><td>Current service cost</td><td class="n">120</td><td class="n">–</td><td class="n">120</td><td>P/L operating</td></tr>
+          <tr><td>Contributions paid</td><td class="n">–</td><td class="n">90</td><td class="n">(90)</td><td>Cash</td></tr>
+          <tr><td>Benefits paid</td><td class="n">(60)</td><td class="n">(60)</td><td class="n">–</td><td>No net effect</td></tr>
+          <tr class="sub"><td>Sub-total before remeasurement</td><td class="n">1,110</td><td class="n">870</td><td class="n">240</td><td></td></tr>
+          <tr class="hl"><td>Remeasurement (balancing figure)</td><td class="n">40 loss</td><td class="n">(10) loss</td><td class="n">50</td><td>OCI loss</td></tr>
+          <tr class="total"><td>Closing 31 Dec 20X1 (actuary)</td><td class="n">1,150</td><td class="n">860</td><td class="n">290</td><td>SOFP</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Read the remeasurements carefully:</strong> the obligation came out <em>higher</em> than expected (1,150 vs 1,110), which is an actuarial <em>loss</em> of 40. The assets came out <em>lower</em> than expected (860 vs 870), which is a <em>loss</em> of 10 on assets. Total OCI loss: 50.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Where it is reported</th><th class="n">$m</th></tr></thead>
+        <tbody>
+          <tr><td>P/L: current service cost (operating)</td><td class="n">120</td></tr>
+          <tr><td>P/L: net interest (finance)</td><td class="n">10</td></tr>
+          <tr class="sub"><td>Total charge to P/L</td><td class="n">130</td></tr>
+          <tr><td>OCI: remeasurement loss</td><td class="n">50</td></tr>
+          <tr><td>SOFP: net defined benefit liability (non-current)</td><td class="n">290</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Journals:</strong></p>
+<div class="je">Dr  P/L – staff costs (service cost)     120
+Dr  P/L – finance costs (net interest)    10
+Dr  OCI – remeasurement loss              50
+    Cr  Net defined benefit liability          180
+
+Dr  Net defined benefit liability          90
+    Cr  Cash                                    90
+<span style="color:#6b7690">// Proof: 200 + 180 − 90 = 290 ✓</span></div>
+    </div>
+  </div>
+  <div class="callout c-tip"><span class="label">Exam tip: the short cut</span>
+    <p>Under time pressure you can work in the <strong>net column only</strong>: opening net + net interest + service cost − contributions ± remeasurement (balancing figure) = closing net. The Kaplan kit answers do exactly this. Benefits paid are ignored in the net column because they reduce both sides equally.</p>
+  </div>
+</section>
+
+<!-- 9 TIMING -->
+<section class="card" id="timing">
+  <div class="sec-no">09 · MID-YEAR CASH FLOWS</div>
+  <h2>When contributions are paid during the year</h2>
+  <p>Net interest uses the opening net liability <strong>and takes account of changes from contributions and benefit payments during the period</strong>. If cash moves mid-year, time-apportion the interest.</p>
+  <div class="example">
+    <div class="ex-head"><span class="tagx">Example 6</span> Contribution paid on 30 June</div>
+    <div class="ex-body"><p>Use the same facts as Example 5, except the $90m contribution is paid on <strong>30 June</strong>. Benefits paid are still at the year end.</p></div>
+    <div class="answer"><span class="label">Solution</span>
+      <div class="formula">Net interest = (200 × 5%) − (90 × 5% × 6/12)<br>             = 10 − 2.25 = <b>$7.75m</b></div>
+      <p>The contribution reduced the net liability for half of the year, so less interest accrues. Service cost is unchanged. Because the closing actuarial figure is the same, the remeasurement (balancing figure) changes to make up the difference.</p>
+    </div>
+  </div>
+  <div class="callout c-tip"><span class="label">Exam tip</span><p>Read the dates. If the question says nothing, assume cash flows happen at the <strong>year end</strong>. If it gives dates, time-apportion, and say in your answer that you have done so, because that earns a discussion mark.</p></div>
+</section>
+
+<!-- 10 PSC -->
+<section class="card" id="psc">
+  <div class="sec-no">10 · PAST SERVICE COST & CURTAILMENTS</div>
+  <h2>Changing the promise after the work is done</h2>
+  <p>A <strong>plan amendment</strong> introduces, withdraws or changes the benefits. A <strong>curtailment</strong> is a significant reduction in the number of employees covered, for example after closing a site. Both change the DBO for <em>past</em> service, and that change is <strong>past service cost</strong>.</p>
+  <div class="callout c-crit"><span class="label">Critical: the recognition rule</span>
+    <p>Recognise past service cost as an expense <strong>immediately</strong>, at the <strong>earlier</strong> of:</p>
+    <p>(a) when the plan amendment or curtailment occurs, and<br>(b) when the entity recognises related restructuring costs (IAS 37) or termination benefits.</p>
+    <p>This applies <strong>regardless of vesting</strong>. You do not spread it over the remaining service period. Spreading was allowed under the old IAS 19 and is a classic trap.</p>
+  </div>
+
+  <div class="example">
+    <div class="ex-head"><span class="tagx">Example 7</span> Benefit improvement (plan amendment)</div>
+    <div class="ex-body"><p>On 1 January 20X2 Oasis Health improves its pension formula from 1/80th to 1/60th of final salary per year of service, applied to <em>all</em> years already worked. The actuary calculates that the DBO increases by <strong>$30m</strong> for past service. Staff must work another 5 years before the improved benefits vest.</p></div>
+    <div class="answer"><span class="label">Solution</span>
+      <p>Charge <strong>$30m past service cost to P/L (operating) on 1 January 20X2</strong>, in full. The 5-year vesting period is irrelevant.</p>
+      <div class="je">Dr  P/L – past service cost    30
+    Cr  Net defined benefit liability   30</div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="ex-head"><span class="tagx">Example 8</span> Curtailment from a clinic closure</div>
+    <div class="ex-body"><p>Oasis Health closes a clinic, and 200 members of staff leave the plan. Because their benefits will no longer grow with future salary increases, the DBO <strong>falls by $25m</strong>.</p></div>
+    <div class="answer"><span class="label">Solution</span>
+      <p>This is a <strong>negative past service cost</strong> (a gain) of $25m in P/L (operating). It is recognised at the earlier of the curtailment and the recognition of the related restructuring provision. It is <strong>not</strong> a remeasurement and does not go to OCI.</p>
+    </div>
+  </div>
+  <div class="callout c-sbr"><span class="label">SBR trap from past exams</span>
+    <p>Examiners like scenarios where management has put a curtailment gain or loss in <strong>OCI</strong>, often to protect profit or to boost it. The correct answer is that curtailments are past service cost and go to <strong>P/L</strong>, not remeasurements. See "Hudson" in your exam kit.</p>
+  </div>
+</section>
+
+<!-- 11 SETTLE -->
+<section class="card" id="settle">
+  <div class="sec-no">11 · SETTLEMENTS</div>
+  <h2>Settlements: paying off the obligation for good</h2>
+  <p>A <strong>settlement</strong> is a transaction that <strong>eliminates all further legal or constructive obligations</strong> for part or all of the benefits. A typical example is paying an insurer (a "buy-out") to take over the pensions of a group of retirees. Ordinary benefit payments to members under the plan rules are <em>not</em> settlements.</p>
+  <div class="formula">Gain / (loss) on settlement = PV of DBO being settled − Settlement price<br><span class="c">// settlement price = plan assets transferred + any payments made directly by the entity</span><br><span class="c">// → recognised in P/L (part of service cost) when the settlement occurs</span></div>
+  <div class="example">
+    <div class="ex-head"><span class="tagx">Example 9</span> Insurance buy-out</div>
+    <div class="ex-body"><p>On 31 December 20X2 Oasis Health transfers plan assets of <strong>$18m</strong> to an insurer, which takes over all obligations to a group of retired doctors. The actuary values the obligation to these retirees at <strong>$20m</strong>. The actuary first remeasures the DBO and assets on the settlement date, so any remeasurement before the settlement goes to OCI as usual.</p></div>
+    <div class="answer"><span class="label">Solution</span>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>$m</th><th class="n">Obligation</th><th class="n">Plan assets</th><th class="n">Net</th></tr></thead>
+        <tbody>
+          <tr><td>Settlement</td><td class="n">(20)</td><td class="n">(18)</td><td class="n">(2)</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Gain on settlement = 20 − 18 = $2m</strong>, credited to P/L (operating). If the insurer had charged $23m, there would be a $3m loss.</p>
+    </div>
+  </div>
+  <div class="vs">
+    <div class="l"><h4>Curtailment</h4><p>Fewer employees or lower future benefits. The obligation <strong>still exists</strong> for those remaining.</p></div>
+    <div class="r"><h4>Settlement</h4><p>The obligation is <strong>extinguished</strong>. Someone else now bears all the risk.</p></div>
+  </div>
+</section>
+
+<!-- 12 MID YEAR AMEND -->
+<section class="card" id="midyear">
+  <div class="sec-no">12 · MID-YEAR AMENDMENTS (THE 2018 AMENDMENT)</div>
+  <h2>When an event happens part-way through the year</h2>
+  <p>When a plan amendment, curtailment or settlement happens <strong>during</strong> the period, the entity must <strong>remeasure</strong> the net DB liability (asset) at that date using <strong>current assumptions</strong>. Then, for the <strong>rest of the period</strong>:</p>
+  <ul class="check">
+    <li><strong>Current service cost</strong> is based on the updated actuarial assumptions</li>
+    <li><strong>Net interest</strong> is based on the remeasured net liability (asset) and the updated discount rate</li>
+  </ul>
+  <p>Before this amendment, entities used opening assumptions for the whole year even when they knew things had changed. The Kaplan kit tests this directly.</p>
+  <div class="example">
+    <div class="ex-head"><span class="tagx">Example 10</span> Amendment on 30 June</div>
+    <div class="ex-body"><p>Oasis Health's year end is 31 December. On 1 January the net DB liability was <strong>$100m</strong> and the discount rate was <strong>4%</strong>. Current service cost was running at <strong>$10m a year</strong>.</p>
+    <p>On 30 June the plan is amended. After remeasuring with updated assumptions, the net liability is <strong>$140m</strong>, the discount rate is <strong>5%</strong>, and current service cost under the new assumptions is <strong>$14m a year</strong>. Ignore contributions.</p></div>
+    <div class="answer"><span class="label">Solution</span>
+      <div class="formula">Current service cost = 10 × 6/12 + 14 × 6/12 = 5 + 7 = <b>$12m</b><br>Net interest        = 100 × 4% × 6/12 + 140 × 5% × 6/12 = 2 + 3.5 = <b>$5.5m</b></div>
+      <p>The past service cost from the amendment itself is recognised in P/L on 30 June, as in section 10.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 CEILING -->
+<section class="card" id="ceiling">
+  <div class="sec-no">13 · THE ASSET CEILING</div>
+  <h2>When the plan is in surplus</h2>
+  <p>If plan assets are bigger than the obligation, there is a surplus. But can the employer actually <em>benefit</em> from it? Usually the money belongs to the trust, not the company. So the asset recognised is capped. This is the <strong>asset ceiling</strong>:</p>
+  <div class="formula">Net DB asset = LOWER of:<br>  (a) the surplus in the plan, and<br>  (b) the asset ceiling = PV of economic benefits available as refunds from the plan<br>      or reductions in future contributions</div>
+  <p>This is just the Conceptual Framework definition of an asset applied to pensions: you only recognise a resource that you <strong>control</strong> and that will bring future economic benefits.</p>
+
+  <div class="example">
+    <div class="ex-head"><span class="tagx">Example 11</span> Capping a surplus</div>
+    <div class="ex-body"><p>At 31 December 20X1 Oasis Health's plan has assets of <strong>$1,300m</strong> and an obligation of <strong>$1,100m</strong>. The plan rules allow no refunds, but the actuary estimates that the PV of future contribution reductions is <strong>$150m</strong>. Discount rate for 20X2: <strong>5%</strong>.</p></div>
+    <div class="answer"><span class="label">Solution</span>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>$m</th><th class="n">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Surplus (1,300 − 1,100)</td><td class="n">200</td></tr>
+          <tr><td>Asset ceiling</td><td class="n">150</td></tr>
+          <tr class="sub"><td>Net DB asset recognised (lower)</td><td class="n">150</td></tr>
+          <tr class="hl"><td>Effect of asset ceiling: remeasurement loss in OCI</td><td class="n">50</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Next year's net interest</strong> is calculated on the <em>capped</em> asset:</p>
+      <div class="formula">Interest income on surplus  200 × 5% = 10.0<br>Less interest on ceiling     50 × 5% = (2.5)<br>Net interest income         150 × 5% = <b>7.5</b>  → P/L</div>
+      <p>Any later change in the ceiling effect, other than the interest part, is a remeasurement in OCI.</p>
+    </div>
+  </div>
+  <div class="callout c-tip"><span class="label">Exam tip: the kit's favourite pattern</span>
+    <p>In the "Columbia" kit question the asset ceiling applies at the <strong>start</strong> of the year, so interest income must be calculated on the capped asset (5% × $20m = $1m), not on the full $60m surplus. Then the closing asset is capped again. Always ask yourself: is the ceiling relevant at the start, at the end, or both?</p>
+  </div>
+</section>
+
+<!-- 14 OTHER LT -->
+<section class="card" id="otherlt">
+  <div class="sec-no">14 · OTHER LONG-TERM BENEFITS</div>
+  <h2>Other long-term benefits: like DB, but everything goes to P/L</h2>
+  <p>Long-service leave, sabbaticals and long-term disability benefits are measured in the <strong>same way as a DB plan</strong>: the PV of the obligation using the projected unit credit method, less the fair value of any plan assets. The difference is presentation:</p>
+  <div class="callout c-crit"><span class="label">Critical</span>
+    <p>For other long-term benefits, <strong>all</strong> movements, including remeasurements, go to <strong>profit or loss</strong>. Nothing goes to OCI. The reasoning is that these amounts are less uncertain than pensions, so the simplified approach is acceptable.</p>
+  </div>
+  <div class="example">
+    <div class="ex-head"><span class="tagx">Example 12</span> Long-service award</div>
+    <div class="ex-body"><p>Oasis Health pays a cash award after 15 years' service. Opening liability $40m. Discount rate 5%. Current service cost $6m. Awards paid $5m (year end). The actuary's closing valuation is $47m.</p></div>
+    <div class="answer"><span class="label">Solution</span>
+      <div class="formula">40 + interest 2 + service 6 − paid 5 = 43<br>Remeasurement loss = 47 − 43 = 4<br>Total P/L charge = 2 + 6 + 4 = <b>$12m</b>   <span class="c">// all in P/L, nothing in OCI</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 TERMINATION -->
+<section class="card" id="term">
+  <div class="sec-no">15 · TERMINATION BENEFITS</div>
+  <h2>Termination benefits: paying people to leave</h2>
+  <p>Termination benefits arise from the <strong>decision to end employment</strong>, not from service. Recognise a liability and expense at the <strong>earlier</strong> of:</p>
+  <ol class="steps">
+    <li>when the entity <strong>can no longer withdraw</strong> the offer of those benefits, and</li>
+    <li>when the entity recognises <strong>restructuring costs</strong> under IAS 37 that include the termination benefits.</li>
+  </ol>
+  <div class="grid g2">
+    <div class="tile"><h4>Voluntary redundancy</h4><p>The entity can no longer withdraw when the <strong>employee accepts</strong> (or earlier, if a legal or regulatory restriction prevents withdrawal).</p></div>
+    <div class="tile"><h4>Compulsory redundancy</h4><p>The entity can no longer withdraw once it has <strong>communicated a detailed plan</strong> to affected employees: numbers, roles, locations, benefits and timing, with changes unlikely.</p></div>
+  </div>
+  <p style="margin-top:12px"><strong>Measurement:</strong> follow the nature of the benefit. If settled within 12 months, use the short-term rules (undiscounted). If later, use the other long-term rules (discounted). For a voluntary offer, measure based on the <strong>number of employees expected to accept</strong>.</p>
+
+  <div class="example">
+    <div class="ex-head"><span class="tagx">Example 13</span> Clinic closure: basic plus enhanced redundancy</div>
+    <div class="ex-body"><p>On 15 December 20X1 Oasis Health announces a detailed plan to close a clinic on 30 June 20X2 and communicates it to all staff. Each employee gets:</p>
+    <ul><li>a <strong>basic redundancy payment</strong> totalling $3m, paid whenever they leave, and</li>
+    <li>an <strong>additional $1m</strong> in total, paid only to staff who <strong>stay until 30 June 20X2</strong>.</li></ul></div>
+    <div class="answer"><span class="label">Solution</span>
+      <p><strong>Basic $3m:</strong> payable because employment ends, regardless of further service. It is a termination benefit. The plan was communicated on 15 December, so the offer cannot be withdrawn. Recognise <strong>$3m in full at 31 December 20X1</strong>.</p>
+      <p><strong>Additional $1m:</strong> payable only if staff keep working, so it is a reward for <strong>future service</strong> and not a termination benefit. Recognise it <strong>over the service period</strong> from 15 December 20X1 to 30 June 20X2 as a short-term benefit, so only a small portion is accrued at 31 December 20X1.</p>
+    </div>
+  </div>
+  <div class="callout c-sbr"><span class="label">SBR link</span>
+    <p>This exact split appeared in a past exam (the "Hudson" question in your kit). Management had provided only for staff who had already left. The correct answer is to provide for the whole basic amount once the plan is announced. Expect to discuss <strong>IAS 37 restructuring</strong> and the curtailment of the pension plan in the same question.</p>
+  </div>
+</section>
+
+<!-- 16 PRESENT -->
+<section class="card" id="present">
+  <div class="sec-no">16 · PRESENTATION, DISCLOSURE & LINKS</div>
+  <h2>Presentation, disclosure and links to other standards</h2>
+
+  <h3>16.1 Presentation</h3>
+  <ul>
+    <li><strong>Offset</strong> an asset of one plan against a liability of another <strong>only if</strong> there is a legally enforceable right to use one plan's surplus to settle the other's obligations, and the entity intends to settle net or at the same time.</li>
+    <li>IAS 19 does not specify where service cost and net interest appear within P/L. The convention in SBR answers is service cost in <strong>operating</strong> and net interest in <strong>finance</strong>.</li>
+    <li><strong>IFRS 18 link:</strong> under IFRS 18, interest on a net defined benefit liability is a "liability not arising from financing only" item and falls in the <strong>financing</strong> category, while service cost stays in <strong>operating</strong>.</li>
+    <li>The net liability is usually shown as <strong>non-current</strong>. IAS 19 does not require a current/non-current split.</li>
+  </ul>
+
+  <h3>16.2 Disclosure objectives</h3>
+  <p>The disclosures should help users understand:</p>
+  <ul class="check">
+    <li>the <strong>characteristics</strong> of the plans and the <strong>risks</strong> attached to them (investment, longevity, interest rate and salary risk)</li>
+    <li>the <strong>amounts</strong> in the financial statements, including a reconciliation from opening to closing balances (like the proforma)</li>
+    <li>how the plans may affect the <strong>amount, timing and uncertainty of future cash flows</strong>, including <strong>sensitivity analysis</strong> on each significant actuarial assumption, the funding policy and expected contributions</li>
+  </ul>
+
+  <h3>16.3 Links that appear in SBR questions</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Standard</th><th>How it connects to IAS 19</th></tr></thead>
+    <tbody>
+      <tr><td><strong>IAS 7 Statement of cash flows</strong> (Q1 group cash flow)</td><td>The pension expense in P/L is non-cash, but contributions paid are cash. In the indirect method, <strong>add back the P/L charge and deduct contributions paid</strong>. In Example 5 that means adding back 130 and deducting 90, a net add-back of 40. Remeasurements are in OCI and not in profit before tax, so they need no adjustment. Benefits paid by the plan are not the entity's cash flows.</td></tr>
+      <tr><td><strong>IAS 12 Income taxes</strong></td><td>Tax relief is often given only when contributions are <em>paid</em>. The net pension liability has a tax base of nil, so a <strong>deductible temporary difference</strong> arises, giving a deferred tax asset if recoverable. The deferred tax movement follows the underlying item: <strong>P/L for P/L items and OCI for remeasurements</strong>.</td></tr>
+      <tr><td><strong>IAS 37 Provisions</strong></td><td>Restructuring provisions trigger the timing of termination benefits and of past service cost on curtailments.</td></tr>
+      <tr><td><strong>IFRS 13 Fair value</strong></td><td>Plan assets are measured at fair value. Level 3 assets (for example unquoted investments or property) add estimation uncertainty.</td></tr>
+      <tr><td><strong>IAS 8 / IAS 1 judgements</strong></td><td>Actuarial assumptions are <strong>estimates</strong>. A change of assumption is <em>not</em> a change in accounting policy and is not restated. It flows through remeasurements.</td></tr>
+      <tr><td><strong>IFRS 3 Business combinations</strong></td><td>An acquired DB deficit is a liability in the acquiree's net assets at acquisition, measured under IAS 19 (an exception to the fair value rule). This affects goodwill.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 17 SBR -->
+<section class="card" id="sbr">
+  <div class="sec-no">17 · THINKING LIKE AN SBR CANDIDATE</div>
+  <h2>Discussion points that earn marks</h2>
+  <p>SBR is about <strong>discussing</strong> the accounting, not just calculating it. In the kit answers, most IAS 19 marks are for explaining the treatment. Use this structure:</p>
+  <div class="formula">Issue → Rule (state IAS 19) → Apply to the facts, with numbers → Conclude on the effect on P/L, OCI and SOFP</div>
+
+  <h3>17.1 Ethical issues (Question 2)</h3>
+  <ul>
+    <li><strong>Choosing assumptions to manipulate the deficit:</strong> using a higher discount rate than corporate bond yields justify, or optimistic mortality, reduces the reported liability. This breaches <strong>objectivity</strong> and <strong>professional competence</strong> and may be motivated by loan covenants or bonus targets.</li>
+    <li><strong>Misclassification:</strong> putting a curtailment loss in OCI to protect operating profit, or treating a DB plan as DC to keep the liability off the balance sheet.</li>
+    <li><strong>Pressure from directors:</strong> the accountant should explain the correct treatment, escalate (to the audit committee) if overruled, and as a last resort consider resigning. Refer to the ACCA Code's fundamental principles.</li>
+  </ul>
+
+  <h3>17.2 Stakeholder perspectives (Section B)</h3>
+  <ul>
+    <li><strong>Investors:</strong> a large deficit is effectively <em>debt</em>. Analysts often add it to net debt. Is it disclosed clearly?</li>
+    <li><strong>OCI vs P/L:</strong> large remeasurement losses in OCI do not affect EPS. Users who focus only on profit may miss them.</li>
+    <li><strong>Lenders:</strong> deficit funding payments compete with debt service for cash.</li>
+    <li><strong>Employees and trustees:</strong> the employer's ability to fund the scheme matters to them.</li>
+    <li><strong>Sensitivity disclosures:</strong> a small change in the discount rate can move the obligation materially. Disclosure of this uncertainty is essential.</li>
+  </ul>
+
+  <h3>17.3 Alternative performance measures</h3>
+  <p>Some companies present "adjusted EBITDA" excluding pension past service costs or settlement losses. Discuss whether excluding a <em>recurring</em> cost is misleading, and whether the APM gets more prominence than IFRS figures. This links to IFRS 18's management-defined performance measures.</p>
+
+  <div class="callout c-tip"><span class="label">Common mistakes that cost marks</span>
+    <p>✗ Using the <em>expected return</em> on assets instead of the discount rate<br>
+    ✗ Spreading past service cost over the vesting period<br>
+    ✗ Putting curtailment or settlement gains in OCI<br>
+    ✗ Putting remeasurements of <em>other long-term</em> benefits in OCI<br>
+    ✗ Calculating interest on the full surplus when the asset ceiling applies<br>
+    ✗ Forgetting that benefits paid reduce <strong>both</strong> assets and obligation<br>
+    ✗ Saying OCI remeasurements are "recycled later" (they never are)</p>
+  </div>
+</section>
+
+<!-- 18 CHEAT -->
+<section class="card" id="cheat">
+  <div class="sec-no">18 · ONE-PAGE CHEAT SHEET</div>
+  <h2>Everything on one page</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Item</th><th>Recognise when</th><th>Measure</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Salaries, short-term paid leave, bonuses</td><td>Service rendered (bonus: legal or constructive obligation plus reliable estimate)</td><td>Undiscounted</td><td>P/L</td></tr>
+      <tr><td>Accumulating paid absences</td><td>As service increases entitlement</td><td>Additional amount expected to be paid</td><td>P/L</td></tr>
+      <tr><td>Non-accumulating absences</td><td>When the absence occurs</td><td>Undiscounted</td><td>P/L</td></tr>
+      <tr><td>DC plan</td><td>Service rendered</td><td>Contribution payable</td><td>P/L</td></tr>
+      <tr><td>DB: current service cost</td><td>Service rendered</td><td>Actuarial (PUC)</td><td>P/L operating</td></tr>
+      <tr><td>DB: past service cost (amendment or curtailment)</td><td>Earlier of event and related restructuring/termination costs; ignore vesting</td><td>Change in PV of DBO</td><td>P/L operating</td></tr>
+      <tr><td>DB: settlement gain or loss</td><td>When the settlement occurs</td><td>PV of DBO settled − price</td><td>P/L operating</td></tr>
+      <tr><td>DB: net interest</td><td>Over the period</td><td>Opening net × discount rate (time-weighted for cash flows)</td><td>P/L finance</td></tr>
+      <tr><td>DB: remeasurements</td><td>At each valuation</td><td>Balancing figure</td><td><strong>OCI, never recycled</strong></td></tr>
+      <tr><td>DB: surplus</td><td>At the reporting date</td><td>Lower of surplus and asset ceiling</td><td>SOFP; ceiling effect in OCI</td></tr>
+      <tr><td>Other long-term benefits</td><td>Service rendered</td><td>As for DB</td><td><strong>All in P/L</strong></td></tr>
+      <tr><td>Termination benefits</td><td>Earlier of: cannot withdraw the offer, or IAS 37 restructuring recognised</td><td>Short-term or long-term rules</td><td>P/L</td></tr>
+    </tbody>
+  </table></div>
+  <div class="formula">Discount rate      = high-quality corporate bond yields (government bonds if no deep market)<br>Net DB liability   = PV DBO − FV plan assets  (asset capped at the ceiling)<br>Remeasurement      = Closing actuarial − (Opening + interest + service − contributions ± settlements)</div>
+</section>
+
+<!-- 19 QUIZ -->
+<section class="card" id="quiz">
+  <div class="sec-no">19 · TEST YOURSELF</div>
+  <h2>Twelve questions: answer before you scroll back</h2>
+  <p>Click an option. You will see whether it is right and why. Your score is shown at the bottom. <button class="btn" onclick="resetQuiz()">Reset quiz</button></p>
+  <div id="quizbox"></div>
+  <div class="score" id="score">Score: 0 / 0</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="next"><b>Next up: N09 IAS 12 Income Taxes.</b> The deferred tax on pension liabilities you met in section 16 is the bridge. Then practise IAS 19 with the Kaplan kit questions on Columbia (asset ceiling), Hudson (curtailment and termination benefits) and Ecoma (past service cost and remeasurement).</div>
+  <p>ACCA Strategic Business Reporting · Module N08 IAS 19 Employee Benefits · Week 4 of the March 2027 study plan. All company names and figures are illustrative. Based on IAS 19 as amended (including the 2018 plan amendment, curtailment or settlement amendments) and the 2026–27 SBR syllabus.</p>
+</footer>
+
+<button class="totop" id="totop" aria-label="Back to top" onclick="window.scrollTo({top:0})">↑</button>
+
+<script>
+// progress bar, back-to-top, active nav
+const bar=document.getElementById('progress'),tt=document.getElementById('totop');
+const links=[...document.querySelectorAll('nav.top a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  tt.classList.toggle('show',h.scrollTop>600);
+  let idx=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)idx=i});
+  links.forEach((a,i)=>a.classList.toggle('active',i===idx));
+  const act=links[idx];if(act&&act.dataset.lastActive!=='1'){links.forEach(l=>l.dataset.lastActive='');act.dataset.lastActive='1';act.scrollIntoView({block:'nearest',inline:'center'});}
+}
+document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// quiz
+const Q=[
+ {q:"Oasis pays a fixed 6% of salaries into a pension fund and has no obligation to pay more if the fund underperforms. What type of plan is this?",o:["Defined benefit plan","Defined contribution plan","Other long-term benefit","Termination benefit"],a:1,w:"The employer's obligation is limited to the fixed contribution, and the employee bears the investment risk. That makes it defined contribution. The expense is simply the contribution payable."},
+ {q:"Where are remeasurement gains and losses on a defined benefit plan recognised?",o:["Profit or loss, operating","Profit or loss, finance","Other comprehensive income, reclassified to P/L when the plan is settled","Other comprehensive income, never reclassified to P/L"],a:3,w:"Remeasurements go to OCI and are never recycled to profit or loss. They may be transferred within equity."},
+ {q:"The discount rate used to measure a defined benefit obligation is based on:",o:["The expected long-term return on plan assets","The entity's weighted average cost of capital","Market yields on high-quality corporate bonds at the reporting date","The central bank base rate at the start of the year"],a:2,w:"IAS 19 requires high-quality corporate bond yields (government bonds if there is no deep market) at the reporting date, matched in currency and term. The expected return on assets is never used."},
+ {q:"Opening net DB liability is $50m and the discount rate is 4%. All cash flows happen at the year end. What is the net interest charge?",o:["$2.0m","$4.0m","$0.5m","Nil, because interest is only charged on the gross obligation"],a:0,w:"Net interest = opening net liability × discount rate = $50m × 4% = $2.0m, charged to P/L (finance)."},
+ {q:"A plan amendment improves benefits for past service by $12m. The improved benefits vest after 4 more years. How is the $12m treated?",o:["Spread over 4 years in P/L","Recognised immediately in OCI","Recognised immediately in P/L as past service cost","Recognised only when the benefits vest"],a:2,w:"Past service cost is recognised immediately in P/L, regardless of vesting. Spreading was removed from IAS 19 years ago."},
+ {q:"An entity pays an insurer $37m from plan assets to take over obligations valued at $40m. What is the effect?",o:["$3m gain in OCI","$3m gain in P/L","$3m loss in P/L","No gain or loss, only a reclassification"],a:1,w:"Settlement gain = PV of DBO settled ($40m) − settlement price ($37m) = $3m gain, in P/L as part of service cost."},
+ {q:"A DB plan has assets of $480m and an obligation of $400m. The PV of available future contribution reductions is $60m. What net asset is recognised?",o:["$80m","$60m","$480m","$20m"],a:1,w:"Recognise the lower of the surplus ($80m) and the asset ceiling ($60m), which is $60m. The $20m ceiling effect is a remeasurement in OCI."},
+ {q:"How are remeasurement losses on a long-service leave scheme (an other long-term benefit) treated?",o:["OCI, never reclassified","OCI, reclassified on payment","Profit or loss","Directly in retained earnings"],a:2,w:"For other long-term benefits, all movements, including remeasurements, are recognised in profit or loss. Only post-employment DB remeasurements go to OCI."},
+ {q:"Sick leave carries forward for one year but is not paid out on leaving. How is the liability measured?",o:["Unused days × daily pay for all employees","Nil, because it does not vest","The additional amount expected to be paid because of the unused entitlement","Only when the leave is actually taken"],a:2,w:"For accumulating paid absences, even non-vesting ones, measure the additional amount the entity expects to pay because of the unused entitlement. Allow for leave that is expected to lapse."},
+ {q:"When are termination benefits from a compulsory redundancy programme recognised?",o:["When the employees actually leave","When the board first discusses the idea","At the earlier of when the entity can no longer withdraw the offer and when IAS 37 restructuring costs are recognised","When the cash is paid"],a:2,w:"IAS 19 uses the earlier of the two dates. For compulsory redundancy, the offer can no longer be withdrawn once a detailed plan has been communicated to the affected employees."},
+ {q:"Opening net DB liability $100m. Net interest $5m. Current service cost $30m. Contributions paid $25m. The actuary values the closing net liability at $120m. What is the remeasurement?",o:["$10m loss in OCI","$10m gain in OCI","$20m loss in OCI","$15m loss in P/L"],a:0,w:"100 + 5 + 30 − 25 = 110 expected. The actual figure is 120, so the net liability is $10m higher than expected. That is a $10m remeasurement loss in OCI."},
+ {q:"In an indirect-method cash flow statement, profit before tax includes a DB pension charge of $130m. Contributions paid were $90m and the OCI remeasurement loss was $50m. What adjustment is made in operating activities?",o:["Add back $130m only","Add back $130m and deduct $90m (net +$40m)","Add back $180m","Deduct $50m"],a:1,w:"The P/L charge is non-cash, so add it back. Contributions are the actual cash outflow, so deduct them. The OCI remeasurement is not in profit before tax, so it needs no adjustment."}
+];
+let answered=0,correct=0;
+function renderQuiz(){
+  const box=document.getElementById('quizbox');box.innerHTML='';answered=0;correct=0;updScore();
+  Q.forEach((it,i)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<div class="qt"><span>Q${i+1}</span>${it.q}</div>`;
+    it.o.forEach((t,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;
+      b.onclick=()=>{const all=d.querySelectorAll('.opt');all.forEach(x=>x.disabled=true);
+        all[it.a].classList.add('right');if(j!==it.a)b.classList.add('wrong');else correct++;
+        answered++;d.querySelector('.why').classList.add('show');updScore();};
+      d.appendChild(b);});
+    const w=document.createElement('div');w.className='why';w.innerHTML='<strong>Why: </strong>'+it.w;d.appendChild(w);
+    box.appendChild(d);
+  });
+}
+function updScore(){document.getElementById('score').textContent=`Score: ${correct} / ${answered}  ·  ${Q.length-answered} left`;}
+function resetQuiz(){renderQuiz();}
+renderQuiz();
+</script>
+</body>
+</html>
